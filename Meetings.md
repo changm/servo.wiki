@@ -1,4 +1,5 @@
 ## Meetings
 
+* [[Minutes Hackathon 2012-03-27]] (RCU, pipeline stages)
 * [[Meeting 2012-02-16]] (architecture, goals, orientation)
 * [[Meeting 2012-02-08]] (short-term and medium-term goals)
