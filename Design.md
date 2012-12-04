@@ -1,14 +1,23 @@
+This is a very high-level overview of Servo's design. Servo remains an early prototype and portions of the design are not yet represented in the actual code. Some important aspects of the system have not been thought through in detail.
+
 ## Overview and goals
 
 Servo is a research project to develop a new parallel web browser engine. It has two primary goals: to prevent common, exploitable security errors using strong, static typing; and to design an architecture that takes advantage of parallelism at many levels. Servo is explicitly not aiming to create a full web browser - it is focused on just the engine, not the chrome.
 
 To those ends Servo is written in [Rust](http://rust-lang.org), a new language designed specifically with Servo's requirements in mind. Rust provides a strong type system, task-based parallelism, and data-race freedom.
 
-Some more specific near-term goals:
+### Strategies for parallelism
 
 * Task-based architecture - major components in the system should be factored into actors with isolated heaps. This alone will provide some incidental parallelism, but more importantly will force the system to be decomposed types and interfaces that are most amenable to future parallel research.
 * JavaScript and layout run in parallel
 * Parallel rendering
+* Parallel selector matching - embarrassingly parallel. Unlike gecko, Servo will will do selector matching in a separate pass from layout so that it may be more easily parallelized.
+* Parallel layout - this is recognized as a very difficult problem. [Meyerovich] has done lots of interesting work here.
+
+[meyerovich]: http://www.eecs.berkeley.edu/~lmeyerov/projects/pbrowser/pubfiles/paper.pdf
+
+### Strategies for security
+
 * Multiprocess architecture
 
 ## The task architecture
