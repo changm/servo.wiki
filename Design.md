@@ -14,12 +14,14 @@ Some more specific near-term goals:
 
 Each [engine] instance can for now be thought of as a single tab or window, and manages a pipeline of tasks that accepts input, runs JavaScript against the DOM, performs layout, builds display lists, renders display lists to tiles and finally composites the final image to a surface.
 
-The pipeline consists of several tasks:
+The pipeline consists of three main tasks:
 
-* [Content] - Content's primary mission is to create and own the DOM and execute the JavaScript engine. It receives events from multiple sources, including navigation events, and routes them as necessary. When the Content Task needs to query information about layout it must send a request to the Layout Task.
-* [Layout] - Layout takes a snapshot of the DOM, calculates styles, and constructs the main layout data structure, the [flow tree].
+* [Content] - Content's primary mission is to create and own the DOM and execute the JavaScript engine. It receives events from multiple sources, including navigation events, and routes them as necessary. When the content task needs to query information about layout it must send a request to the layout task.
+* [Layout] - Layout takes a snapshot of the DOM, calculates styles, and constructs the main layout data structure, the [flow tree]. The flow tree is used to calculate the layout of nodes and from there build a [display list], which is sent to the render task.
+* [Renderer] - The renderer receives a display list and 
 
 [engine]: https://github.com/mozilla/servo/blob/master/src/servo/engine.rs
 [content]: https://github.com/mozilla/servo/blob/master/src/servo/content/content_task.rs
 [layout]: https://github.com/mozilla/servo/blob/master/src/servo/layout/layout_task.rs
 [flow tree]: https://github.com/mozilla/servo/blob/master/src/servo/layout/flow.rs
+[renderer]: https://github.com/mozilla/servo/blob/master/src/servo-gfx/render_task.rs
