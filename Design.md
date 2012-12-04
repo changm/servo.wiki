@@ -8,6 +8,7 @@ Some more specific near-term goals:
 
 * Task-based architecture - major components in the system should be factored into actors with isolated heaps. This alone will provide some incidental parallelism, but more importantly will force the system to be decomposed types and interfaces that are most amenable to future parallel research.
 * JavaScript and layout run in parallel
+* Parallel rendering
 * Multiprocess architecture
 
 ## The task architecture
@@ -18,7 +19,7 @@ The pipeline consists of three main tasks:
 
 * [Content] - Content's primary mission is to create and own the DOM and execute the JavaScript engine. It receives events from multiple sources, including navigation events, and routes them as necessary. When the content task needs to query information about layout it must send a request to the layout task.
 * [Layout] - Layout takes a snapshot of the DOM, calculates styles, and constructs the main layout data structure, the [flow tree]. The flow tree is used to calculate the layout of nodes and from there build a [display list], which is sent to the render task.
-* [Renderer] - The renderer receives a display list and 
+* [Renderer] - The renderer receives a display list and renders visible portions to one or more tiles, possibly in parallel, and composites them to a surface for the application to display.
 
 [engine]: https://github.com/mozilla/servo/blob/master/src/servo/engine.rs
 [content]: https://github.com/mozilla/servo/blob/master/src/servo/content/content_task.rs
