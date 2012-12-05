@@ -22,7 +22,7 @@ Some ideas we are exploring or plan to:
 * _Text shaping_. A crucial part of inline layout, text shaping is fairly costly and has potential for parallelism across text runs. Not implemented.
 * _Parsing_. We have various ideas. Parallel JavaScript parsing is potentially the biggest win, but it requires SpiderMonkey changes. Parallel HTML parsing could be beneficial, while parallel CSS parsing is probably easiest but least beneficial. May not be a win because all parallel parsing algorithms are likely to require speculation, which can backfire. Not implemented.
 * _Image decoding_. Decoding multiple images in parallel is straightforward. Implemented.
-* _Decoding of other resources_. This is probably less important than image decoding, but anything that needs to be loaded by a page can be done in parallel, e.g. parsing entire style sheets or decoding videos.
+* _Decoding of other resources_. This is probably less important than image decoding, but anything that needs to be loaded by a page can be done in parallel, e.g. parsing entire style sheets or decoding videos. Partially implemented.
 
 [meyerovich]: http://www.eecs.berkeley.edu/~lmeyerov/projects/pbrowser/pubfiles/paper.pdf
 
