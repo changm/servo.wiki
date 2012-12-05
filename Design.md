@@ -14,6 +14,10 @@ To those ends Servo is written in [Rust](http://rust-lang.org), a new language d
 * Layered rendering - Divide the display list into subtrees that are transformed independently of each other (think moving sprites), either automatically or not, and render them in parallel.
 * Parallel selector matching - embarrassingly parallel. Unlike gecko, Servo will will do selector matching in a separate pass from layout so that it may be more easily parallelized.
 * Parallel layout - this is a very hard problem. Will defer to future. Could make meaty intern projects. [Meyerovich] has done lots of interesting research here.
+* Parallel text shaping - a more limited attack at parallel layout. Text shaping is fairly costly and can be somewhat independent of layout.
+* Parallel parsing - various things. JS parsing most promising, but requires SpiderMonkey changes. HTML could be beneficial. CSS probably easiest but least beneficial. May not be a win because of speculation.
+* Parallel image decoding - (implemented)
+* Parallel decoding of other resources - less important probably than image decoding, but anything that needs to be loaded by a page can be done in parallel, e.g. parsing entire style sheets.
 
 [meyerovich]: http://www.eecs.berkeley.edu/~lmeyerov/projects/pbrowser/pubfiles/paper.pdf
 
@@ -21,7 +25,7 @@ To those ends Servo is written in [Rust](http://rust-lang.org), a new language d
 
 * Multiprocess architecture
 
-## Challenges
+### Challenges
 
 * Parallel data structures - maintaining good straight-line performance, making complex shared types type-safe
 * Language immaturity - crashy Rust compiler, no libraries, changing language
