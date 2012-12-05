@@ -1,3 +1,4 @@
+- [[Design]] - notes about Servo's design
 - [[Meetings]] (notes, minutes, etc)
 - Guides:
   - [[Using Rust Spidermonkey Prototype]]
