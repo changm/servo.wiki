@@ -1,7 +1,7 @@
 #!/usr/bin/perl
 use strict;
 use warnings;
-my $VISIBLEEDGE = 'arrowhead=open,arrowtail=open,penwidth=0.5,arrowsize=0.5,color="#757575"';
+my $VISIBLEEDGE = 'arrowhead=open,arrowtail=open,penwidth=0.7,arrowsize=0.5,color="#757575"';
 my $INVISIBLEEDGE = 'penwidth=0,arrowhead=none,arrowtail=none';
 
 open SUP, '>', "tasks-sup.dot" or die $!;
