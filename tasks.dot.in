@@ -45,7 +45,7 @@ digraph G {
 
         Tiles [label="Tiled Rendering Tasks ",shape=box3d,fillcolor=white,fontcolor="#303030"];
         Renderer -> Tiles [%SUPEDGE%];
-        Tiles -> Renderer;
+        Tiles -> Renderer [dir=both];
 
         ImageDecoder [label="Image Decoding Tasks ",shape=box3d,fillcolor=white,fontcolor="#303030"];
         Image -> ImageDecoder [%SUPEDGE%];
