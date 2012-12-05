@@ -61,6 +61,10 @@ DOM nodes are Rust values whose lifetimes are managed by the JavaScript garbage 
 
 The interface to the DOM is not currently type safe - it is possible to manage nodes incorrectly and end up dereferencing bogus pointers. Eliminating this unsafety is a high priority, but as DOM nodes have a necessarily complex lifecycle it will be difficult.
 
+### The display list
+
+Servo's rendering is entirely driven by a display list, a sequence of high-level drawing commands output by the layout task. Servo's display list is deeply immutable so that it make be shared by parallel renderers and is entirely self-contained. This is in contrast to WebKit's renderer, which does not use a display list, and Gecko's, which uses a display list, but also consults additional information, some directly from the DOM.
+
 ## Resource management
 
 Asynchrony, caching strategy.
