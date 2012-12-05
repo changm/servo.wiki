@@ -1,10 +1,11 @@
 digraph G {
     rankdir=TB;
     nodesep=0.6;
+    compound=true;
     graph [dpi=80.0];
     graph [truecolor];
     graph[fontname="Helvetica Neue Italic"];
-    graph[labeljust=l];
+    graph[labeljust=r];
     node[fontname="Helvetica Neue",labeljust=c,color="#757575"];
     node[shape=box,penwidth="1",style=filled,fillcolor="#bebebe"];
     edge[%COMMEDGE%];
@@ -58,12 +59,14 @@ digraph G {
     }
 
     subgraph cluster_chrome {
+        rank=same;
         graph [label="Chrome Process",color="#757575",fontcolor="#757575"]
 
         UI [fontname="Helvetica Neue Bold",style=filled,fillcolor="#5085db",fontcolor="#ffffff",color="#255197"];
         UI -> Compositor [dir=both];
         ChromeNetwork [label="UI Network"];
         UI -> ChromeNetwork [dir=both];
+        UI -> Engine [constraint=false,%SUPEDGE%];
     }
 }
 
