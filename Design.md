@@ -75,3 +75,5 @@ Web pages depend on a wide variety of external resources, with many mechanisms o
 Traditionally, browsers have been single-threaded, performing I/O on the 'main' thread, where the computation happens. This leads to latency problems. In Servo there is no 'main' thread and the loading of all external resources is handled by a single [resource manager] task.
 
 [resource manager]: https://github.com/mozilla/servo/blob/master/src/servo-gfx/resource/resource_task.rs
+
+Browsers have a lot of caches and with Servo's task architecture it will probably have more than most (e.g. you might have both a global task-based cache and a task-local cache that stores results from the global cache to save the round trip through the scheduler). Servo should have a unified caching story, with caches that can communicate about low-memory situations, among other things.
