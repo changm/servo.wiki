@@ -8,10 +8,10 @@ To those ends Servo is written in [Rust](http://rust-lang.org), a new language d
 
 ### Strategies for parallelism
 
-* Task-based architecture - major components in the system should be factored into actors with isolated heaps. This alone will provide some incidental parallelism, but more importantly will force the system to be decomposed types and interfaces that are most amenable to future parallel research.
-* Copy-on-write DOM - in Servo, the DOM is a versioned data structure that is shared between the content (JS) task and the layout task, allowing layout to run even while scripts are reading and writing DOM nodes.
-* Parallel layered rendering - 
-* Parallel tiled rendering -
+* Task-based architecture - major components in the system should be factored into actors with isolated heaps. This alone will provide some incidental parallelism, but more importantly will force the system to be decomposed types and interfaces that are most amenable to future parallel research. (implemented)
+* Copy-on-write DOM - in Servo, the DOM is a versioned data structure that is shared between the content (JS) task and the layout task, allowing layout to run even while scripts are reading and writing DOM nodes. (implemented)
+* Tiled rendering - Divide the screen into a grid of tiles and render each one in parallel. Needed for mobile performance regardless of its benefits for parallelism. (implemented)
+* Layered rendering - Divide the display list into subtrees that are transformed independently of each other (think moving sprites), either automatically or not, and render them in parallel.
 * Parallel selector matching - embarrassingly parallel. Unlike gecko, Servo will will do selector matching in a separate pass from layout so that it may be more easily parallelized.
 * Parallel layout - this is a very hard problem. Will defer to future. Could make meaty intern projects. [Meyerovich] has done lots of interesting research here.
 
@@ -20,6 +20,12 @@ To those ends Servo is written in [Rust](http://rust-lang.org), a new language d
 ### Strategies for security
 
 * Multiprocess architecture
+
+## Challenges
+
+* Parallel data structures - maintaining good straight-line performance, making complex shared types type-safe
+* Language immaturity - crashy Rust compiler, no libraries, changing language
+* Thread-hostile libraries - some 3rd party libraries we need don't play well in multi-threaded environments. fonts in particular have been difficult. sometimes there are big global locks that destroy parallelism.
 
 ## The task architecture
 
