@@ -18,7 +18,7 @@ Some ideas we are exploring or plan to.
 * Tiled rendering - Divide the screen into a grid of tiles and render each one in parallel. Needed for mobile performance regardless of its benefits for parallelism. (implemented)
 * Layered rendering - Divide the display list into subtrees that are transformed independently of each other (think moving sprites), either automatically or not, and render them in parallel.
 * Selector matching - embarrassingly parallel. Unlike gecko, Servo will will do selector matching in a separate pass from layout so that it may be more easily parallelized.
-* Parallel layout - this is a very hard problem. Will defer to future. Could make meaty intern projects. [Meyerovich] has done lots of interesting research here.
+* Parallel layout - this is a very hard problem. Will defer to future. [Meyerovich] has done lots of interesting research here.
 * Text shaping - a more limited attack at parallel layout. Text shaping is fairly costly and can be somewhat independent of layout.
 * Parsing - various things. JS parsing most promising, but requires SpiderMonkey changes. HTML could be beneficial. CSS probably easiest but least beneficial. May not be a win because of speculation.
 * Image decoding - (implemented)
