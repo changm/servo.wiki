@@ -68,6 +68,8 @@ Servo's rendering is entirely driven by a display list, a sequence of high-level
 
 ## Multi-process architecture
 
+Pretty much like chrome, but we don't intend
+
 ## I/O and resource management
 
 Web pages depend on a wide variety of external resources, with many mechanisms of retrieval and decoding. These resources get cached at multiple levels - on disk, in memory, in decoded form, distributed between parallel workers.
