@@ -8,16 +8,18 @@ To those ends Servo is written in [Rust](http://rust-lang.org), a new language d
 
 ### Strategies for parallelism
 
+Some ideas we are exploring or plan to.
+
 * Task-based architecture - major components in the system should be factored into actors with isolated heaps. This alone will provide some incidental parallelism, but more importantly will force the system to be decomposed types and interfaces that are most amenable to future parallel research. (implemented)
 * Copy-on-write DOM - in Servo, the DOM is a versioned data structure that is shared between the content (JS) task and the layout task, allowing layout to run even while scripts are reading and writing DOM nodes. (implemented)
 * Tiled rendering - Divide the screen into a grid of tiles and render each one in parallel. Needed for mobile performance regardless of its benefits for parallelism. (implemented)
 * Layered rendering - Divide the display list into subtrees that are transformed independently of each other (think moving sprites), either automatically or not, and render them in parallel.
-* Parallel selector matching - embarrassingly parallel. Unlike gecko, Servo will will do selector matching in a separate pass from layout so that it may be more easily parallelized.
+* Selector matching - embarrassingly parallel. Unlike gecko, Servo will will do selector matching in a separate pass from layout so that it may be more easily parallelized.
 * Parallel layout - this is a very hard problem. Will defer to future. Could make meaty intern projects. [Meyerovich] has done lots of interesting research here.
-* Parallel text shaping - a more limited attack at parallel layout. Text shaping is fairly costly and can be somewhat independent of layout.
-* Parallel parsing - various things. JS parsing most promising, but requires SpiderMonkey changes. HTML could be beneficial. CSS probably easiest but least beneficial. May not be a win because of speculation.
-* Parallel image decoding - (implemented)
-* Parallel decoding of other resources - less important probably than image decoding, but anything that needs to be loaded by a page can be done in parallel, e.g. parsing entire style sheets.
+* Text shaping - a more limited attack at parallel layout. Text shaping is fairly costly and can be somewhat independent of layout.
+* Parsing - various things. JS parsing most promising, but requires SpiderMonkey changes. HTML could be beneficial. CSS probably easiest but least beneficial. May not be a win because of speculation.
+* Image decoding - (implemented)
+* Decoding of other resources - less important probably than image decoding, but anything that needs to be loaded by a page can be done in parallel, e.g. parsing entire style sheets.
 
 [meyerovich]: http://www.eecs.berkeley.edu/~lmeyerov/projects/pbrowser/pubfiles/paper.pdf
 
