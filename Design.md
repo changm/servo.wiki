@@ -68,7 +68,7 @@ Servo's rendering is entirely driven by a display list, a sequence of high-level
 
 ## Multi-process architecture
 
-Similar to chrome and WebKit2, we intend to have a trusted application process and multiple less trusted engine processes. The high-level API will in fact be IPC-based, possibly with non-IPC implementations for single-process use-cases, though it is expected most serious uses would use multiple processes.
+Similar to chrome and WebKit2, we intend to have a trusted application process and multiple less trusted engine processes. The high-level API will in fact be IPC-based, likely with non-IPC implementations for testing and single-process use-cases, though it is expected most serious uses would use multiple processes.
 
 ## I/O and resource management
 
