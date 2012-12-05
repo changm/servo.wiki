@@ -1,7 +1,7 @@
 digraph G {
-    concentrate=true;
     rankdir=TB;
     nodesep=0.6;
+    graph [dpi=80.0];
     graph [truecolor];
     graph[fontname="Helvetica Neue Italic"];
     graph[labeljust=l];
@@ -29,28 +29,32 @@ digraph G {
             Content -> Layout [dir=both];
             Layout -> Renderer [dir=both];
             Renderer -> Compositor [dir=both];
-            Compositor -> Content [constraint=false,dir=both];
+            Compositor -> Content [constraint=false];
         }
 
         Image [label="Image Cache"];
         Resource [label="Resource Loader"];
+        Network [label="Network"];
 
         Content -> Image;
-        Content -> Resource:n;
-        Image -> Layout;
-        Image -> Renderer;
+        Content -> Resource [dir=both];
+        Image -> Layout [dir=both];
+        Image -> Tiles [dir=both];
         Image -> Resource [dir=both];
         Resource -> Network [dir=both];
 
-        Tiles [label="Tile Renderer ",shape=box3d,fillcolor=white,fontcolor="#303030"];
-        Renderer -> Tiles [dir=both];
+        Tiles [label="Tiled Rendering Tasks ",shape=box3d,fillcolor=white,fontcolor="#303030"];
+        Renderer -> Tiles [style=dashed,color=gray];
+        Tiles -> Renderer;
 
-        ImageDecoder [label="Image Decoder ",shape=box3d,fillcolor=white,fontcolor="#303030"];
-        Image -> ImageDecoder [dir=both];
+        ImageDecoder [label="Image Decoding Tasks ",shape=box3d,fillcolor=white,fontcolor="#303030"];
+        Image -> ImageDecoder [style=dashed,color=gray];
+        ImageDecoder -> Image;
 
-        CSS [label="CSS Parser ",shape=box3d,style=filled,fillcolor=white,fontcolor="#303030"];
-        Content -> CSS [dir=both];
-        CSS -> Resource;
+        CSS [label="CSS Parsing Tasks ",shape=box3d,style=filled,fillcolor=white,fontcolor="#303030"];
+        Content -> CSS [style=dashed,color=gray];
+        CSS -> Content;
+        CSS -> Resource [dir=both];
     }
 
     subgraph cluster_chrome {
@@ -58,7 +62,7 @@ digraph G {
 
         UI [fontname="Helvetica Neue Bold",style=filled,fillcolor="#5085db",fontcolor="#ffffff",color="#255197"];
         UI -> Compositor [dir=both];
-        ChromeNetwork [label="Network"];
+        ChromeNetwork [label="UI Network"];
         UI -> ChromeNetwork [dir=both];
     }
 }
