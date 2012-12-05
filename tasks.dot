@@ -1,0 +1,65 @@
+digraph G {
+    concentrate=true;
+    rankdir=TB;
+    nodesep=0.6;
+    graph [truecolor];
+    graph[fontname="Helvetica Neue Italic"];
+    graph[labeljust=l];
+    node[fontname="Helvetica Neue",labeljust=c,color="#757575"];
+    node[shape=box,penwidth="1",style=filled,fillcolor="#bebebe"];
+    edge[arrowhead=open,arrowtail=open,penwidth=0.5,arrowsize=0.5,color="#757575"];
+
+    subgraph cluster_content {
+        graph [label="Content Process (low-privilege)",color="#757575",fontcolor="#757575"]
+
+        Content [fontname="Helvetica Neue Bold",style=filled,fillcolor="#5085db",fontcolor="#ffffff",color="#255197"];
+        Layout [fontname="Helvetica Neue Bold",style=filled,fillcolor="#5085db",fontcolor="#ffffff",color="#255197"];
+        Renderer [fontname="Helvetica Neue Bold",style=filled,fillcolor="#5085db",fontcolor="#ffffff",color="#255197"];
+        Compositor [fontname="Helvetica Neue Bold",style=filled,fillcolor="#5085db",fontcolor="#ffffff",color="#255197"];
+
+        Engine -> Content [style=dashed,color=gray];
+        Engine -> Layout [style=dashed,color=gray];
+        Engine -> Renderer [style=dashed,color=gray];
+        Engine -> Compositor [style=dashed,color=gray];
+        Engine -> Resource [style=dashed,color=gray];
+        Engine -> Image [style=dashed,color=gray];
+
+        subgraph etc {
+            rank=same;
+            Content -> Layout [dir=both];
+            Layout -> Renderer [dir=both];
+            Renderer -> Compositor [dir=both];
+            Compositor -> Content [constraint=false,dir=both];
+        }
+
+        Image [label="Image Cache"];
+        Resource [label="Resource Loader"];
+
+        Content -> Image;
+        Content -> Resource:n;
+        Image -> Layout;
+        Image -> Renderer;
+        Image -> Resource [dir=both];
+        Resource -> Network [dir=both];
+
+        Tiles [label="Tile Renderer ",shape=box3d,fillcolor=white,fontcolor="#303030"];
+        Renderer -> Tiles [dir=both];
+
+        ImageDecoder [label="Image Decoder ",shape=box3d,fillcolor=white,fontcolor="#303030"];
+        Image -> ImageDecoder [dir=both];
+
+        CSS [label="CSS Parser ",shape=box3d,style=filled,fillcolor=white,fontcolor="#303030"];
+        Content -> CSS [dir=both];
+        CSS -> Resource;
+    }
+
+    subgraph cluster_chrome {
+        graph [label="Chrome Process",color="#757575",fontcolor="#757575"]
+
+        UI [fontname="Helvetica Neue Bold",style=filled,fillcolor="#5085db",fontcolor="#ffffff",color="#255197"];
+        UI -> Compositor [dir=both];
+        ChromeNetwork [label="Network"];
+        UI -> ChromeNetwork [dir=both];
+    }
+}
+
