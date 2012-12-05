@@ -34,9 +34,15 @@ Some ideas we are exploring or plan to:
 
 ## The task architecture
 
-### Diagram
+### Diagrams
 
-![(Diagram)](https://github.com/mozilla/servo/wiki/tasks.png)
+#### Task supervision diagram
+
+![(Supervision diagram)](https://github.com/mozilla/servo/wiki/tasks-sup.png)
+
+#### Task communication diagram
+
+![(Communication diagram)](https://github.com/mozilla/servo/wiki/tasks-comm.png)
 
 * Each box represents a Rust task.
 * Blue boxes represent the primary tasks in the browser pipeline.
