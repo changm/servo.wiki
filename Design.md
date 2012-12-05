@@ -43,7 +43,7 @@ The pipeline consists of three main tasks:
 * [Content]—Content's primary mission is to create and own the DOM and execute the JavaScript engine. It receives events from multiple sources, including navigation events, and routes them as necessary. When the content task needs to query information about layout it must send a request to the layout task.
 * [Layout]—Layout takes a snapshot of the DOM, calculates styles, and constructs the main layout data structure, the [flow tree]. The flow tree is used to calculate the layout of nodes and from there build a [display list], which is sent to the render task.
 * [Renderer]—The renderer receives a display list and renders visible portions to one or more tiles, possibly in parallel.
-* [Compositor]—The compositor composites the tiles from the renderer and sends to the screen for display. As the UI thread, the compositor is also the first receiver of UI events, which are generally immediately sent to content for processing (although some events, such as scroll events, can be handled initially by the compositor for responsiveness).
+* Compositor—The compositor composites the tiles from the renderer and sends to the screen for display. As the UI thread, the compositor is also the first receiver of UI events, which are generally immediately sent to content for processing (although some events, such as scroll events, can be handled initially by the compositor for responsiveness).
 
 [engine]: https://github.com/mozilla/servo/blob/master/src/servo/engine.rs
 [content]: https://github.com/mozilla/servo/blob/master/src/servo/content/content_task.rs
