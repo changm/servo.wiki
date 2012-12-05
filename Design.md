@@ -47,6 +47,7 @@ The pipeline consists of three main tasks:
 [layout]: https://github.com/mozilla/servo/blob/master/src/servo/layout/layout_task.rs
 [flow tree]: https://github.com/mozilla/servo/blob/master/src/servo/layout/flow.rs
 [renderer]: https://github.com/mozilla/servo/blob/master/src/servo-gfx/render_task.rs
+[display list]: https://github.com/mozilla/servo/blob/master/src/servo-gfx/display_list.rs
 
 Two complex data structures are involved in multi-task communication in this pipeline, the DOM and the display list. The DOM is communicated from content to layout and the display list from layout to the renderer. Figuring out an efficient and type-safe way to represent, share, and/or transmit these two structures is one of the major challenges for the project.
 
