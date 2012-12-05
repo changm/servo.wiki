@@ -70,7 +70,9 @@ Servo's rendering is entirely driven by a display list, a sequence of high-level
 
 ## Multi-process architecture
 
-Similar to chrome and WebKit2, we intend to have a trusted application process and multiple less trusted engine processes. The high-level API will in fact be IPC-based, likely with non-IPC implementations for testing and single-process use-cases, though it is expected most serious uses would use multiple processes.
+Similar to Chrome and WebKit2, we intend to have a trusted application process and multiple less trusted engine processes. The high-level API will in fact be IPC-based, likely with non-IPC implementations for testing and single-process use-cases, though it is expected most serious uses would use multiple processes.
+
+We do not intend to go to the same extreme ends as the chrome sandbox, mostly because locking down a sandbox is hard, dirty work and we would rather focus on other things. Additionally, we hope that Rust's type system solves a lot of the exploitable problems that sandboxes protect against. We particularly do not want to proxy OpenGL, as in Chrome.
 
 ## I/O and resource management
 
