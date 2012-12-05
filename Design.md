@@ -66,6 +66,8 @@ The interface to the DOM is not currently type safe - it is possible to manage n
 
 Servo's rendering is entirely driven by a display list, a sequence of high-level drawing commands output by the layout task. Servo's display list is deeply immutable so that it make be shared by parallel renderers and is entirely self-contained. This is in contrast to WebKit's renderer, which does not use a display list, and Gecko's, which uses a display list, but also consults additional information, some directly from the DOM.
 
+## Multi-process architecture
+
 ## I/O and resource management
 
 Web pages depend on a wide variety of external resources, with many mechanisms of retrieval and decoding. These resources get cached at multiple levels - on disk, in memory, in decoded form, distributed between parallel workers.
@@ -73,6 +75,3 @@ Web pages depend on a wide variety of external resources, with many mechanisms o
 Traditionally, browsers have been single-threaded, performing I/O on the 'main' thread, where the computation happens. This leads to latency problems. In Servo there is no 'main' thread and the loading of all external resources is handled by a single [resource manager] task.
 
 [resource manager]: https://github.com/mozilla/servo/blob/master/src/servo-gfx/resource/resource_task.rs
-
-## Multi-process architecture
-
