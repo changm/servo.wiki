@@ -52,7 +52,14 @@ Two complex data structures are involved in multi-task communication in this pip
 
 ### The COW DOM
 
-Servo's DOM is a tree with versioned nodes that may be shared between a single writer and many readers
+Servo's [DOM] is a tree with versioned nodes that may be shared between a single writer and many readers. The DOM uses a [copy-on-write] strategy to allow the writer to modify the DOM in parallel with readers. The writer is always the content task and the readers are always layout tasks or subtasks thereof.
+
+[DOM]: https://github.com/mozilla/servo/blob/master/src/servo/dom/node.rs
+[copy-on-write]: https://github.com/mozilla/servo/blob/master/src/servo/dom/cow.rs
+
+DOM nodes are Rust values whose lifetimes are managed by the JavaScript garbage collector. JavaScript accesses DOM nodes directly, as JSNatives - there is no XPCOM.
+
+The interface to the DOM is not currently type safe - it is possible to manage nodes incorrectly and end up dereferencing bogus pointers. Eliminating this unsafety is a high priority, but as DOM nodes have a necessarily complex lifecycle it will be difficult.
 
 ## Resource management
 
