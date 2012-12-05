@@ -50,6 +50,10 @@ The pipeline consists of three main tasks:
 
 Two complex data structures are involved in multi-task communication in this pipeline, the DOM and the display list. The DOM is communicated from content to layout and the display list from layout to the renderer. Figuring out an efficient and type-safe way to represent, share, and/or transmit these two structures is one of the major challenges for the project.
 
+### The COW DOM
+
+Servo's DOM is a tree with versioned nodes that may be shared between a single writer and many readers
+
 ## Resource management
 
 Asynchrony, caching strategy.
