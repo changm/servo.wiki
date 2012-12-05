@@ -34,6 +34,8 @@ Some ideas we are exploring or plan to.
 
 ## The task architecture
 
+[Diagram](tasks.pdf)
+
 Each [engine] instance can for now be thought of as a single tab or window, and manages a pipeline of tasks that accepts input, runs JavaScript against the DOM, performs layout, builds display lists, renders display lists to tiles and finally composites the final image to a surface.
 
 The pipeline consists of three main tasks:
