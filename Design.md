@@ -68,6 +68,10 @@ The interface to the DOM is not currently type safe - it is possible to manage n
 
 Servo's rendering is entirely driven by a display list, a sequence of high-level drawing commands output by the layout task. Servo's display list is deeply immutable so that it make be shared by parallel renderers and is entirely self-contained. This is in contrast to WebKit's renderer, which does not use a display list, and Gecko's, which uses a display list, but also consults additional information, some directly from the DOM.
 
+## JavaScript and DOM bindings
+
+Using SpiderMonkey, though would prefer to have pluggable engines. Each content task gets its own JavaScript runtime. Scripts will access the DOM directly instead of going through XPCOM. Should generate bindings from WebIDL.
+
 ## Multi-process architecture
 
 Similar to Chrome and WebKit2, we intend to have a trusted application process and multiple less trusted engine processes. The high-level API will in fact be IPC-based, likely with non-IPC implementations for testing and single-process use-cases, though it is expected most serious uses would use multiple processes.
