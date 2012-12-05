@@ -34,7 +34,18 @@ Some ideas we are exploring or plan to:
 
 ## The task architecture
 
+### Diagram
+
 ![(Diagram)](https://github.com/mozilla/servo/wiki/tasks.png)
+
+* Each box represents a Rust task.
+* Blue boxes represent the primary tasks in the browser pipeline.
+* Gray boxes represent tasks auxiliary to the browser pipeline.
+* White boxes represent worker tasks. Each such box represents several tasks, the precise number of which will vary with the workload.
+* Dashed lines indicate supervisor relationships.
+* Solid lines indicate communication channels.
+
+### Description
 
 Each [engine] instance can for now be thought of as a single tab or window, and manages a pipeline of tasks that accepts input, runs JavaScript against the DOM, performs layout, builds display lists, renders display lists to tiles and finally composites the final image to a surface.
 
