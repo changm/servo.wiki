@@ -28,7 +28,8 @@ Some ideas we are exploring or plan to:
 
 ### Challenges
 
-* _Parallel data structures_. We must maintain good straight-line performance and make complex shared types type-safe.
+* _Performance_. Parallel data structures and algorithms, particularly naive ones we are most likely to employ early on, involve tough trade offs. It's important to actually be fast.
+* _Parallel data structures_. Rust has a fairly novel type system, specifically to enable safe parallel types and algorithms, and we have to figure out how to use it effectively.
 * _Language immaturity_. The Rust compiler and language are not yet stable. Rust also has fewer libraries than C++ available; we can bind to C++ libraries, but that involves more work than simply using the C++ header files.
 * _Parallel-hostile libraries_. Some third-party libraries we need don't play well in multi-threaded environments. Fonts in particular have been difficult. Even if libraries are technically thread-safe, often thread safety is achieved through a library-wide mutex lock, harming our opportunities for parallelism.
 
