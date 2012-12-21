@@ -6,14 +6,17 @@ Some general goals for the near-term:
 test cases, and orient our work towards implementing them.
 * _Implement the entire Servo architecture, including a multi-process front end_. Although true sandboxing is not a near term goal, we want to design Servo's interface for sandboxing, and being multi-process from the start will make that easier.
 
+We have discussed milestones in the past. We may want to revisit ideas for milestones and dates, e.g. display Wikipedia, pass Acid1.
+
 ## Near-term
 
 ### Architecture, infrastructure, cleanup
 
-DOM and display list type safety; refactoring; test suite; bots; navigation
+DOM and display list type safety; refactoring; test suite; bots; navigation; unified caches
 
 ### Content
-* navigation
+
+navigation
 
 ##### Parsing
 
@@ -26,6 +29,20 @@ DOM and display list type safety; refactoring; test suite; bots; navigation
 
 ### Graphics
 ### Networking
+
+#### Fix problems with uv and `std::net` in Rust
+
+uv doesn't work on 32-bit platforms because of [abi issues](https://github.com/mozilla/rust/issues/2064).
+Fixing this could involve other [fixes to the ffi](https://github.com/mozilla/rust/issues/3678). [Related](https://github.com/mozilla/rust/issues/3321)
+
+`std::net` is very awkward to use and slow. It needs a complete redesign, in tandem with a [redesign of `core::io`](https://github.com/mozilla/rust/issues/4248)
+
+* Implement more of HTTP
+
+We have very primitive HTTP support, built upon the Rust standard library and the Joyent HTTP parser. Needs a lot of work. Big project. It can be a rewrite as the existing design is poor.
+
+Implement HTTPS, likely using NSS.
+
 ### Sandbox
 ### Frontend
 ### Web API's
