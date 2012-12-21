@@ -30,16 +30,16 @@ navigation
 ### Graphics
 ### Networking
 
-#### Fix problems with uv and `std::net` in Rust
+##### Fix problems with uv and `std::net` in Rust
 
 uv doesn't work on 32-bit platforms because of [abi issues](https://github.com/mozilla/rust/issues/2064).
 Fixing this could involve other [fixes to the ffi](https://github.com/mozilla/rust/issues/3678). [Related](https://github.com/mozilla/rust/issues/3321)
 
 `std::net` is very awkward to use and slow. It needs a complete redesign, in tandem with a [redesign of `core::io`](https://github.com/mozilla/rust/issues/4248)
 
-* Implement more of HTTP
+##### Implement more of HTTP
 
-We have very primitive HTTP support, built upon the Rust standard library and the Joyent HTTP parser. Needs a lot of work. Big project. It can be a rewrite as the existing design is poor.
+We have very primitive HTTP support, built upon the Rust standard library and the Joyent HTTP parser. Needs a lot of work. It can be a rewrite as the existing design is poor.
 
 Implement HTTPS, likely using NSS.
 
