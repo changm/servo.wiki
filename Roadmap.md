@@ -35,7 +35,7 @@ navigation
 uv doesn't work on 32-bit platforms because of [abi issues](https://github.com/mozilla/rust/issues/2064).
 Fixing this could involve other [fixes to the ffi](https://github.com/mozilla/rust/issues/3678). [Related](https://github.com/mozilla/rust/issues/3321)
 
-`std::net` is very awkward to use and slow. It needs a complete redesign, in tandem with a [redesign of `core::io`](https://github.com/mozilla/rust/issues/4248)
+`std::net` is very awkward to use and [slow](https://mail.mozilla.org/pipermail/rust-dev/2012-December/002773.html). It needs a complete redesign, in tandem with a [redesign of `core::io`](https://github.com/mozilla/rust/issues/4248)
 
 ##### Implement more of HTTP
 
