@@ -13,15 +13,14 @@ test cases, and orient our work towards implementing them.
 DOM and display list type safety; refactoring; test suite; bots; navigation
 
 ### Content
-
 * navigation
 
-#### Parsing
+##### Parsing
 
 * make sure all parsing is asynchronous. we should never (or rarely) be blocking on parsing
 
-#### JavaScript
-#### DOM bindings
+##### JavaScript
+##### DOM bindings
 
 ### Layout
 
