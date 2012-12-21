@@ -41,7 +41,7 @@ Fixing this could involve other [fixes to the ffi](https://github.com/mozilla/ru
 
 We have very primitive HTTP support, built upon the Rust standard library and the Joyent HTTP parser. Needs a lot of work. It can be a rewrite as the existing design is poor.
 
-Implement HTTPS, likely using NSS.
+Implement [HTTPS](https://github.com/mozilla/servo/issues/235), likely using [NSS](https://github.com/mozilla/servo/issues/59).
 
 ### Sandbox
 ### Frontend
