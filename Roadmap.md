@@ -18,9 +18,12 @@ DOM and display list type safety; refactoring; test suite; bots; navigation; uni
 
 navigation
 
+interface design, content deals with a lot of messages to and from different sources. needs a clear strategy. how are DOM events sourced and routed? likewise input events? various parser message flows.
+
 ##### Parsing
 
 * make sure all parsing is asynchronous. we should never (or rarely) be blocking on parsing
+* parse inline JavaScript and CSS
 
 ##### JavaScript
 ##### DOM bindings
