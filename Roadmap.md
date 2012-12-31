@@ -25,9 +25,22 @@ interface design, content deals with a lot of messages to and from different sou
 * parse inline JavaScript and CSS
 
 ##### JavaScript
+
+* Get basic JavaScript support up and running, enough to implement simple animations and the like. Get `onclick` working. Maybe navigation too.
+
 ##### DOM bindings
 
+* We need the beginnings of a non-toy, production DOM.
+
+* This may depend on some Rust work to implement safe single inheritance. We can use unsafe code in the meantime.
+
+* We need to decide how much copy on write (COW) we want to do. pcwalton and brson are beginning to think that COW should be shelved over complexity and performance issues.
+
 ### Layout
+
+* We need floats to pass Acid1 and to render most Web content.
+
+* 
 
 ### Graphics
 ### Networking
