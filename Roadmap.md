@@ -43,6 +43,13 @@ interface design, content deals with a lot of messages to and from different sou
 * 
 
 ### Graphics
+
+##### Image decoding
+
+Our current image-decoding library, stb-image, is slow, not suitable for a web browser. We need our own image decoding library, initially based off existing high-performance decoders, and expandable to Rust-based decoders later.
+
+https://github.com/mozilla/servo/issues/237
+
 ### Networking
 
 ##### Fix problems with uv and `std::net` in Rust
