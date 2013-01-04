@@ -11,7 +11,13 @@ We have discussed milestones in the past. We may want to revisit ideas for miles
 
 ### Architecture, infrastructure, cleanup
 
-DOM and display list type safety; refactoring; test suite; bots; navigation; unified caches
+DOM and display list type safety; refactoring; test suite; bots; navigation
+
+##### Unified in-memory caches
+
+There are many caches all up and down the browser stack, for things like images, fonts, glyphs, text runs, and numerous unimagined future things. Additionally servo often has dual caches for any particular thing, one remote cache in a dedicated task and another task-local cache. As control over memory usage is critical in web browsers we should plan on making this robust from the outset.
+
+https://github.com/mozilla/servo/issues/238
 
 ### Content
 
