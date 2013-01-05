@@ -42,6 +42,8 @@ interface design, content deals with a lot of messages to and from different sou
 
 * We need to decide how much copy on write (COW) we want to do. pcwalton and brson are beginning to think that COW should be shelved over complexity and performance issues.
 
+* Gecko uses a very advanced system for generating DOM bindings from WebIDL (the Paris bindings), developed through years of experience. It is apparently very good, so we should adopt it for servo as well. https://github.com/mozilla/servo/issues/240
+
 ### Layout
 
 * We need floats to pass Acid1 and to render most Web content.
