@@ -19,6 +19,12 @@ There are many caches all up and down the browser stack, for things like images,
 
 https://github.com/mozilla/servo/issues/238
 
+##### Local storage
+
+Servo doesn't have any local storage. This will be needed for history, bookmarks, caching and a million other things. At this time we are inclined to use LevelDB for everything, so a good place to start would be LevelDB bindings. Then move on to some of the common browser features and figure out how to integrate them into the engine.
+
+https://github.com/mozilla/servo/issues/244
+
 ### Content
 
 navigation
