@@ -83,6 +83,13 @@ https://github.com/mozilla/servo/issues/241
 
 ### HTML
 ### CSS
+
+##### Rewrite rust-css
+
+rust-css is our CSS parser and selector matching library. It is currently a thin wrapper around NetSurf's libcss library. Ideally we can rewrite this in two phases - first the parser, then the selector matcher, but they may be too intertwined for that to be a viable strategy.
+
+https://github.com/mozilla/servo/issues/243
+
 ### Web API's
 ### Codecs
 ### Networking
