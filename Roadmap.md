@@ -70,9 +70,14 @@ https://github.com/mozilla/servo/issues/239
 ### Frontend
 ### Web API's
 ### Performance measurement
+
 ### Testing
 
-* Instrumentation
+##### Instrumentation
+
+We need to be able to make repeatable performance measurements of various kinds. There is very minimal code for this already in servo in the form of a time function, but we need much more. We want servo designed for gecko-style telemetry from the beginning, so it would serve us well to do some up-front investigation into what they are doing.
+
+https://github.com/mozilla/servo/issues/241
 
 ## Long-term
 
