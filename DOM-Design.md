@@ -15,3 +15,7 @@ This new DOM implementation currently exposes an unsafe interface in a few ways:
 I believe there are solutions to each of these problems, and of course fixing them is a high priority for the project. But note that, as I described before, there will always be some unsafe code relating to node memory management as part of the TCB, because SpiderMonkey's garbage collector manages the nodes. The goals are (a) to use as little unsafe code as possible, and, most importantly, (b) to prevent the unsafeness from leaking out into script and layout code.
 
 Finally, note that the copy-on-write scheme is not yet implemented; right now script will just block on layout. Fixing this is a high priority as well.
+
+# Relevant source files
+
+* https://github.com/mozilla/servo/blob/dom/src/servo/dom/node.rs
