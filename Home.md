@@ -3,6 +3,7 @@
 * [Submodule descriptions](https://github.com/mozilla/servo/blob/master/src/README.md)
 * [[Roadmap]] - milestones
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
+* [Buildbot](http://192.155.81.219:8010/)
 
 Older information
 
