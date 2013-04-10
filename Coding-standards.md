@@ -1,3 +1,4 @@
+We follow the [Rust coding conventions](https://github.com/mozilla/rust/wiki/Note-style-guide)
 
 ## Platform specific code
 
