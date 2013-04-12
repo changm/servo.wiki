@@ -7,6 +7,9 @@
 * [[Coding standards]]
 * [IRC](http://chat.mibbit.com/?server=irc.mozilla.org&channel=%23servo) - #servo on irc.mozilla.org
 
+* [[Priority of CSS Properties]]
+* [[Priority of DOM Bindings]]
+
 Older information
 
 [[Using Rust Spidermonkey Prototype]]  
