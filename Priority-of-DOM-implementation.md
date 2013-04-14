@@ -1,4 +1,4 @@
-Consisting both of specific DOM specs and broad functionality that are unimplemented and/or unimplemented. Status: very incomplete.
+Consisting both of specific DOM specs and broad functionality that are missing and/or unimplemented. Status: very incomplete.
 
 Unprioritized:
 * Event dispatching
