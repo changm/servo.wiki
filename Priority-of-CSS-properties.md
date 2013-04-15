@@ -6,17 +6,17 @@
 * color
 * text-align
 * line-height
-* font-family
-* font-size
-* font-style
+* font-family (newbie maybe)
+* font-size (newbie maybe)
+* font-style (newbie maybe)
 * vertical-align
 * text-decoration
 * text-transform
 * top, left, bottom, right
-* border (and syncing related pseudo-properties)
-* margin (and syncing related pseudo-properties)
-* padding (and syncing related pseudo-properties)
-* background (and syncing background-color, background-repeat, background-position, background-attachment, background-image)
+* border (and syncing related pseudo-properties) (newbie)
+* margin (and syncing related pseudo-properties) (newbie)
+* padding (and syncing related pseudo-properties) (newbie)
+* background (and syncing background-color, background-repeat, background-position, background-attachment, background-image) (newbie)
 * overflow
 * visibility
 
