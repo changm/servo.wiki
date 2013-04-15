@@ -15,6 +15,8 @@ Unimplemented webIDL/binding features:
 * Ability to set up Window as the global object
 * ...
 
+See https://github.com/mozilla/servo/blob/master/src/servo/dom/bindings/codegen/test/TestCodeGen.webidl
+
 Incomplete work:
 * Majority of proxy hooks
 * DOMString conversions according to spec
