@@ -13,6 +13,7 @@ Unimplemented webIDL/binding features:
 * Date
 * Attributes
 * Overloads
+* Clamping
 * Ability to set up Window as the global object
 * ...
 
