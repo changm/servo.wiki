@@ -6,3 +6,4 @@
 * [[Meeting 2012-07-20]] (text; rendering; floating-point; rendering; content; events; image decoding)
 * [[Meeting 2013-04-01]] (Rust 0.6; license; dependency updates; goals and milestones)
 * [[Meeting 2013-04-15]] (release automation, dom issues)
+* [[Meeting 2013-04-22]] (color formatting)
