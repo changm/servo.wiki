@@ -4,6 +4,7 @@
 * [[Roadmap]] - milestones
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
 * [Buildbot](http://192.155.81.219:8010/)
+* [[Contributing]]
 * [[Coding standards]]
 * [IRC](http://chat.mibbit.com/?server=irc.mozilla.org&channel=%23servo) - #servo on irc.mozilla.org
 * [[Priority of CSS Properties]]
