@@ -7,3 +7,4 @@
 * [[Meeting 2013-04-01]] (Rust 0.6; license; dependency updates; goals and milestones)
 * [[Meeting 2013-04-15]] (release automation, dom issues)
 * [[Meeting 2013-04-22]] (color formatting)
+* [[Meeting 2013-04-29]] (submodules; color formats; GL)
