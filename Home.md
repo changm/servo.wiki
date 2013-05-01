@@ -6,7 +6,7 @@
 * [Buildbot](http://192.155.81.219:8010/)
 * [[Contributing]]
 * [[Coding standards]]
-* [IRC](http://chat.mibbit.com/?server=irc.mozilla.org&channel=%23servo) - #servo on irc.mozilla.org
+* [IRC](http://chat.mibbit.com/?server=irc.mozilla.org&channel=%23servo) - #servo on irc.mozilla.org ([Logs](http://irclog.gr/#browse/irc.mozilla.org/servo))
 * [[Priority of CSS Properties]]
 * [[Priority of DOM Bindings]]
 * [[Priority of DOM implementation]]
