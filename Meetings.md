@@ -8,3 +8,4 @@
 * [[Meeting 2013-04-15]] (release automation, dom issues)
 * [[Meeting 2013-04-22]] (color formatting)
 * [[Meeting 2013-04-29]] (submodules; color formats; GL)
+* [[Meeting 2013-05-06]] (floats; releng; gfx)
