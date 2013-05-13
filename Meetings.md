@@ -9,3 +9,4 @@
 * [[Meeting 2013-04-22]] (color formatting)
 * [[Meeting 2013-04-29]] (submodules; color formats; GL)
 * [[Meeting 2013-05-06]] (floats; releng; gfx)
+* [[Meeting 2013-05-13]] (hiring; interns; misc)
