@@ -7,4 +7,4 @@ This is an opportunity familiarize with Rust and Servo.
 
 ## Major projects
 
-* Fix the cow dom
+* Reimplement the COW DOM [#447](https://github.com/mozilla/servo/issues/447)
