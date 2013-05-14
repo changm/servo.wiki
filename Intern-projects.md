@@ -8,3 +8,6 @@ This is an opportunity familiarize with Rust and Servo.
 ## Major projects
 
 * Reimplement the COW DOM [#447](https://github.com/mozilla/servo/issues/447)
+* Display list data structure / progressive images / video
+* Performance monitoring
+* Navigation
