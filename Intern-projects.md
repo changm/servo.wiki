@@ -2,7 +2,9 @@
 
 ## Warmup
 
-Implement [borders](http://www.w3.org/TR/CSS2/box.html#border-properties) to relative completion. [[#444]] (this may have some overlap with Seth's work - talk to him).
+This is an opportunity familiarize with Rust and Servo.
+
+Support all CSS units [#445](https://github.com/mozilla/servo/issues/445)
 
 ## Major projects
 
