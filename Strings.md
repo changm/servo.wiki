@@ -6,14 +6,19 @@ How do I represent interned strings?
 * bz likes the idea of having interned strings be a subclass of normal strings
 * Want comparison between a regular string and an interned string to not require interning the regular string first.
 * In the JS engine JSAtom is just a subclass of JSString.
+
 # Mutability
+
 Should our strings be mutable?
 * Gecko has mutable strings and this is bad for performance
 * Shows up in microbenchmarks
 * Immutable strings and string builders
+
 # Interned strings again
+
 How about sharing?
 * CSS parser and DOM code
+
 What are interned?
 * Tag names on DOM nodes
 * Attribute names on DOM nodes
@@ -30,14 +35,18 @@ Prevent the layout task from taking strong references to interned strings
 * StaticInternedString
 * RefCountedInternedString
 Nice thing about interned strings: Precomputed hash codes. This is used for the bloom filter.
+
 # Cost of creating string objects
+
 * Constructors and especially destructors are expensive
 * No static typing
 * JS string comes in, want to create a Gecko DependentString, constructor was expensive because it had to check whether it was a DependentString
 * Would be nice to avoid hacks like that
 * 3 cases that Gecko has: ref counted versus owned versus dependent string versus null-terminated versus stack buffer
 * Stay as simple as possible, don't add new string types unless they're really necessary!
+
 # Encodings: UTF-8 versus UTF-16
+
 * We use UTF-16 in Gecko but UTF-8 in Servo
 * Gecko (and WK) uses a ASCII encoding for text runs
 * Could do something DOM-specific to avoid UTF-16 -> UTF-8 conversions in pure DOM->JS microbenchmarky calls
