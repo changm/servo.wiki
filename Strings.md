@@ -5,6 +5,7 @@ How do I represent interned strings?
   - not clear how comparison works.
 * bz likes the idea of having interned strings be a subclass of normal strings
 * Want comparison between a regular string and an interned string to not require interning the regular string first.
+* This can be done by just following the pointers and comparing the contents.
 * In the JS engine JSAtom is just a subclass of JSString.
 
 # Mutability
@@ -28,13 +29,13 @@ What are interned?
 * Tag selectors
 * Class selectors
 * ID selectors
-During selector matching, we do not need to intern anything
-Prevent the layout task from taking strong references to interned strings
-3 kinds of strings:
-* HeapString
-* StaticInternedString
-* RefCountedInternedString
-Nice thing about interned strings: Precomputed hash codes. This is used for the bloom filter.
+* During selector matching, we do not need to intern anything
+* We must prevent the layout task from taking strong references to interned strings. If layout needs to hold onto the string, it must copy it. This is usually not in performance-critical code, so this is OK.
+* 3 kinds of strings:
+  - HeapString
+  - StaticInternedString
+  - RefCountedInternedString
+* Nice thing about interned strings: Precomputed hash codes. This is used for the Bloom filter.
 
 # Cost of creating string objects
 
