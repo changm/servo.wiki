@@ -12,3 +12,4 @@
 * [[Meeting 2013-05-13]] (hiring; interns; misc)
 * [[Meeting 2013-05-20]] (release eng; interns)
 * [[Meeting 2013-06-03]] (layout; misc)
+* [[Meeting 2013-06-10]] (css; strings; layout)
