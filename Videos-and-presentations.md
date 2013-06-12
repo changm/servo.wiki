@@ -1,3 +1,5 @@
+Here are some videos, presentations, and other media that various contributors have created so far.
+
 # Public Things
 
 * [Servo: A Parallel Browser Engine](https://air.mozilla.org/intern-presentations-20121120/) This presentation by Brian Burg (a former Servo intern) covers quite a bit.
