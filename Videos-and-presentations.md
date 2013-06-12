@@ -6,5 +6,5 @@ Here are some videos, presentations, and other media that various contributors h
 
 # Internal Things
 
-* [Introduction to Servo Project](https://vreplay.mozilla.com/replay/showRecordDetails.html?recId=439) This was an internal conference that was recorded.
+* [Introduction to Servo Project](https://vreplay.mozilla.com/replay/showRecordDetails.html?recId=439) This was an internal conference that was recorded. (currently private to contributors, but should be public soon)
 * [Fireside Chat with Brendan Eich](https://air.mozilla.org/fireside-chat-3/) This covers the high level goals of the Rust and Servo projects.
