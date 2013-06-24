@@ -15,3 +15,4 @@
 * [[Meeting 2013-06-10]] (css; strings; layout)
 * [[Meeting 2013-06-14]] (dbaron layout braindump)
 * [[Meeting 2013-06-17]] (GPU rendering)
+* [[Meeting 2013-06-24]] (interning; 0.7; rendering)
