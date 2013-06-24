@@ -3,7 +3,7 @@
 * [Submodule descriptions](https://github.com/mozilla/servo/blob/master/src/README.md)
 * [[Roadmap]] - milestones
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
-* [Buildbot](http://192.155.81.219:8010/)
+* [Bors' queue](http://servo-buildbot.pub.build.mozilla.org/bors/bors.html)
 * [[Contributing]]
 * [[Coding standards]]
 * [IRC](http://chat.mibbit.com/?server=irc.mozilla.org&channel=%23servo) - #servo on irc.mozilla.org ([Logs](http://irclog.gr/#browse/irc.mozilla.org/servo))
