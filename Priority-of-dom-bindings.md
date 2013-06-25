@@ -5,7 +5,6 @@ Unimplemented webIDL/binding features:
 * Expando properties
 * Cross-domain wrappers
 * Sequences
-* Dictionaries
 * Exceptions
 * Constants
 * Callbacks
