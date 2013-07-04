@@ -11,7 +11,6 @@ Unimplemented webIDL/binding features:
 * Arrays
 * Date
 * Annotations
-* Overloads
 * Clamping
 * Ability to set up Window as the global object
 * ...
@@ -23,3 +22,6 @@ Incomplete work:
 * DOMString conversions according to spec
 * Nonfatal enumeration behaviour
 * ...
+
+Untested:
+* Overloads
