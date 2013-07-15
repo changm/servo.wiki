@@ -17,3 +17,4 @@
 * [[Meeting 2013-06-17]] (GPU rendering)
 * [[Meeting 2013-06-24]] (interning; 0.7; rendering)
 * [[Meeting 2013-07-01]] (GPU; CSS)
+* [[Meeting 2013-07-15]] (compositing; DOM wrappers; general Servo viability; work items updates)
