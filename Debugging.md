@@ -1,4 +1,4 @@
-# Source information
+### Source information
 
 If you build Servo with `make RUSTFLAGS="-Z debug-info"` then the binaries will
 include source line information.  So for example you can do
@@ -13,7 +13,7 @@ doesn't, yet.
 To see the `rustc` command lines, use `make VERBOSE=1`.
 
 
-# Debugging memory management failures
+### Debugging memory management failures
 
 Some notes from `kmc`:
 
