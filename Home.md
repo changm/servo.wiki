@@ -7,7 +7,7 @@
 * [[Debugging]]
 * [[Coding standards]]
 * [[Videos and presentations]] - About servo and some general background on browser implementation
-* [[General implementation and design notes]] - Useful topics for learning about browser implementation
+* [[General implementation and design notes]] - Key research and important topics for learning about browser implementation
 * [IRC](http://chat.mibbit.com/?server=irc.mozilla.org&channel=%23servo) - #servo on irc.mozilla.org ([Logs](http://irclog.gr/#browse/irc.mozilla.org/servo))
 * [Bors's queue](http://servo-buildbot.pub.build.mozilla.org/bors/bors.html)
 * [[Priority of CSS Properties]]
