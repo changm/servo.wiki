@@ -12,6 +12,7 @@
 * [[Priority of CSS Properties]]
 * [[Priority of DOM Bindings]]
 * [[Priority of DOM implementation]]
+* [[Videos and presentations]] - About servo and some general background on browser implementation
 
 Older information
 
