@@ -18,6 +18,7 @@
 * [[Meeting 2013-06-24]] (interning; 0.7; rendering)
 * [[Meeting 2013-07-01]] (GPU; CSS)
 * [[Meeting 2013-07-15]] (compositing; DOM wrappers; general Servo viability; work items updates)
+* [[CSS selector matching meeting 2013-07-19]] 
 * [[Meeting 2013-07-22]] (reftests & content tests; remaining float work; JS wrapper strategy update)
 * [[Leo Meyerovich visit 2013-07-22]] (parallel layout and performance)
 * [[Meeting-2013-07-29]] (meeting time; DOM priorities; CSS parser walthrough; benchmarks)
