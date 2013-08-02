@@ -13,6 +13,7 @@ Notes were not taken during the meeting, but here is a summary of what was discu
 * There is no string interning, but this will need to be in place later for performance reasons.
 * There is a desire to make the CSS parser and selector matching system usable by other projects, but it's not quite clear how to do this yet, since selector matching is a pretty core component of the browser.
 * Parallelism: if subparsers are needed for the `ComponentValue`s then we could run these in parallel. This will need testing to see if it is a win.
+* Numeric literals can be stored as i32 and f32.
 
 # Further Work Needed
 
