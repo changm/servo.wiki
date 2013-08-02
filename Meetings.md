@@ -22,3 +22,4 @@
 * [[Meeting 2013-07-22]] (reftests & content tests; remaining float work; JS wrapper strategy update)
 * [[Leo Meyerovich visit 2013-07-22]] (parallel layout and performance)
 * [[Meeting-2013-07-29]] (meeting time; DOM priorities; CSS parser walthrough; benchmarks)
+* [[rust-cssparser code walk 2013-08-02]] (review of rust-cssparser and q&a)
