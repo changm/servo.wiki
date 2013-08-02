@@ -19,4 +19,4 @@ Notes were not taken during the meeting, but here is a summary of what was discu
 
 * Style system including parsers for properties, etc.
 * String interning
-* Performance comparison against netsurfcss.
+* Performance comparison against netsurfcss - suggestion of jQuery UI and bootstrap.
