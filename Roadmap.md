@@ -5,7 +5,9 @@ Some general goals for the near-term:
 * _Demonstrate good performance at tasks that are hard for other engines._ Servo aims to have better latency and throughput than existing engines in modern workloads. We need to identify these scenarios, create test cases, and orient our work towards implementing them. Latency is particularly important for user experience demos; throughput is good for benchmarks.
 * _Implement the entire Servo architecture, including a multi-process front end_. Although true sandboxing is not a near term goal, we want to design Servo's interface for sandboxing, and being multi-process from the start will make that easier.
 
-We have discussed milestones in the past. We may want to revisit ideas for milestones and dates, e.g. display Wikipedia, pass Acid1.
+## Milestones / Releases
+
+We are currently still working on the first numbered release, [[Version 0.1]]. That release will be gated on features, and subsequent releases will likely be time based just like Rust and Firefox.
 
 ## Near-term
 
