@@ -4,7 +4,7 @@ Notes were not taken during the meeting, but here is a summary of what was discu
 
 * rust-cssparser is based on the [CSS3 Syntax Module](http://dev.w3.org/csswg/css-syntax/).
 * Currently rust-cssparser consumes a `~str` and returns a tree of `ComponentValue`. The tokenizer and the component value parser are intertwined, in that when a `(`, `[`, or `{` token is encountered, it parses the block and then continues tokenizing.
-* The unit of `Dimension` component values (eg. `em in `1.4em`) is stored as a `~str`. It could be an enum of known units.
+* The unit of `Dimension` component values (eg. `em` in `1.4em`) is stored as a `~str`. It could be an enum of known units.
 * Component values can be parsed into generic rules and declarations that contain component values themselves.
 * Further parsing is required by a style system to parse specific rules and properties from the `ComponentValue` parts. Each property will need a custom parser. For example `font-family` and `font-weight` accept very different things.
 
