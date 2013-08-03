@@ -3,6 +3,7 @@ These are the criteria for releasing the first numbered version of Servo. This l
 # Main points
 
 * Pass acid1
+* DLBI
 * First pass at embedding API
 * Android support
 * Support for some initial subset of the [[Benchmarks]]
@@ -11,6 +12,10 @@ These are the criteria for releasing the first numbered version of Servo. This l
 ## Acid1
 
 Not much to say other than this should fully pass.
+
+## DLBI
+
+We need some sort of invalidation, probably display-list based. At the moment we repaint the entire page whenever anything changes. This extreme inefficiency makes benchmarks of any dynamic HTML somewhat meaningless.
 
 ## Embedding
 
