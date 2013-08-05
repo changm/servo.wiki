@@ -37,3 +37,4 @@ These are some benchmarks other browsers use. Perhaps some of these are reasonab
 
 * http://www.tomshardware.com/reviews/chrome-27-firefox-21-opera-next,3534.html
 * http://trac.webkit.org/wiki/JavaScript%20and%20DOM%20Benchmarks
+* https://groups.google.com/a/chromium.org/forum/#!topic/blink-dev/-R47hzmkdig
