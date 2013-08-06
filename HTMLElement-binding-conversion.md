@@ -1,3 +1,5 @@
+Find all webidl files at http://mxr.mozilla.org/mozilla-central/source/dom/webidl/. When integrating in Servo, comment out anything that causes a python error when generating bindings. Similarly, feel free to comment out anything that causes a compile error when building the bindings.
+
 # Elements
 
 - ~~HTMLAnchorElement~~ (jdm)
