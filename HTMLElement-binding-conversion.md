@@ -16,7 +16,7 @@ When integrating them into Servo, comment out anything that causes a python erro
 - ~~HTMLHeadElement~~ (jdm)
 - ~~HTMLHtmlElement~~ (jdm)
 - HTMLIframeElement
-- HTMLImageElement
+- HTMLImageElement (jdm)
 - HTMLInputElement
 - HTMLItalicElement
 - HTMLLinkElement
