@@ -34,3 +34,8 @@
 - HTMLTitleElement
 - HTMLUListElement
 - UnknownElement
+
+# Other nodes
+- ~~Text~~ (jdm)
+- Comment
+- Doctype
