@@ -2,6 +2,8 @@ Find all webidl files at http://mxr.mozilla.org/mozilla-central/source/dom/webid
 
 When integrating them into Servo, comment out anything that causes a python error when generating bindings. Similarly, feel free to comment out anything that causes a nontrivial compile error when building the bindings (ie. more complicated than `HTMLFooElement doesn't implement a method named Bar`, where you can define the Bar method on the type).
 
+https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is a good reference for what's required for typical elements.
+
 # Elements
 
 - ~~HTMLAnchorElement~~ (jdm)
