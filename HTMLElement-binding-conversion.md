@@ -1,4 +1,6 @@
-Find all webidl files at http://mxr.mozilla.org/mozilla-central/source/dom/webidl/. When integrating in Servo, comment out anything that causes a python error when generating bindings. Similarly, feel free to comment out anything that causes a nontrivial compile error when building the bindings (ie. more complicated than `HTMLFooElement doesn't implement a method named Bar`, where you can define the Bar method on the type).
+Find all webidl files at http://mxr.mozilla.org/mozilla-central/source/dom/webidl/.
+
+When integrating them into Servo, comment out anything that causes a python error when generating bindings. Similarly, feel free to comment out anything that causes a nontrivial compile error when building the bindings (ie. more complicated than `HTMLFooElement doesn't implement a method named Bar`, where you can define the Bar method on the type).
 
 # Elements
 
