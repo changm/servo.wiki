@@ -10,6 +10,7 @@ These are the criteria for releasing the first numbered version of Servo. This l
 * The code name shall be ["Santa Claus Conquers the Martians"](http://en.wikipedia.org/wiki/Santa_Claus_Conquers_the_Martians)
 * no segfaults
 * arewefastyet/arewesmallyet simple site for basic memory use and profiling data
+* minimal automation/docs for creating releases
 
 ## Acid1
 
