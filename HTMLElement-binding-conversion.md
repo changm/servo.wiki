@@ -1,6 +1,6 @@
 # Elements
 
-- HTMLAnchorElement
+- ~~HTMLAnchorElement~~ (jdm)
 - HTMLAsideElement
 - HMTLBRElement
 - HTMLBodyElement
@@ -9,8 +9,8 @@
 - HTMLFontElement
 - HTMLFormElement
 - HTMLHRElement
-- HTMLHeadElement (jdm)
-- HTMLHtmlElement (jdm)
+- ~~HTMLHeadElement~~ (jdm)
+- ~~HTMLHtmlElement~~ (jdm)
 - HTMLIframeElement
 - HTMLImageElement
 - HTMLInputElement
