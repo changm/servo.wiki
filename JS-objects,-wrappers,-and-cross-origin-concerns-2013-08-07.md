@@ -1,5 +1,3 @@
-# JS wrappers and document.domain 2013-08-07
-
 ## attending
 
 **jdm**, **kmc**, **jst**, **bz**, **jack**, **bholley**, **pcwalton**, **mrbkap**
