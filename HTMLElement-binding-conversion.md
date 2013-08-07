@@ -11,14 +11,14 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 - HMTLBRElement
 - HTMLBodyElement
 - HTMLBoldElement
-- HTMLDivElement (jdm)
+- ~~HTMLDivElement~~ (jdm)
 - HTMLFontElement
 - HTMLFormElement
 - HTMLHRElement
 - ~~HTMLHeadElement~~ (jdm)
 - ~~HTMLHtmlElement~~ (jdm)
 - HTMLIframeElement
-- HTMLImageElement (jdm)
+- ~~HTMLImageElement~~ (jdm)
 - HTMLInputElement
 - HTMLItalicElement
 - HTMLLinkElement
