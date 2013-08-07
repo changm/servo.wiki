@@ -13,6 +13,7 @@
 * [[Priority of CSS Properties]]
 * [[Priority of DOM Bindings]]
 * [[Priority of DOM implementation]]
+* [[HTMLElement binding conversion]]
 
 Older information
 
