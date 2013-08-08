@@ -37,7 +37,7 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 - HTMLTableCellElement (saneyuki)
 - HTMLTableElement (saneyuki)
 - HTMLTableRowElement (saneyuki)
-- HTMLTitleElement (ysuzuki)
+- ~~HTMLTitleElement~~ (ysuzuki)
 - HTMLUListElement (sonwow)
 - UnknownElement
 
