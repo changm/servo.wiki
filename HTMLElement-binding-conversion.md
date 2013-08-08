@@ -7,7 +7,7 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 # Elements
 
 - ~~HTMLAnchorElement~~ (jdm)
-- HTMLAsideElement : -> `HTMLElement`
+- HTMLAsideElement (saneyuki): -> `HTMLElement`
 - HTMLBRElement (recrack)
 - HTMLBodyElement (june0cho)
 - HTMLBoldElement : -> `HTMLElement`
@@ -22,13 +22,13 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 - HTMLInputElement
 - HTMLItalicElement (saneyuki): -> `HTMLElement`
 - HTMLLinkElement (recrack)
-- HTMLListItemElement : -> `HTMLLIElement`
+- HTMLListItemElement (saneyuki): -> `HTMLLIElement`
 - HTMLMetaElement (saneyuki)
 - HTMLOListElement (smellman)
 - HTMLOptionElement
 - ~~HTMLParagraphElement~~ (saneyuki)
 - ~~HTMLScriptElement~~ (saneyuki)
-- HTMLSectionElement : -> `HTMLElement`
+- HTMLSectionElement (saneyuki): -> `HTMLElement`
 - HTMLSelectElement
 - HTMLSmallElement (ysuzuki)
 - ~~HTMLSpanElement~~ (saneyuki)
