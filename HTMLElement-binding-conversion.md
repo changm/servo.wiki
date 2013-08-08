@@ -9,7 +9,7 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 - ~~HTMLAnchorElement~~ (jdm)
 - HTMLAsideElement
 - HTMLBRElement
-- HTMLBodyElement
+- HTMLBodyElement (june0cho)
 - HTMLBoldElement
 - ~~HTMLDivElement~~ (jdm)
 - HTMLFontElement
