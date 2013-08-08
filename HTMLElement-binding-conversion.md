@@ -19,11 +19,11 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 - ~~HTMLHtmlElement~~ (jdm)
 - HTMLIframeElement (jdm)
 - ~~HTMLImageElement~~ (jdm)
-- HTMLInputElement
+- HTMLInputElement (saneyuki)
 - HTMLItalicElement (saneyuki): -> `HTMLElement`
 - HTMLLinkElement (recrack)
 - HTMLListItemElement (saneyuki): -> `HTMLLIElement`
-- HTMLMetaElement (saneyuki)
+- ~~HTMLMetaElement~~ (saneyuki)
 - ~~HTMLOListElement~~ (smellman)
 - HTMLOptionElement
 - ~~HTMLParagraphElement~~ (saneyuki)
@@ -32,10 +32,10 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 - HTMLSelectElement
 - HTMLSmallElement (ysuzuki)
 - ~~HTMLSpanElement~~ (saneyuki)
-- HTMLStyleElement (saneyuki)
+- ~~HTMLStyleElement~~ (saneyuki)
 - HTMLTableBodyElement (saneyuki): -> `HTMLTableSectionElement`.
 - HTMLTableCellElement (saneyuki)
-- HTMLTableElement (saneyuki)
+- ~~HTMLTableElement~~ (saneyuki)
 - HTMLTableRowElement (saneyuki)
 - ~~HTMLTitleElement~~ (ysuzuki)
 - HTMLUListElement (sonwow)
