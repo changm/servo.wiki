@@ -70,7 +70,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLTableColElement_
 - ~~HTMLTableElement~~ (saneyuki)
 - HTMLTableRowElement (saneyuki)
-- _HTMLTableSelectionElement_
+- _HTMLTableSelectionElement_ (saneyuki)
 - _HTMLTemplateElement_
 - _HTMLTextAreaElement_
 - _HTMLTimeElement_
