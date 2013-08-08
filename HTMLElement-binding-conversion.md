@@ -4,41 +4,80 @@ When integrating them into Servo, comment out anything that causes a python erro
 
 https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is a good reference for what's required for typical elements.
 
+Elements styled _like this_ don't exist in Servo yet, so they need to be created and added to the HTML parser.
+
 # Elements
 
 - ~~HTMLAnchorElement~~ (jdm)
+- _HTMLAppletElement_
+- _HTMLAreaElement_
+- _HTMLAudioElement_
 - ~~HTMLAsideElement~~ (saneyuki): -> `HTMLElement`
 - HTMLBRElement (recrack)
+- _HTMLBaseElement_
 - ~~HTMLBodyElement~~ (june0cho)
 - ~~HTMLBoldElement~~ : -> `HTMLElement`
+- _HTMLButtonElement_
+- _HTMLCanvasElement_
+- _HTMLDataElement_
+- _HTMLDataListElement_
+- _HTMLDirectoryElement_
 - ~~HTMLDivElement~~ (jdm)
+- _HTMLDListElement_
+- _HTMLEmbedElement_
+- _HTMLFieldSetElement_
 - HTMLFontElement
 - HTMLFormElement (sonwow)
+- _HTMLFrameElement_
+- _HTMLFrameSetElement_
 - ~~HTMLHRElement~~ (saneyuki)
 - ~~HTMLHeadElement~~ (jdm)
+- _HTMLHeadingElement_
 - ~~HTMLHtmlElement~~ (jdm)
 - ~~HTMLIframeElement~~ (jdm)
 - ~~HTMLImageElement~~ (jdm)
 - HTMLInputElement (saneyuki)
 - ~~HTMLItalicElement~~ (saneyuki): -> `HTMLElement`
+- _HTMLLabelElement_
+- _HTMLLegendElement_
 - HTMLLinkElement (recrack)
 - HTMLListItemElement (saneyuki): -> `HTMLLIElement`
+- _HTMLMapElement_
+- _HTMLMediaElement_
 - ~~HTMLMetaElement~~ (saneyuki)
+- _HTMLMeterElement_
+- _HTMLModElement_
+- _HTMLObjectElement_
 - ~~HTMLOListElement~~ (smellman)
+- _HTMLOptGroupElement_
 - HTMLOptionElement
+- _HTMLOutputElement_
 - ~~HTMLParagraphElement~~ (saneyuki)
+- _HTMLParamElement_
+- _HTMLPreElement_
+- _HTMLProgressElement_
+- _HTMLQuoteElement_
 - ~~HTMLScriptElement~~ (saneyuki)
 - ~~HTMLSectionElement~~ (saneyuki): -> `HTMLElement`
 - HTMLSelectElement
+- _HTMLSourceElement_
 - HTMLSmallElement (ysuzuki)
 - ~~HTMLSpanElement~~ (saneyuki)
 - ~~HTMLStyleElement~~ (saneyuki)
 - HTMLTableBodyElement (saneyuki): -> `HTMLTableSectionElement`.
+- _HTMLTableCaptionElement_
 - HTMLTableCellElement (saneyuki)
+- _HTMLTableColElement_
 - ~~HTMLTableElement~~ (saneyuki)
 - HTMLTableRowElement (saneyuki)
+- _HTMLTableSelectionElement_
+- _HTMLTemplateElement_
+- _HTMLTextAreaElement_
+- _HTMLTimeElement_
 - ~~HTMLTitleElement~~ (ysuzuki)
+- _HTMLTrackElement_
 - HTMLUListElement (sonwow)
+- _HTMLVideoElement_
 - UnknownElement
 
 # Other nodes
