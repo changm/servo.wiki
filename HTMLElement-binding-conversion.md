@@ -24,7 +24,7 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 - HTMLLinkElement (recrack)
 - HTMLListItemElement
 - HTMLMetaElement (saneyuki)
-- HTMLOListElement
+- HTMLOListElement (smellman)
 - HTMLOptionElement
 - ~~HTMLParagraphElement~~ (saneyuki)
 - ~~HTMLScriptElement~~ (saneyuki)
