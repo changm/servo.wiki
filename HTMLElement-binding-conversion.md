@@ -7,10 +7,10 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 # Elements
 
 - ~~HTMLAnchorElement~~ (jdm)
-- HTMLAsideElement
+- HTMLAsideElement (saneyuki): -> `HTMLElement`
 - HTMLBRElement (recrack)
 - HTMLBodyElement (june0cho)
-- HTMLBoldElement
+- HTMLBoldElement (saneyuki): -> `HTMLElement`
 - ~~HTMLDivElement~~ (jdm)
 - HTMLFontElement
 - HTMLFormElement (sonwow)
@@ -20,20 +20,20 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 - HTMLIframeElement (jdm)
 - ~~HTMLImageElement~~ (jdm)
 - HTMLInputElement
-- HTMLItalicElement
+- HTMLItalicElement (saneyuki): -> `HTMLElement`
 - HTMLLinkElement (recrack)
-- HTMLListItemElement
+- HTMLListItemElement : -> `HTMLLIElement`
 - HTMLMetaElement (saneyuki)
 - HTMLOListElement (smellman)
 - HTMLOptionElement
 - ~~HTMLParagraphElement~~ (saneyuki)
 - ~~HTMLScriptElement~~ (saneyuki)
-- HTMLSectionElement (saneyuki)
+- HTMLSectionElement (saneyuki): -> `HTMLElement`
 - HTMLSelectElement
 - HTMLSmallElement (ysuzuki)
 - ~~HTMLSpanElement~~ (saneyuki)
 - HTMLStyleElement (saneyuki)
-- HTMLTableBodyElement (saneyuki): This should be `TableSectionElement`.
+- HTMLTableBodyElement (saneyuki): -> `HTMLTableSectionElement`.
 - HTMLTableCellElement (saneyuki)
 - HTMLTableElement (saneyuki)
 - HTMLTableRowElement (saneyuki)
