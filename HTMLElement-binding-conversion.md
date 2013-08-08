@@ -17,7 +17,7 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 - ~~HTMLHRElement~~ (saneyuki)
 - ~~HTMLHeadElement~~ (jdm)
 - ~~HTMLHtmlElement~~ (jdm)
-- HTMLIframeElement (jdm)
+- ~~HTMLIframeElement~~ (jdm)
 - ~~HTMLImageElement~~ (jdm)
 - HTMLInputElement (saneyuki)
 - HTMLItalicElement (saneyuki): -> `HTMLElement`
