@@ -10,7 +10,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 
 - ~~HTMLAnchorElement~~ (jdm)
 - _HTMLAppletElement_ (june0cho)
-- _HTMLAreaElement_
+- _HTMLAreaElement_ (june0cho)
 - _HTMLAudioElement_
 - ~~HTMLAsideElement~~ (saneyuki): -> `HTMLElement`
 - HTMLBRElement (recrack)
