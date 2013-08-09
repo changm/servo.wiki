@@ -14,7 +14,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLAudioElement_ (saneyuki)
 - ~~HTMLAsideElement~~ (saneyuki): -> `HTMLElement`
 - HTMLBRElement (recrack)
-- _HTMLBaseElement_
+- _HTMLBaseElement_ (june0cho)
 - ~~HTMLBodyElement~~ (june0cho)
 - ~~HTMLBoldElement~~ : -> `HTMLElement`
 - _HTMLButtonElement_
