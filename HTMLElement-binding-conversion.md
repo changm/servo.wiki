@@ -13,7 +13,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLAreaElement_ (june0cho)
 - _HTMLAudioElement_ (saneyuki)
 - ~~HTMLAsideElement~~ (saneyuki): -> `HTMLElement`
-- HTMLBRElement (recrack)
+- ~~HTMLBRElement~~ (recrack)
 - _HTMLBaseElement_ (june0cho)
 - ~~HTMLBodyElement~~ (june0cho)
 - ~~HTMLBoldElement~~ : -> `HTMLElement`
@@ -68,10 +68,10 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - HTMLTableCellElement (saneyuki)
 - _HTMLTableColElement_ (saneyuki)
 - ~~HTMLTableElement~~ (saneyuki)
-- HTMLTableRowElement (saneyuki)
+- ~~HTMLTableRowElement~~ (saneyuki)
 - ~~_HTMLTableSelectionElement_~~ (saneyuki): This is converted from `HTMLTableBodyElement`.
 - _HTMLTemplateElement_
-- _HTMLTextAreaElement_ (saneyuki)
+- ~~HTMLTextAreaElement~~ (saneyuki)
 - _HTMLTimeElement_
 - ~~HTMLTitleElement~~ (ysuzuki)
 - _HTMLTrackElement_
