@@ -18,7 +18,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLBodyElement~~ (june0cho)
 - ~~HTMLBoldElement~~ : -> `HTMLElement`
 - _HTMLButtonElement_
-- _HTMLCanvasElement_ (saneyuki)
+- ~~_HTMLCanvasElement_~~ (saneyuki)
 - _HTMLDataElement_ (june0cho)
 - _HTMLDataListElement_
 - _HTMLDirectoryElement_
