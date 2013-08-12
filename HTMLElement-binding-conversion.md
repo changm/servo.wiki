@@ -75,7 +75,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLTimeElement_
 - ~~HTMLTitleElement~~ (ysuzuki)
 - _HTMLTrackElement_
-- HTMLUListElement (sonwow)
+- ~~HTMLUListElement~~ (sonwow)
 - _HTMLVideoElement_ (saneyuki)
 - UnknownElement
 
