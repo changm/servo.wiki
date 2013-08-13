@@ -70,7 +70,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLTableElement~~ (saneyuki)
 - ~~HTMLTableRowElement~~ (saneyuki)
 - ~~_HTMLTableSelectionElement_~~ (saneyuki): This is converted from `HTMLTableBodyElement`.
-- _HTMLTemplateElement_
+- _HTMLTemplateElement_ (saneyuki)
 - ~~HTMLTextAreaElement~~ (saneyuki)
 - _HTMLTimeElement_ (sonwow)
 - ~~HTMLTitleElement~~ (ysuzuki)
