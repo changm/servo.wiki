@@ -25,3 +25,4 @@
 * [[rust-cssparser code walk 2013-08-02]] (review of rust-cssparser and q&a)
 * [[Meeting-2013-08-05]] (quadtree leak; element binding conversion; parallel layout; 0.1 criteria; benchmarks; acid1 status)
 * [[JS-objects,-wrappers,-and-cross-origin-concerns-2013-08-07]] (discussion of cross-origin concerns and JS wrappers)
+* [[Meeting-2013-08-12]] (rust upgrade, string interning, iframes, owned flow tree)
