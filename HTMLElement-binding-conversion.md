@@ -23,7 +23,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLDataListElement_
 - _HTMLDirectoryElement_
 - ~~HTMLDivElement~~ (jdm)
-- _HTMLDListElement_ (jack)
+- ~~HTMLDListElement~~ (jack)
 - _HTMLEmbedElement_
 - _HTMLFieldSetElement_
 - HTMLFontElement
