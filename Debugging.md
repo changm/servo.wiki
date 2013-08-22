@@ -33,3 +33,29 @@ Some notes from `kmc`:
 > Alas I didn't find that information to be very useful; it's easy enough to
 > guess where something was allocated, anyway, but hard to figure out where we
 > failed to increment a refcount or something.
+
+Even with the suppressions file I get some irrelevant errors from graphics drivers etc, so I also postprocess the output of Valgrind with this script:
+
+~~~ .python
+#!/usr/bin/env python
+import sys
+import re
+
+blocks = [[]]
+
+for ln in sys.stdin:
+    ln = ln.rstrip()
+    m = re.match(r'^==\d+==', ln)
+    assert m
+    ln = ln[m.end():]
+    if not ln:
+        blocks.append([])
+    blocks[-1].append(ln)
+
+exclude = ['libdrm.so.2.4.0', 'i965_dri.so', '_dl_start']
+
+for b in blocks:
+    if not any(any(e in ln for e in exclude) for ln in b):
+        for ln in b:
+            print ln
+~~~
