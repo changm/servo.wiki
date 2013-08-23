@@ -38,8 +38,8 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLImageElement~~ (jdm)
 - HTMLInputElement (saneyuki)
 - ~~HTMLItalicElement~~ (saneyuki): -> `HTMLElement`
-- _HTMLLabelElement_
-- _HTMLLegendElement_
+- _HTMLLabelElement_ (saneyuki)
+- _HTMLLegendElement_ (saneyuki)
 - ~~HTMLLinkElement~~ (recrack)
 - HTMLListItemElement (saneyuki): -> `HTMLLIElement`
 - _HTMLMapElement_
@@ -54,7 +54,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLOutputElement_
 - ~~HTMLParagraphElement~~ (saneyuki)
 - _HTMLParamElement_
-- _HTMLPreElement_
+- _HTMLPreElement_ (saneyuki)
 - _HTMLProgressElement_ (saneyuki)
 - _HTMLQuoteElement_ (saneyuki)
 - ~~HTMLScriptElement~~ (saneyuki)
@@ -74,7 +74,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLTextAreaElement~~ (saneyuki)
 - ~~_HTMLTimeElement_~~ (sonwow)
 - ~~HTMLTitleElement~~ (ysuzuki)
-- _HTMLTrackElement_
+- _HTMLTrackElement_ (saneyuki)
 - ~~HTMLUListElement~~ (sonwow)
 - _HTMLVideoElement_ (saneyuki)
 - UnknownElement
