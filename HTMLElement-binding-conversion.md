@@ -9,17 +9,17 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 # Elements
 
 - ~~HTMLAnchorElement~~ (jdm)
-- _HTMLAppletElement_ (june0cho)
-- _HTMLAreaElement_ (june0cho)
+- ~~_HTMLAppletElement_~~ (june0cho)
+- ~~_HTMLAreaElement_~~ (june0cho)
 - _HTMLAudioElement_ (saneyuki)
 - ~~HTMLAsideElement~~ (saneyuki): -> `HTMLElement`
 - ~~HTMLBRElement~~ (recrack)
-- _HTMLBaseElement_ (june0cho)
+- ~~_HTMLBaseElement_~~ (june0cho)
 - ~~HTMLBodyElement~~ (june0cho)
 - ~~HTMLBoldElement~~ : -> `HTMLElement`
 - _HTMLButtonElement_
 - ~~_HTMLCanvasElement_~~ (saneyuki)
-- _HTMLDataElement_ (june0cho)
+- ~~_HTMLDataElement_~~ (june0cho)
 - _HTMLDataListElement_
 - _HTMLDirectoryElement_
 - ~~HTMLDivElement~~ (jdm)
@@ -40,7 +40,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLItalicElement~~ (saneyuki): -> `HTMLElement`
 - _HTMLLabelElement_
 - _HTMLLegendElement_
-- HTMLLinkElement (recrack)
+- ~~HTMLLinkElement~~ (recrack)
 - HTMLListItemElement (saneyuki): -> `HTMLLIElement`
 - _HTMLMapElement_
 - _HTMLMediaElement_ (saneyuki)
@@ -60,11 +60,11 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLScriptElement~~ (saneyuki)
 - ~~HTMLSectionElement~~ (saneyuki): -> `HTMLElement`
 - HTMLSelectElement
-- _HTMLSourceElement_ (sonwow)
+- ~~_HTMLSourceElement_~~ (sonwow)
 - HTMLSmallElement (ysuzuki)
 - ~~HTMLSpanElement~~ (saneyuki)
 - ~~HTMLStyleElement~~ (saneyuki)
-- _HTMLTableCaptionElement_ (sonwow)
+- ~~_HTMLTableCaptionElement_~~ (sonwow)
 - HTMLTableCellElement (saneyuki)
 - _HTMLTableColElement_ (saneyuki)
 - ~~HTMLTableElement~~ (saneyuki)
@@ -72,7 +72,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~_HTMLTableSelectionElement_~~ (saneyuki): This is converted from `HTMLTableBodyElement`.
 - _HTMLTemplateElement_ (saneyuki)
 - ~~HTMLTextAreaElement~~ (saneyuki)
-- _HTMLTimeElement_ (sonwow)
+- ~~_HTMLTimeElement_~~ (sonwow)
 - ~~HTMLTitleElement~~ (ysuzuki)
 - _HTMLTrackElement_
 - ~~HTMLUListElement~~ (sonwow)
