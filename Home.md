@@ -15,6 +15,7 @@
 * [[Priority of DOM Bindings]]
 * [[Priority of DOM implementation]]
 * [[HTMLElement binding conversion]]
+* [[Compositor Layer Design]]
 
 Older information
 
