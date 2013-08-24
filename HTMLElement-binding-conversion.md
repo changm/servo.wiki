@@ -36,12 +36,12 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLHtmlElement~~ (jdm)
 - ~~HTMLIframeElement~~ (jdm)
 - ~~HTMLImageElement~~ (jdm)
-- HTMLInputElement (saneyuki)
+- ~~HTMLInputElement~~ (saneyuki)
 - ~~HTMLItalicElement~~ (saneyuki): -> `HTMLElement`
 - _HTMLLabelElement_ (saneyuki)
 - _HTMLLegendElement_ (saneyuki)
 - ~~HTMLLinkElement~~ (recrack)
-- HTMLListItemElement (saneyuki): -> `HTMLLIElement`
+- ~~HTMLLIElement~~ (saneyuki): <- `HTMLListItemElement`
 - _HTMLMapElement_
 - _HTMLMediaElement_ (saneyuki)
 - ~~HTMLMetaElement~~ (saneyuki)
@@ -56,7 +56,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLParamElement_
 - _HTMLPreElement_ (saneyuki)
 - _HTMLProgressElement_ (saneyuki)
-- _HTMLQuoteElement_ (saneyuki)
+- ~~_HTMLQuoteElement_~~ (saneyuki)
 - ~~HTMLScriptElement~~ (saneyuki)
 - ~~HTMLSectionElement~~ (saneyuki): -> `HTMLElement`
 - HTMLSelectElement
@@ -65,8 +65,8 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLSpanElement~~ (saneyuki)
 - ~~HTMLStyleElement~~ (saneyuki)
 - ~~_HTMLTableCaptionElement_~~ (sonwow)
-- HTMLTableCellElement (saneyuki)
-- _HTMLTableColElement_ (saneyuki)
+- ~~HTMLTableCellElement~~ (saneyuki)
+- ~~_HTMLTableColElement_~~ (saneyuki)
 - ~~HTMLTableElement~~ (saneyuki)
 - ~~HTMLTableRowElement~~ (saneyuki)
 - ~~_HTMLTableSelectionElement_~~ (saneyuki): This is converted from `HTMLTableBodyElement`.
