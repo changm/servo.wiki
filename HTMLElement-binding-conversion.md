@@ -17,11 +17,11 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~_HTMLBaseElement_~~ (june0cho)
 - ~~HTMLBodyElement~~ (june0cho)
 - ~~HTMLBoldElement~~ : -> `HTMLElement`
-- _HTMLButtonElement_
+- _HTMLButtonElement_ (jdm)
 - ~~_HTMLCanvasElement_~~ (saneyuki)
 - ~~_HTMLDataElement_~~ (june0cho)
-- _HTMLDataListElement_
-- _HTMLDirectoryElement_
+- _HTMLDataListElement_ (jdm)
+- _HTMLDirectoryElement_ (jdm)
 - ~~HTMLDivElement~~ (jdm)
 - ~~HTMLDListElement~~ (jack)
 - _HTMLEmbedElement_
