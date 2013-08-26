@@ -28,8 +28,8 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLFieldSetElement_ (jdm)
 - HTMLFontElement (jdm)
 - HTMLFormElement (sonwow)
-- _HTMLFrameElement_
-- _HTMLFrameSetElement_
+- _HTMLFrameElement_ (jdm)
+- _HTMLFrameSetElement_ (jdm)
 - ~~HTMLHRElement~~ (saneyuki)
 - ~~HTMLHeadElement~~ (jdm)
 - HTMLHeadingElement
