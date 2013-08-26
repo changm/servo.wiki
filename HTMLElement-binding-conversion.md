@@ -42,7 +42,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLLegendElement_ (saneyuki)
 - ~~HTMLLinkElement~~ (recrack)
 - ~~HTMLLIElement~~ (saneyuki): <- `HTMLListItemElement`
-- _HTMLMapElement_
+- _HTMLMapElement_ (jdm)
 - _HTMLMediaElement_ (saneyuki)
 - ~~HTMLMetaElement~~ (saneyuki)
 - _HTMLMeterElement_
