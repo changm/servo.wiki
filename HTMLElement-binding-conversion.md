@@ -32,7 +32,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLFrameSetElement_
 - ~~HTMLHRElement~~ (saneyuki)
 - ~~HTMLHeadElement~~ (jdm)
-- _HTMLHeadingElement_
+- HTMLHeadingElement
 - ~~HTMLHtmlElement~~ (jdm)
 - ~~HTMLIframeElement~~ (jdm)
 - ~~HTMLImageElement~~ (jdm)
