@@ -16,6 +16,7 @@
 * [[Priority of DOM implementation]]
 * [[HTMLElement binding conversion]]
 * [[Compositor Layer Design]]
+* [[Acid test features]]
 
 Older information
 
