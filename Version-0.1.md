@@ -2,7 +2,7 @@ These are the criteria for releasing the first numbered version of Servo. This l
 
 # Main points
 
-* Pass acid1
+* ~~Pass acid1~~
 * DLBI
 * First pass at embedding API
 * Android support
