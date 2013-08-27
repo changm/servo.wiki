@@ -40,6 +40,7 @@
 * ☐ Negative clearance per CSS 2.1 § 8.3.1, 9.5.1 (#791)
 * ☐ Transparent PNGs (#714)
 * ☐ Margin collapse (#725, #759)
+* ☐ Generated content (#805)
 
 ### Lines 10 and 11
 
