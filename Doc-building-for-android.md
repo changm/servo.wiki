@@ -1,4 +1,22 @@
-These are preliminary build instructions of Servo for Android.
+These are preliminary cross-build instructions of Servo for Android.
+We can create share object binaries for Android with in-tree Rust compiler.
+
+
+At first,
+We need some android development tools like NDK, SDK and toolchain for cross-compile.
+Android NDK can be downloaded from http://developer.android.com/tools/sdk/ndk/index.html
+Android SDK can be downloaded from http://developer.android.com/sdk/index.html
+Install NDK and SDK refer to guideline on the website.
+Then, we should setup toolchain from NDK.
+Example command to setup standalone tool chain:    
+<ndk root>/build/tools/make-standalone-toolchain.sh --platform=android-14 --install-dir=<dir to install> --ndk-dir=<ndk dir>
+Install the Debian packages below.
+```sh
+sudo apt-get install autoconf2.13 curl libtool ia32-libs
+```
+
+
+
 
 --TODO--
  
