@@ -7,16 +7,26 @@ We need some android development tools like NDK, SDK and toolchain for cross-com
 Android NDK can be downloaded from http://developer.android.com/tools/sdk/ndk/index.html
 Android SDK can be downloaded from http://developer.android.com/sdk/index.html
 Install NDK and SDK refer to guideline on the website.
-Then, we should setup toolchain from NDK.
-Example command to setup standalone tool chain:    
+
+We should setup toolchain from NDK.
+Example command to setup standalone tool chain:
+```sh   
 'ndk root'/build/tools/make-standalone-toolchain.sh --platform=android-14 --install-dir='dir to install' --ndk-dir='ndk dir'
+```
 
 Install the Debian packages below.
 ```sh
 sudo apt-get install autoconf2.13 curl libtool ia32-libs
 ```
 
-
+Build Servo
+```sh
+git clone https://github.com/mozilla/servo.git
+cd servo
+mkdir -p build && cd build
+../configure --target-triples=arm-linux-androideabi --android-cross-path=<Android toolchain path> --android-ndk-path=<Android NDK path> --android-sdk-path=<Android SDK path>
+make
+```
 
 
 --TODO--
