@@ -46,8 +46,8 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - _HTMLMediaElement_ (saneyuki)
 - ~~HTMLMetaElement~~ (saneyuki)
 - _HTMLMeterElement_ (jdm)
-- _HTMLModElement_
-- _HTMLObjectElement_
+- _HTMLModElement_ (jdm)
+- _HTMLObjectElement_ (jdm)
 - ~~HTMLOListElement~~ (smellman)
 - _HTMLOptGroupElement_
 - HTMLOptionElement
