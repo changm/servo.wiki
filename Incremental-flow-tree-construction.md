@@ -12,7 +12,7 @@ There are three cases to consider:
 
 ## Adding and removing nodes
 
-Observe that what WebKit does works out to a bottom-up traversal: it creates render objects and then stitches them in recursively by calling `appendChild`. This suggests that an analogous parallel bottom-up computation is possible. Suppose that we have a data type `FlowManipulation` which looks as follows:
+Observe that what WebKit does works out to a bottom-up traversal: it creates render objects and then stitches them in or out recursively by calling `addChild` or `removeChild`. This suggests that an analogous parallel bottom-up computation is possible. Suppose that we have a data type `FlowManipulation` which looks as follows:
 
     enum FlowManipulation {
         AddFlows([Flow]),
@@ -32,9 +32,9 @@ The algorithm for this kernel function is as follows:
 
 2. If any flows are to be generated, create a `FlowManipulation` describing them.
 
-3. Perform flow manipulations for kids as necessary: for example, if this is a `div` node that created a `BlockFlow`, then `AddFlows` operations will create children of this `BlockFlow`. Each type of flow will have a different implementation for the various methods: for example, for `BlockFlow` instances, `AddFlows` or `AddBoxes` methods can create anonymous blocks. It is important that `FlowManipulation`s be executed in the correct order, and in the right place in the tree: for this, the DOM node that each member of the `AddFlows` or `AddBoxes` instruction corresponds to needs to be consulted.
+3. Perform flow manipulations for kids as necessary: for example, if this is a `div` node that created a `BlockFlow`, then `AddFlows` operations will create children of this `BlockFlow`. Each type of flow will have a different implementation for the various methods: for example, for `BlockFlow` instances, `AddFlows` or `AddBoxes` methods can create anonymous blocks, and `RemoveFlows` or `RemoveBoxes` methods remove anonymous boxes. It is important that `FlowManipulation`s be executed in the correct order, and in the right place in the tree: for this, the DOM node that each member of the `AddFlows`/`AddBoxes`/`RemoveFlows`/`RemoveBoxes` instruction corresponds to needs to be consulted.
 
-We run this kernel function on each node that was added or removed until no more flow manipulations occur. The root node must always produce an `AddFlows` manipulation with a single root element.
+We run this kernel function on each node that was added or removed until no more flow manipulations occur. When the document is first created, the root node must always produce an `AddFlows` manipulation with a single root element.
 
 ## Modifying nodes
 
