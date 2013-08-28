@@ -50,6 +50,8 @@ You may change these using command line arguments when configure. You can see mo
 ```sh
 default font directory : /system/fonts (in android)
 default resource path : /sdcard/servo (in android)
+default font configuration : /sdcard/servo/.fcconfig (in android)
+default fallback font : Roboto
 ```
 
 
