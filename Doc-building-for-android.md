@@ -29,7 +29,13 @@ make
 ```
 
 Notices.
-freeglut
+- We uses freeglut of android version for window system.
+In this case, the application can be executed with android native application, not java app.
+The android freeglut has android_main internally and starts program from there so that we should link freeglut functions with rust-freeglut ffi functions to prevent program crash.
+- Different to Linux or Mac, on Android, Servo's program entry is in the library, not executable. So we could not execute program with command line arguments. We had hacked the program entry for android. You can set environment argument with 'SERVO_URL' to specify URL to load. example:
+```sh
+export SERVO_URL=http://github.com/mozilla/servo
+```
 
 
 --TODO--
