@@ -28,13 +28,28 @@ mkdir -p build && cd build
 make
 ```
 
-Notices.
+Important Notices.
 - We uses freeglut of android version for window system.
 In this case, the application can be executed with android native application, not java app.
 The android freeglut has android_main internally and starts program from there so that we should link freeglut functions with rust-freeglut ffi functions to prevent program crash.
-- Different to Linux or Mac, on Android, Servo's program entry is in the library, not executable. So we could not execute program with command line arguments. We had hacked the program entry for android. You can set environment argument with 'SERVO_URL' to specify URL to load. example:
+
+- Different to Linux or Mac, on Android, Servo's program entry is in the library, not executable. So we could not execute program with command line arguments. We had hacked the program entry for android. You can set environment argument with 'SERVO_URL' before program beginning to specify URLs to load. example:
 ```sh
 export SERVO_URL=http://github.com/mozilla/servo
+```
+
+- Default directories are listed below
+```sh
+android toolchain path : /opt/ndk_standalone
+android NDK path : /opt/android-ndk
+android SDK path : /opt/android-sdk
+```
+You may change these using command line arguments when configure. You can see more 'configure --help'
+
+- Default settings
+```sh
+default font directory : /system/fonts (in android)
+default resource path : /sdcard/servo (in android)
 ```
 
 
