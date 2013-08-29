@@ -46,7 +46,7 @@ https://github.com/mozilla/servo/issues/239
 
 # Implementing the DOM
 
-The various DOM classes (under [dom/](https://github.com/mozilla/servo/tree/master/src/components/script/dom)) are full of stub methods right now. Using the relevant specification and Gecko as reference, we need to start implementing the real behaviour that is required. 
+The various DOM classes (under [dom/](https://github.com/mozilla/servo/tree/master/src/components/script/dom)) are full of stub methods right now. Using the relevant specification and Gecko as reference, we need to start implementing the real behaviour that is required. There is a work-in-progress list of implementation priorities here: https://github.com/mozilla/servo/wiki/Priority-of-DOM-implementation
 
 # Performance instrumentation
 
