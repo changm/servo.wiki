@@ -44,14 +44,9 @@ techniques it forces on us.
 https://github.com/mozilla/servo/issues/239
 
 
-# Port the Paris DOM bindings generator to Rust
+# Implementing the DOM
 
-Gecko uses a very advanced system for generating DOM bindings from
-WebIDL (the Paris bindings), developed through years of experience. It
-is apparently very good, so we should adopt it for servo as well.
-
-https://github.com/mozilla/servo/issues/240
-
+The various DOM classes (under [dom/](https://github.com/mozilla/servo/tree/master/src/components/script/dom)) are full of stub methods right now. Using the relevant specification and Gecko as reference, we need to start implementing the real behaviour that is required. 
 
 # Performance instrumentation
 
