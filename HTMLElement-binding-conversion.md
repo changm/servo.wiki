@@ -61,7 +61,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLSectionElement~~ (saneyuki): -> `HTMLElement`
 - ~~HTMLSelectElement~~ (jdm)
 - ~~_HTMLSourceElement_~~ (sonwow)
-- HTMLSmallElement (ysuzuki)
+- ~~HTMLSmallElement~~ (ysuzuki)
 - ~~HTMLSpanElement~~ (saneyuki)
 - ~~HTMLStyleElement~~ (saneyuki)
 - ~~_HTMLTableCaptionElement_~~ (sonwow)
