@@ -6,12 +6,24 @@ https://github.com/jdm/servo/commit/04da4346e4ba8ffdb998e4fb530d76bfdfa2618e is 
 
 Elements styled _like this_ don't exist in Servo yet, so they need to be created and added to the HTML parser.
 
-# Elements
+# Nonexistent Elements
+
+- _HTMLAudioElement_ (saneyuki)
+- _HTMLLabelElement_ (saneyuki)
+- _HTMLLegendElement_ (saneyuki)
+- _HTMLMediaElement_ (saneyuki)
+- _HTMLPreElement_ (saneyuki)
+- _HTMLProgressElement_ (saneyuki)
+- _HTMLTemplateElement_ (saneyuki)
+- _HTMLTrackElement_ (saneyuki)
+- _HTMLVideoElement_ (saneyuki)
+
+
+# Completed Elements
 
 - ~~HTMLAnchorElement~~ (jdm)
 - ~~_HTMLAppletElement_~~ (june0cho)
 - ~~_HTMLAreaElement_~~ (june0cho)
-- _HTMLAudioElement_ (saneyuki)
 - ~~HTMLAsideElement~~ (saneyuki): -> `HTMLElement`
 - ~~HTMLBRElement~~ (recrack)
 - ~~_HTMLBaseElement_~~ (june0cho)
@@ -38,12 +50,9 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLImageElement~~ (jdm)
 - ~~HTMLInputElement~~ (saneyuki)
 - ~~HTMLItalicElement~~ (saneyuki): -> `HTMLElement`
-- _HTMLLabelElement_ (saneyuki)
-- _HTMLLegendElement_ (saneyuki)
 - ~~HTMLLinkElement~~ (recrack)
 - ~~HTMLLIElement~~ (saneyuki): <- `HTMLListItemElement`
 - ~~_HTMLMapElement_~~ (jdm)
-- _HTMLMediaElement_ (saneyuki)
 - ~~HTMLMetaElement~~ (saneyuki)
 - ~~_HTMLMeterElement_~~ (jdm)
 - ~~_HTMLModElement_~~ (jdm)
@@ -54,8 +63,6 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~_HTMLOutputElement_~~ (jdm)
 - ~~HTMLParagraphElement~~ (saneyuki)
 - ~~_HTMLParamElement_~~ (jdm)
-- _HTMLPreElement_ (saneyuki)
-- _HTMLProgressElement_ (saneyuki)
 - ~~_HTMLQuoteElement_~~ (saneyuki)
 - ~~HTMLScriptElement~~ (saneyuki)
 - ~~HTMLSectionElement~~ (saneyuki): -> `HTMLElement`
@@ -70,13 +77,10 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLTableElement~~ (saneyuki)
 - ~~HTMLTableRowElement~~ (saneyuki)
 - ~~_HTMLTableSelectionElement_~~ (saneyuki): This is converted from `HTMLTableBodyElement`.
-- _HTMLTemplateElement_ (saneyuki)
 - ~~HTMLTextAreaElement~~ (saneyuki)
 - ~~_HTMLTimeElement_~~ (sonwow)
 - ~~HTMLTitleElement~~ (ysuzuki)
-- _HTMLTrackElement_ (saneyuki)
 - ~~HTMLUListElement~~ (sonwow)
-- _HTMLVideoElement_ (saneyuki)
 - ~~UnknownElement~~ (jdm)
 
 # Other nodes
