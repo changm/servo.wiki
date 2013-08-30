@@ -13,7 +13,6 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - HTMLLegendElement (saneyuki)
 - HTMLMediaElement (saneyuki)
 - HTMLPreElement (saneyuki)
-- HTMLProgressElement (saneyuki)
 - HTMLTemplateElement (saneyuki)
 - HTMLTrackElement (saneyuki)
 - HTMLVideoElement (saneyuki)
@@ -62,6 +61,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~_HTMLOutputElement_~~ (jdm)
 - ~~HTMLParagraphElement~~ (saneyuki)
 - ~~_HTMLParamElement_~~ (jdm)
+- ~~HTMLProgressElement~~ (saneyuki)
 - ~~_HTMLQuoteElement_~~ (saneyuki)
 - ~~HTMLScriptElement~~ (saneyuki)
 - ~~HTMLSectionElement~~ (saneyuki): -> `HTMLElement`
