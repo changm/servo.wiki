@@ -8,16 +8,15 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 
 # Nonexistent Elements
 
-- _HTMLAudioElement_ (saneyuki)
-- _HTMLLabelElement_ (saneyuki)
-- _HTMLLegendElement_ (saneyuki)
-- _HTMLMediaElement_ (saneyuki)
-- _HTMLPreElement_ (saneyuki)
-- _HTMLProgressElement_ (saneyuki)
-- _HTMLTemplateElement_ (saneyuki)
-- _HTMLTrackElement_ (saneyuki)
-- _HTMLVideoElement_ (saneyuki)
-
+- HTMLAudioElement (saneyuki)
+- HTMLLabelElement (saneyuki)
+- HTMLLegendElement (saneyuki)
+- HTMLMediaElement (saneyuki)
+- HTMLPreElement (saneyuki)
+- HTMLProgressElement (saneyuki)
+- HTMLTemplateElement (saneyuki)
+- HTMLTrackElement (saneyuki)
+- HTMLVideoElement (saneyuki)
 
 # Completed Elements
 
