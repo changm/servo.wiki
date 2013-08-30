@@ -27,7 +27,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~_HTMLEmbedElement_~~ (jdm)
 - ~~_HTMLFieldSetElement_~~ (jdm)
 - ~~HTMLFontElement~~ (jdm)
-- HTMLFormElement (sonwow)
+- ~~HTMLFormElement~~ (sonwow)
 - ~~_HTMLFrameElement_~~ (jdm)
 - ~~_HTMLFrameSetElement_~~ (jdm)
 - ~~HTMLHRElement~~ (saneyuki)
