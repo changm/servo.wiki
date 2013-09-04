@@ -8,21 +8,13 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 
 # Nonexistent Elements
 
-- HTMLAudioElement (saneyuki)
-- HTMLLabelElement (saneyuki)
-- HTMLLegendElement (saneyuki)
-- HTMLMediaElement (saneyuki)
-- HTMLPreElement (saneyuki)
-- HTMLTemplateElement (saneyuki)
-- HTMLTrackElement (saneyuki)
-- HTMLVideoElement (saneyuki)
-
 # Completed Elements
 
 - ~~HTMLAnchorElement~~ (jdm)
 - ~~_HTMLAppletElement_~~ (june0cho)
 - ~~_HTMLAreaElement_~~ (june0cho)
 - ~~HTMLAsideElement~~ (saneyuki): -> `HTMLElement`
+- ~~HTMLAudioElement~~ (saneyuki)
 - ~~HTMLBRElement~~ (recrack)
 - ~~_HTMLBaseElement_~~ (june0cho)
 - ~~HTMLBodyElement~~ (june0cho)
@@ -48,9 +40,12 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLImageElement~~ (jdm)
 - ~~HTMLInputElement~~ (saneyuki)
 - ~~HTMLItalicElement~~ (saneyuki): -> `HTMLElement`
+- ~~HTMLLabelElement~~ (saneyuki)
+- ~~HTMLLegendElement~~ (saneyuki)
 - ~~HTMLLinkElement~~ (recrack)
 - ~~HTMLLIElement~~ (saneyuki): <- `HTMLListItemElement`
 - ~~_HTMLMapElement_~~ (jdm)
+- ~~HTMLMediaElement~~ (saneyuki)
 - ~~HTMLMetaElement~~ (saneyuki)
 - ~~_HTMLMeterElement_~~ (jdm)
 - ~~_HTMLModElement_~~ (jdm)
@@ -61,6 +56,7 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~_HTMLOutputElement_~~ (jdm)
 - ~~HTMLParagraphElement~~ (saneyuki)
 - ~~_HTMLParamElement_~~ (jdm)
+- ~~HTMLPreElement~~ (saneyuki)
 - ~~HTMLProgressElement~~ (saneyuki)
 - ~~_HTMLQuoteElement_~~ (saneyuki)
 - ~~HTMLScriptElement~~ (saneyuki)
@@ -76,10 +72,13 @@ Elements styled _like this_ don't exist in Servo yet, so they need to be created
 - ~~HTMLTableElement~~ (saneyuki)
 - ~~HTMLTableRowElement~~ (saneyuki)
 - ~~_HTMLTableSelectionElement_~~ (saneyuki): This is converted from `HTMLTableBodyElement`.
+- ~~HTMLTemplateElement~~ (saneyuki)
 - ~~HTMLTextAreaElement~~ (saneyuki)
 - ~~_HTMLTimeElement_~~ (sonwow)
 - ~~HTMLTitleElement~~ (ysuzuki)
+- ~~HTMLTrackElement~~ (saneyuki)
 - ~~HTMLUListElement~~ (sonwow)
+- ~~HTMLVideoElement~~ (saneyuki)
 - ~~UnknownElement~~ (jdm)
 
 # Other nodes
