@@ -34,6 +34,8 @@ Some notes from `kmc`:
 > guess where something was allocated, anyway, but hard to figure out where we
 > failed to increment a refcount or something.
 
+If Servo in Valgrind segfaults immediately inside `jemalloc`, you will need to pass Valgrind `--soname-synonyms=somalloc=NONE`.  This requires a fairly recent version of Valgrind.  See [this article](https://blog.mozilla.org/jseward/2012/06/05/valgrind-now-supports-jemalloc-builds-directly/).
+
 Even with the suppressions file I get some irrelevant errors from graphics drivers etc, so I also postprocess the output of Valgrind with this script:
 
 ~~~ .python
