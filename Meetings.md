@@ -28,4 +28,4 @@
 * [[Meeting-2013-08-12]] (rust upgrade, string interning, iframes, owned flow tree)
 * [[Meeting-2013-08-19]] (css generated content, glfw-rs, flow tree changes, workweek)
 * [[Meeting-2013-09-09]] (incremental flow tree construction, benchmarks, testing, and string representation)
-* [[Servo Meeting-2013-09-09]] (meeting with dherman on summit ideas)
+* [[Summit Meeting-2013-09-09]] (meeting with dherman on summit ideas)
