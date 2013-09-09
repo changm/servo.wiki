@@ -46,8 +46,8 @@ What are interned?
 * 3 cases that Gecko has: ref counted versus owned versus dependent string versus null-terminated versus stack buffer
 * Stay as simple as possible, don't add new string types unless they're really necessary!
 
-# Encodings: UTF-8 versus UTF-16
+# Encodings: utf-8 strings versus 16-bit code units
 
-* We use UTF-16 in Gecko but UTF-8 in Servo
-* Gecko (and WK) uses a ASCII encoding for text runs
-* Could do something DOM-specific to avoid UTF-16 -> UTF-8 conversions in pure DOM->JS microbenchmarky calls
+* We use 16-bit code units in Gecko but utf-8 strings in Servo
+* Gecko (and WK) uses an ASCII encoding for text runs
+* Could do something DOM-specific to avoid 16-bit code units -> utf-8 conversions in pure DOM->JS microbenchmarky calls (this is not possible, as the value space of 16-bit code units and utf-8 are incompatible)
