@@ -21,7 +21,7 @@ Some notes from `kmc`:
 >
 >     valgrind --num-callers=50 --log-file=results/$N/valgrind.out --suppressions=../../notes/valgrind.suppression ./servo ../src/test/html/about-mozilla.html
 >
-> The suppressions file is [here](http://pastebin.mozilla.org/2701831); it just excludes things from `i965_dri.so`, and not very well.
+> The suppressions file is [here](https://gist.github.com/kmcallister/6585550); it just excludes things from `i965_dri.so`, and not very well.
 >
 > Also you can edit `src/compiler/rust/src/rt/memory_region.h` and set
 > `RUSTRT_TRACK_ALLOCATIONS` to 3 and then run with `DETAILED_LEAKS=1`,
