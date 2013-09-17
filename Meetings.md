@@ -29,3 +29,4 @@
 * [[Meeting-2013-08-19]] (css generated content, glfw-rs, flow tree changes, workweek)
 * [[Meeting-2013-09-09]] (incremental flow tree construction, benchmarks, testing, and string representation)
 * [[Summit Meeting-2013-09-09]] (meeting with dherman on summit ideas)
+* [[Meeting-2013-09-16]] (profiling, harfbuzz, demos)
