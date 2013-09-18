@@ -1,13 +1,13 @@
 The key idea is that incremental flow construction is a bottom-up tree traversal with some extra stuff for keeping around old flows.
 
 
-Gecko has frame construction items that contains the flows that need to happen. Each flow yields a frame or a frame construction item.
+Gecko has frame construction items (FCIs) that contain the flows that need to happen. Each flow yields a frame or a frame construction item.
 
 In servo, as a kid of a block, we would make a frame construction item (which might have multiple frames or boxes). Then, we get either a flow or another frame construction item.
 
 If you get to a flow and your parents are not dirty, then you are done (e.g., a block). You don't always need to re-create your parents' flows.
 
-Absolutes will have to be put in frame construction items until to the containing items. Table cells, absolutes, and fixed, and inline block splits (inlines in general).
+Absolutes will have to be put in frame construction items until we get to the containing items. Table cells, absolutes, and fixed, and inline block splits (inlines in general).
 
 Fixed are fixed to the viewport, so they may have to go at the top of the page. If we can keep them as a separate flow tree, that will make things simpler, since keeping them in the root will force you to re-create the root items.
 
