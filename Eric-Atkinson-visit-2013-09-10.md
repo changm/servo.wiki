@@ -1,4 +1,4 @@
-The key idea is that it's a bottom-up tree traversal with some extra stuff for keeping around old flows.
+The key idea is that incremental flow construction is a bottom-up tree traversal with some extra stuff for keeping around old flows.
 
 
 Gecko has frame construction items that contains the flows that need to happen. Each flow yields a frame or a frame construction item.
