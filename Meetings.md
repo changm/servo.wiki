@@ -31,3 +31,4 @@
 * [[Summit Meeting-2013-09-09]] (meeting with dherman on summit ideas)
 * [[Eric-Atkinson-visit-2013-09-10]] (meeting with Eric Atkinson on incremental flow tree construction)
 * [[Meeting-2013-09-16]] (profiling, harfbuzz, demos)
+* [[Meeting-2013-09-23]] (mem leaks, crashes, reflow competitiveness, summit demo)
