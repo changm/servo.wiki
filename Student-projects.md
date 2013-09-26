@@ -1,3 +1,6 @@
-* Implement the 2D canvas API ([Canvas spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#the-canvas-element), [2D spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#2dcontext)) - this should largely be a matter of delegating to the Azure APIs that support these operations already.
-* Implement some subset of the WebGL canvas API ([Canvas spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#the-canvas-element), [WebGL spec](https://www.khronos.org/registry/webgl/specs/1.0/))
+These projects are high-impact, and could take longer than 24-45 hours of work. They are often comprised of many smaller parts, so simply completing a subset of prioritized work would also be totally acceptable.
+
+* The 2D canvas API ([Canvas spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#the-canvas-element), [2D spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#2dcontext)) - this should largely be a matter of delegating to the Azure APIs that support these operations already.
+* The WebGL canvas API ([Canvas spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#the-canvas-element), [WebGL spec](https://www.khronos.org/registry/webgl/specs/1.0/))
 * Implement XMLHttpRequest ([reference](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest), [spec](http://dvcs.w3.org/hg/xhr/raw-file/tip/Overview.html))
+* Implement CSS transforms (need links)
