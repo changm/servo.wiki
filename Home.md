@@ -14,10 +14,11 @@
 * [[Priority of CSS Properties]]
 * [[Priority of DOM Bindings]]
 * [[Priority of DOM implementation]]
-* [[HTMLElement binding conversion]]
 * [[Compositor Layer Design]]
 * [[Acid test features]]
 * [[Incremental flow tree construction]]
+* [[Layout Overview]]
+* [[Student projects]]
 
 Older information
 
