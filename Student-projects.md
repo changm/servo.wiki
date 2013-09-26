@@ -8,3 +8,4 @@ These projects are high-impact, and could take longer than 24-45 hours of work. 
 * Implement Element.innerHTML and Element.outerHTML getters ([spec](http://domparsing.spec.whatwg.org/#innerhtml), [reference](https://developer.mozilla.org/en-US/docs/Web/API/Element.innerHTML))
 * Implement Window.sessionStorage (and shim Window.localStorage too) ([spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/webstorage.html#webstorage))
 * Dynamic style additions/removals ([issue #976](https://github.com/mozilla/servo/issues/976))
+* Cookie support for network requests, and Document.cookie ([spec](http://www.w3.org/Protocols/rfc2109/rfc2109))
