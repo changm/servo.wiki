@@ -2,7 +2,7 @@ These projects are high-impact, and could take longer than 24-45 hours of work. 
 
 * The 2D canvas API ([Canvas spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#the-canvas-element), [2D spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#2dcontext)) - this should largely be a matter of delegating to the Azure APIs that support these operations already.
 * The WebGL canvas API ([Canvas spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#the-canvas-element), [WebGL spec](https://www.khronos.org/registry/webgl/specs/1.0/))
-* Implement XMLHttpRequest ([reference](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest), [spec](http://dvcs.w3.org/hg/xhr/raw-file/tip/Overview.html))
+* Implement XMLHttpRequest ([reference](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest), [spec](http://dvcs.w3.org/hg/xhr/raw-file/tip/Overview.html)) - can focus on basic, same-origin synchronous XHR, expand to cross-origin if time permits
 * Implement CSS transforms ([spec](http://www.w3.org/TR/css3-transforms/))
 * Table layout ([spec](http://www.w3.org/TR/CSS2/tables.html)) - hard to do perfectly; getting a first approximation would be super.
 * The Location interface ([spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/history.html#the-location-interface))
