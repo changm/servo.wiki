@@ -7,4 +7,4 @@ These projects are high-impact, and could take longer than 24-45 hours of work. 
 * Table layout ([spec](http://www.w3.org/TR/CSS2/tables.html)) - hard to do perfectly; getting a first approximation would be super.
 * The Location interface ([spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/history.html#the-location-interface))
 * Implement Element.innerHTML getter ([spec](http://domparsing.spec.whatwg.org/#innerhtml), [reference](https://developer.mozilla.org/en-US/docs/Web/API/Element.innerHTML))
-* Implement Window.sessionStorage (and shim Window.localStorage too) ([spec](http://www.w3.org/TR/webstorage/))
+* Implement Window.sessionStorage (and shim Window.localStorage too) ([spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/webstorage.html#webstorage))
