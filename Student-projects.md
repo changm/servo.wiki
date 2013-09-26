@@ -1,2 +1,3 @@
 * Implement the 2D canvas API ([Canvas spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#the-canvas-element), [2D spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#2dcontext)) - this should largely be a matter of delegating to the Azure APIs that support these operations already.
 * Implement some subset of the WebGL canvas API ([Canvas spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/the-canvas-element.html#the-canvas-element), [WebGL spec](https://www.khronos.org/registry/webgl/specs/1.0/))
+* Implement XMLHttpRequest ([reference](https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest), [spec](http://dvcs.w3.org/hg/xhr/raw-file/tip/Overview.html))
