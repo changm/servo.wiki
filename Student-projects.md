@@ -9,4 +9,4 @@ These projects are high-impact, and could take longer than 24-45 hours of work. 
 * Implement Window.sessionStorage (and shim Window.localStorage too) ([spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/webstorage.html#webstorage))
 * Dynamic style additions/removals ([issue #976](https://github.com/mozilla/servo/issues/976))
 * Cookie support for network requests, and Document.cookie ([spec](http://www.w3.org/Protocols/rfc2109/rfc2109))
-* Investigate Webkit embedding API - we want Servo to be embeddable with as few changes as possible. Research the API, report on what we need to change/make available, perform prototyping.
+* Investigate the [Webkit embedding API](http://trac.webkit.org/browser/trunk/Source/WebKit2/UIProcess/API/C/WKPage.h) - we want Servo to be embeddable with as few changes as possible. Research the API, report on what we need to change/make available, perform prototyping.
