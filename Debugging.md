@@ -53,6 +53,8 @@ for b in blocks:
             print ln
 ~~~
 
+### Other memory debugging
+
 Also you can edit `src/compiler/rust/src/rt/memory_region.h` and set
 `RUSTRT_TRACK_ALLOCATIONS` to 3 and then run with `DETAILED_LEAKS=1`,
 and also probably apply [this commit](https://github.com/mozilla/rust/commit/2d82d9364c194d0ee6c46c378dfdb4d8b04a581a)
