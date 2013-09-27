@@ -13,28 +13,19 @@ doesn't, yet.
 To see the `rustc` command lines, use `make VERBOSE=1`.
 
 
-### Debugging memory management failures
+### Finding memory errors with Valgrind
 
-Some notes from `kmc`:
+You can run Valgrind like so:
 
-> Valgrind was fairly useful; I ran it like
->
->     valgrind --num-callers=50 --log-file=results/$N/valgrind.out --suppressions=../../notes/valgrind.suppression ./servo ../src/test/html/about-mozilla.html
->
-> The suppressions file is [here](https://gist.github.com/kmcallister/6585550); it just excludes things from `i965_dri.so`, and not very well.
->
-> Also you can edit `src/compiler/rust/src/rt/memory_region.h` and set
-> `RUSTRT_TRACK_ALLOCATIONS` to 3 and then run with `DETAILED_LEAKS=1`,
-> and also probably apply [this commit](https://github.com/mozilla/rust/commit/2d82d9364c194d0ee6c46c378dfdb4d8b04a581a)
-> and the previous one.  Then when free goes wrong, it will print a backtrace of
-> where that object was allocated, assuming you're talking about things allocated
-> by the Rust RT.
->
-> Alas I didn't find that information to be very useful; it's easy enough to
-> guess where something was allocated, anyway, but hard to figure out where we
-> failed to increment a refcount or something.
+~~~
+valgrind --smc-check=all-non-file --num-callers=50 --log-file=valgrind.out --suppressions=../../notes/valgrind.suppression ./servo ../src/test/html/about-mozilla.html
+~~~
 
-If Servo in Valgrind segfaults immediately inside `jemalloc`, you will need to pass Valgrind `--soname-synonyms=somalloc=NONE`.  This requires a fairly recent version of Valgrind.  See [this article](https://blog.mozilla.org/jseward/2012/06/05/valgrind-now-supports-jemalloc-builds-directly/).
+The `--soname-synonyms` flag fixes an incompatibility with `jemalloc` and requires a fairly recent version of Valgrind.  See [this article](https://blog.mozilla.org/jseward/2012/06/05/valgrind-now-supports-jemalloc-builds-directly/).
+
+The `--smc-check` flag is necessary to instrument the code dynamically produced by SpiderMonkey.  Otherwise SpiderMonkey can crash or hit assertion failures.  See #980.
+
+The suppressions file is [here](https://gist.github.com/kmcallister/6585550); it just excludes things from `i965_dri.so`, and not very well.
 
 Even with the suppressions file I get some irrelevant errors from graphics drivers etc, so I also postprocess the output of Valgrind with this script:
 
@@ -61,3 +52,14 @@ for b in blocks:
         for ln in b:
             print ln
 ~~~
+
+Also you can edit `src/compiler/rust/src/rt/memory_region.h` and set
+`RUSTRT_TRACK_ALLOCATIONS` to 3 and then run with `DETAILED_LEAKS=1`,
+and also probably apply [this commit](https://github.com/mozilla/rust/commit/2d82d9364c194d0ee6c46c378dfdb4d8b04a581a)
+and the previous one.  Then when free goes wrong, it will print a backtrace of
+where that object was allocated, assuming you're talking about things allocated
+by the Rust RT.
+
+Alas I didn't find that information to be very useful; it's easy enough to
+guess where something was allocated, anyway, but hard to figure out where we
+failed to increment a refcount or something.
