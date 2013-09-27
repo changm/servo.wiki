@@ -7,8 +7,7 @@ include source line information.  So for example you can do
 
 and see the assembly interleaved with Rust source from the `script` crate.
 
-I think `./configure --enable-debug` is supposed to provide the same info but
-doesn't, yet.
+**EDIT**: I think this happens by default now.
 
 To see the `rustc` command lines, use `make VERBOSE=1`.
 
