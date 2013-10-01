@@ -32,3 +32,4 @@
 * [[Eric-Atkinson-visit-2013-09-10]] (meeting with Eric Atkinson on incremental flow tree construction)
 * [[Meeting-2013-09-16]] (profiling, harfbuzz, demos)
 * [[Meeting-2013-09-23]] (mem leaks, crashes, reflow competitiveness, summit demo)
+* [[Meeting-2013-09-30]] (layout optimizations, SpiderMonkey embedding, summit demo crashes, gpu memory, text shaping optimizations, iframe problems, android shell)
