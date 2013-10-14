@@ -3,7 +3,7 @@
 * [Submodule descriptions](https://github.com/mozilla/servo/blob/master/src/README.md)
 * [[Roadmap]] - milestones
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
-* [[Contributing]]
+* [Contributing](https://github.com/mozilla/servo/blob/master/CONTRIBUTING.md)
 * [[Debugging]]
 * [[Coding standards]]
 * [[Videos and presentations]] - About servo and some general background on browser implementation
