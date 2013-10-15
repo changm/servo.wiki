@@ -17,7 +17,7 @@ To see the `rustc` command lines, use `make VERBOSE=1`.
 You can run Valgrind like so:
 
 ~~~
-valgrind --smc-check=all-non-file --num-callers=50 --log-file=valgrind.out --suppressions=../../notes/valgrind.suppression ./servo ../src/test/html/about-mozilla.html
+valgrind --soname-synonyms=somalloc=NONE --smc-check=all-non-file --num-callers=50 --log-file=valgrind.out --suppressions=../../notes/valgrind.suppression ./servo ../src/test/html/about-mozilla.html
 ~~~
 
 The `--soname-synonyms` flag fixes an incompatibility with `jemalloc` and requires a fairly recent version of Valgrind.  See [this article](https://blog.mozilla.org/jseward/2012/06/05/valgrind-now-supports-jemalloc-builds-directly/).
