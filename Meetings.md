@@ -33,3 +33,4 @@
 * [[Meeting-2013-09-16]] (profiling, harfbuzz, demos)
 * [[Meeting-2013-09-23]] (mem leaks, crashes, reflow competitiveness, summit demo)
 * [[Meeting-2013-09-30]] (layout optimizations, SpiderMonkey embedding, summit demo crashes, gpu memory, text shaping optimizations, iframe problems, android shell)
+* [[Meeting-2013-10-14]] (selector matching, workweek, parallel tasks, summit results, interns)
