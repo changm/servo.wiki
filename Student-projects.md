@@ -12,7 +12,7 @@ These projects are high-impact, and could take longer than 24-45 hours of work. 
 * Investigate the [Webkit embedding API](http://trac.webkit.org/browser/trunk/Source/WebKit2/UIProcess/API/C/WKPage.h) - we want Servo to be embeddable with as few changes as possible. Research the API, report on what we need to change/make available, perform prototyping.
 
 * Multi-platform windowing system support. 
-Currently Servo runs on Linux, OSX, and Android. We currently use both the new GLFW and GLUT to access these libraries, as GLFW does not yet fully support Android. This project would involve adding support to the GLFW project to target Android devices and integrate that support into the glfw-rs Rust bindings and ultimately Servo.
+Currently Servo runs on Linux, OSX, and Android. We use both the new GLFW and old GLUT to access the windowing systems on these platforms, as GLFW does not yet fully support Android. This project would involve adding support to the GLFW project to target Android devices and integrate that support into the glfw-rs Rust bindings and ultimately Servo.
 
 * Performance analysis against Firefox/Gecko.
 In Servo, we want to be able to compare the time it takes us to lay out and render a page with the Firefox engine, Gecko. To do that properly, we need to report the same events and timings in the same way. This project entails learning how to profile the display of web pages in Gecko, instrumenting Servo with similar reporting, and helping to generally build up the Servo performance infrastructure and benchmarking suite.
