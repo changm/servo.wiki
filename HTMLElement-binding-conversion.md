@@ -1,4 +1,4 @@
-_At the moment (2013/10/17), this page is not active. If you're interested in to add WebIDL bindings, you should read [this](https://github.com/mozilla/servo/wiki/Adding-a-new-WebIDL-binding)._
+_At the moment, this page is not active. If you're interested in to add WebIDL bindings, you should read [this](https://github.com/mozilla/servo/wiki/Adding-a-new-WebIDL-binding)._
 
 ***
 
