@@ -1,3 +1,7 @@
+_At the moment (2013/10/17), this page is not active. If you're interested in to add WebIDL bindings, you should read [this](https://github.com/mozilla/servo/wiki/Adding-a-new-WebIDL-binding)._
+
+***
+
 Find all webidl files at http://mxr.mozilla.org/mozilla-central/source/dom/webidl/.
 
 When integrating them into Servo, comment out anything that causes a python error when generating bindings. Similarly, feel free to comment out anything that causes a nontrivial compile error when building the bindings (ie. more complicated than `HTMLFooElement doesn't implement a method named Bar`, where you can define the Bar method on the type).
