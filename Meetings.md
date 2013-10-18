@@ -1,3 +1,9 @@
+## Schedule
+
+We have a Servo project meeting every Monday.  In odd [ISO-numbered](http://en.wikipedia.org/wiki/ISO_week_date) weeks (see `date +%V`) the meeting happens at 10:00 Pacific Time, and in even-numbered weeks at 17:00 Pacific Time.  So for example on October 14, 2013, ISO week 42, we met at 17:00.  (FIXME: does this reverse in 2014?)
+
+Contributors outside the core Servo team generally don't join the video call, but can follow along as we write minutes in Etherpad.  The Etherpad link will be sent to the IRC channel and the minutes will appear here afterward.
+
 ## Meetings
 
 * [[Minutes Hackathon 2012-03-27]] (RCU, pipeline stages)
