@@ -6,6 +6,7 @@ Here are some videos, presentations, and other media that various contributors h
 * [Introduction to Servo Project](https://vreplay.mozilla.com/replay/showRecordDetails.html?recId=439) This was an internal conference that was recorded.
 * [Robert O'Callahan's mega-presentation](http://robert.ocallahan.org/2012/04/korea.html) - Wide-ranging topics about browser implementation.
 * [Architecting Servo: Pipelines and Parallelism](https://air.mozilla.org/2013-intern-kuehn/) This presentation by Tim Kuehn (Mozilla intern summer 2013) talks about his architecture for pipelines and how they changed to support iframes and more parallelism
+* [Enter the Compartment](https://air.mozilla.org/enter-the-compartment/) - Bobby Holley's presentation on script security and architecture in Gecko
 
 # Internal Things
 
