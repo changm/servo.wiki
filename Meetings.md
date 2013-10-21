@@ -8,6 +8,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 (most recent at top)
 
+* [[Meeting-2013-10-21]] (interns)
 * [[Meeting-2013-10-14]] (selector matching, workweek, parallel tasks, summit results, interns)
 * [[Meeting-2013-09-30]] (layout optimizations, SpiderMonkey embedding, summit demo crashes, gpu memory, text shaping optimizations, iframe problems, android shell)
 * [[Meeting-2013-09-23]] (mem leaks, crashes, reflow competitiveness, summit demo)
