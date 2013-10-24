@@ -8,3 +8,6 @@
 [12:10:56] <Ms2ger> Otherwise, if it's CSS2.1, use http://www.w3.org/TR/CSS21/
 [12:11:00] <Ms2ger> Otherwise... What?
 ```
+```
+[13:45:39] <jgraham> the general rules are a) prefer WHATWG specs over W3C ones, always and b) if you have to use W3C specs always use editor's drafts
+```
