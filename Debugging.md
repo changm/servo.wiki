@@ -16,16 +16,14 @@ The program needs to be running for the symbol to be loaded, so break on `main` 
 
 ### Source information
 
-If you build Servo with `make RUSTFLAGS="-Z debug-info"` then the binaries will
+If you build Servo with `../configure --enable-debug` then the binaries will
 include source line information.  So for example you can do
 
-    objdump -Srd build/src/components/script/libscript-*.so
+    objdump -Srd build/*/src/components/script/libscript-*.so
 
 and see the assembly interleaved with Rust source from the `script` crate.
 
-**EDIT**: I think this happens by default now.
-
-To see the `rustc` command lines, use `make VERBOSE=1`.
+To see the `rustc` command lines during build, use `make VERBOSE=1`.
 
 
 ### Finding memory errors with Valgrind
