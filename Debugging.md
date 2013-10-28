@@ -6,7 +6,13 @@ Task failure (e.g. `fail!`) results in a call to the C function `rust_begin_unwi
 
 ### Debugging X Windows errors
 
-Break on `_XDefaultError`.
+You can break on `_XDefaultError`.
+
+To make X requests synchronous, set `_Xdebug = 1`.  In GDB:
+
+    (gdb) print _Xdebug = 1
+
+The program needs to be running for the symbol to be loaded, so break on `main` or something and do it there.
 
 ### Source information
 
