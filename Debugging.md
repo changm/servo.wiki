@@ -4,6 +4,10 @@ Task failure (e.g. `fail!`) results in a call to the C function `rust_begin_unwi
 
     rust-backtrace ./servo foo.html
 
+### Debugging X Windows errors
+
+Break on `_XDefaultError`.
+
 ### Source information
 
 If you build Servo with `make RUSTFLAGS="-Z debug-info"` then the binaries will
