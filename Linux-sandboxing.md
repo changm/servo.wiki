@@ -25,6 +25,17 @@ A fully private mount namespace works well for an application sandbox. It allows
 Obtaining isolation in a mount namespace (`root` is a directory to `chroot` into, with `proc` sub-directory):
 
 ```rust
+// avoid propagating mounts to or from the real root
+if mount(NULL, "/", NULL, MS_PRIVATE|MS_REC, NULL) < 0 {
+    fail!("mount /")
+}
+
+// turn directory into a bind mount
+if mount(root, root, "bind", MS_BIND|MS_REC, NULL) < 0 {
+    fail!("bind mount")
+}
+
+// re-mount as read-only
 if mount(root, root, "bind", MS_BIND|MS_REMOUNT|MS_RDONLY|MS_REC, NULL) < 0 {
     fail!("remount bind mount")
 }
