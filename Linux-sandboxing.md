@@ -56,6 +56,10 @@ An isolated user/group namespace, where UID/GID values do not correspond to valu
 
 To reduce the kernel attack surface, it will obviously be a good idea to drop from the pseudo-root user immediately. This will mean having the bare essentials of a user database in `/etc` for the chroot.
 
+User namespaces were automatically disabled if XFS was enabled before Linux 3.12, so that is essentially going to be the soft minimum requirement. However, distributions still need to enable the `CONFIG_USER_NS` switch, and they may not want to do it right away due to security risks.
+
+It seems Fedora is starting off *with* it enabled, but with a patch to add the restriction of `CAP_SYS_ADMIN`. User namespaces were primarily added to allow for unprivileged containers, so the restriction should go away eventually
+
 ### Unimportant namespaces
 
 #### CLONE_NEWUTS
