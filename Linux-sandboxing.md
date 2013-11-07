@@ -64,7 +64,7 @@ Essentially just an isolated domain name and host name. There's no harm in hidin
 
 #### CLONE_NEWIPC
 
-An isolated view of SystemV IPC and POSIX message queues.
+An isolated view of SystemV IPC and POSIX message queues. Again, not very interesting, but obviously a good idea since there's nothing to lose.
 
 ## Seccomp
 
