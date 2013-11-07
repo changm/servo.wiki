@@ -25,20 +25,20 @@ A fully private mount namespace works well for an application sandbox. It allows
 Obtaining isolation in a mount namespace (`root` is a directory to `chroot` into, with `proc` sub-directory):
 
 ```
-if (mount(root, root, "bind", MS_BIND|MS_REMOUNT|MS_RDONLY|MS_REC, NULL) < 0) {
-    err(1, "remount bind mount");
+if mount(root, root, "bind", MS_BIND|MS_REMOUNT|MS_RDONLY|MS_REC, NULL) < 0 {
+    fail!("remount bind mount")
 }
 
-if (chroot(root) < 0) {
-    err(1, "chroot");
+if chroot(root) < 0) {
+    fail!("chroot")
 }
 
-if (chdir("/") < 0) {
-    err(1, "chdir");
+if chdir("/") < 0) {
+    fail!("chdir")
 }
 
-if (mount(NULL, "/proc", "proc", MS_NOSUID|MS_NOEXEC|MS_NODEV, NULL) < 0) {
-    err(1, "mount /proc");
+if mount(NULL, "/proc", "proc", MS_NOSUID|MS_NOEXEC|MS_NODEV, NULL) < 0 {
+    fail!("mount /proc")
 }
 ```
 
