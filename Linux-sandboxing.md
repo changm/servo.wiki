@@ -68,7 +68,9 @@ An isolated view of SystemV IPC and POSIX message queues. Again, not very intere
 
 ## Seccomp
 
-seccomp-bpf is essentially iptables for system calls. It allows building a whitelist of allowed system calls, and adding arbitrary integer comparison checks for each of the parameters. For Servo, this will primarily be useful for reducing the kernel attack surface. The value of seccomp for *isolation* approaches zero as new system calls are required, because the parameters cannot usually be restricted much.
+seccomp-bpf is essentially iptables for system calls. It allows building a whitelist of allowed system calls, and adding arbitrary integer comparison checks for each of the parameters. For Servo, this will primarily be useful for reducing the kernel attack surface.
+
+The value of seccomp for *isolation* approaches zero as new system calls are required, because the parameters cannot usually be restricted much. There are at least a few system calls with information leaks, like the ability to obtain kernel logs if `dmesg.restrict` is unset.
 
 https://github.com/thestinger/rust-seccomp
 
