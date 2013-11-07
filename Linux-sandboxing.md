@@ -13,7 +13,7 @@ Namespaces are an isolation hierarchy for kernel resources. A full set of fresh 
 
 #### CLONE_NEWNS
 
-A mount namespace is the file hierarchy available to a process, consisting of the tree of mounts with ownership over their submounts. A mount and the owned submounts can be marked *shared*, *private*, *slave* ore *unbindable*.
+A mount namespace is the file hierarchy available to a process, consisting of the tree of mounts with ownership over their submounts. A mount and the owned submounts can be marked *shared*, *private*, *slave* or *unbindable*.
 
 * shared: changes propagate to all other namespaces
 * private: changes do not propagate
