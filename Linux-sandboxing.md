@@ -91,17 +91,17 @@ https://github.com/thestinger/rust-seccomp
 
 The runtime alone needs a large number of system calls, so namespaces are going to be much more valuable as a starting point.
 
-## Cgroups
-
-Control groups are very interesting for restricting resource usage, but they are a system administrator feature at this point and stopping a denial of service via remote code execution in the sandbox is a low priority. Rather than using control groups, resource limits can be set for the process and `seccomp` can be used to prevent spawning new processes or changing the limits.
-
-# SELinux/AppArmor
-
-Not portable, and also essentially a system administrator feature. There's not much that can be done here anyway because users will expect a browser as a whole to have access to the filesystem.
-
 ## Other details
 
 * use `setsid` to make a fresh session
 * use `setresgid`/`setresuid` for dropping pseudo-root
 * make sure inherited file descriptors aren't breaking the sandbox
 * make sure to wipe out the environment
+
+## Cgroups
+
+Control groups are very interesting for restricting resource usage, but they are a system administrator feature at this point and stopping a denial of service via remote code execution in the sandbox is a low priority. Rather than using control groups, resource limits can be set for the process and `seccomp` can be used to prevent spawning new processes or changing the limits.
+
+## SELinux/AppArmor
+
+Not portable, and also essentially a system administrator feature. There's not much that can be done here anyway because users will expect a browser as a whole to have access to the filesystem.
