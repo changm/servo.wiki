@@ -29,11 +29,11 @@ if mount(root, root, "bind", MS_BIND|MS_REMOUNT|MS_RDONLY|MS_REC, NULL) < 0 {
     fail!("remount bind mount")
 }
 
-if chroot(root) < 0) {
+if chroot(root) < 0 {
     fail!("chroot")
 }
 
-if chdir("/") < 0) {
+if chdir("/") < 0 {
     fail!("chdir")
 }
 
