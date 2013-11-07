@@ -71,3 +71,7 @@ An isolated view of SystemV IPC and POSIX message queues.
 seccomp-bpf is essentially iptables for system calls. It allows building a whitelist of allowed system calls, and adding arbitrary integer comparison checks for each of the parameters. For Servo, this will primarily be useful for reducing the kernel attack surface. The value of seccomp for *isolation* approaches zero as new system calls are required, because the parameters cannot usually be restricted much.
 
 https://github.com/thestinger/rust-seccomp
+
+## Cgroups
+
+Control groups are very interesting for restricting resource usage, but they are a system administrator feature at this point and stopping a denial of service via remote code execution in the sandbox is a low priority. Rather than using control groups, resource limits can be set for the process and `seccomp` can be used to prevent spawning new processes or changing the limits.
