@@ -95,6 +95,10 @@ The runtime alone needs a large number of system calls, so namespaces are going 
 
 Control groups are very interesting for restricting resource usage, but they are a system administrator feature at this point and stopping a denial of service via remote code execution in the sandbox is a low priority. Rather than using control groups, resource limits can be set for the process and `seccomp` can be used to prevent spawning new processes or changing the limits.
 
+# SELinux/AppArmor
+
+Not portable, and also essentially a system administrator feature. There's not much that can be done here anyway because users will expect a browser as a whole to have access to the filesystem.
+
 ## Other details
 
 * use `setsid` to make a fresh session
