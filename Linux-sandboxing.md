@@ -24,7 +24,7 @@ A fully private mount namespace works well for an application sandbox. It allows
 
 Obtaining isolation in a mount namespace (`root` is a directory to `chroot` into, with `proc` sub-directory):
 
-```
+```rust
 if mount(root, root, "bind", MS_BIND|MS_REMOUNT|MS_RDONLY|MS_REC, NULL) < 0 {
     fail!("remount bind mount")
 }
