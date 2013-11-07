@@ -54,6 +54,8 @@ An isolated process namespace, where the initial process is considered `init` an
 
 An isolated user/group namespace, where UID/GID values do not correspond to values outside of the namespace even when equal. This is the most essential, as it's a requirement for using namespaces without `CAP_SYS_ADMIN`.
 
+To reduce the kernel attack surface, it will obviously be a good idea to drop from the pseudo-root user immediately. This will mean having the bare essentials of a user database in `/etc` for the chroot.
+
 ### Unimportant namespaces
 
 #### CLONE_NEWUTS
