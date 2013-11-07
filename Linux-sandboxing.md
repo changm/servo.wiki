@@ -1,0 +1,65 @@
+Linux 3.12 is assumed, along with the following configuration options:
+
+* CONFIG_USER_NS=y
+* CONFIG_NAMESPACES=y
+
+## Namespaces
+
+Namespaces are an isolation hierarchy for kernel resources. A full set of fresh namespaces is comparable to a virtual machine, with a shared kernel. A sandbox will likely desire full isolation:
+
+`unshare(CLONE_NEWUSER|CLONE_NEWIPC|CLONE_NEWNS|CLONE_NEWPID|CLONE_NEWUTS|CLONE_NEWNET)`
+
+### Essential namespaces
+
+#### CLONE_NEWNS
+
+A mount namespace is the file hierarchy available to a process, consisting of the tree of mounts with ownership over their submounts. A mount and the owned submounts can be marked *shared*, *private*, *slave* ore *unbindable*.
+
+* shared: changes propagate to all other namespaces
+* private: changes do not propagate
+* slave: changes propagate from the master, but not vice-versa
+* unbindable: private, and cannot be cloned through a bind operation
+
+A fully private mount namespace works well for an application sandbox. It allows for having a hidden lightweight read-only directory to `chroot` into with only the necessary devices (`/dev/urandom`) and mounts (`/proc`, and *maybe* a `tmpfs`).
+
+Obtaining isolation in a mount namespace (`root` is a directory to `chroot` into, with `proc` sub-directory):
+
+```
+if (mount(root, root, "bind", MS_BIND|MS_REMOUNT|MS_RDONLY|MS_REC, NULL) < 0) {
+    err(1, "remount bind mount");
+}
+
+if (chroot(root) < 0) {
+    err(1, "chroot");
+}
+
+if (chdir("/") < 0) {
+    err(1, "chdir");
+}
+
+if (mount(NULL, "/proc", "proc", MS_NOSUID|MS_NOEXEC|MS_NODEV, NULL) < 0) {
+    err(1, "mount /proc");
+}
+```
+
+#### CLONE_NEWNET
+
+An isolated network namespace, with only a loopback device by default. Virtual network devices can be given to the namespace, but that functionality should be unnecessary for Servo.
+
+#### CLONE_NEWPID
+
+An isolated process namespace, where the initial process is considered `init` and has PID 1. A remount of `/proc` is required to update it for the new namespace. Since a sandbox will usually involve a `chroot`, that's a given. Note that the PID namespace is entered upon forking a child process, not immediately like the others.
+
+#### CLONE_NEWUSER
+
+An isolated user/group namespace, where UID/GID values do not correspond to values outside of the namespace even when equal. This is the most essential, as it's a requirement for using namespaces without `CAP_SYS_ADMIN`.
+
+### Unimportant namespaces
+
+#### CLONE_NEWUTS
+
+Essentially just an isolated domain name and host name. There's no harm in hiding this information!
+
+#### CLONE_NEWIPC
+
+An isolated view of SystemV IPC and POSIX message queues.
