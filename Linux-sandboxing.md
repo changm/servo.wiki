@@ -96,6 +96,6 @@ Control groups are very interesting for restricting resource usage, but they are
 ## Other details
 
 * use `setsid` to make a fresh session
-* use `setresgid`/`setresuid` for dropping pseudo-root privs
+* use `setresgid`/`setresuid` for dropping pseudo-root
 * make sure inherited file descriptors aren't breaking the sandbox
 * make sure to wipe out the environment
