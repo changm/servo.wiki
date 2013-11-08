@@ -5,6 +5,7 @@
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
 * [Contributing](https://github.com/mozilla/servo/blob/master/CONTRIBUTING.md)
 * [[Debugging]]
+* [[Testing]]
 * [[Coding standards]]
 * [[Videos and presentations]] - About servo and some general background on browser implementation
 * [[General implementation and design notes]] - Key research and important topics for learning about browser implementation
