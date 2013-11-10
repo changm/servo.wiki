@@ -11,7 +11,7 @@
 ### Line 1: Scalp
 
 * ✔ `position: fixed` (#782)
-* ☐ `max-width` (#783)
+* ✔ `max-width` (#783)
 * ☐ `min-height`, `max-height` (#784)
 * ☐ `+` combinator (#785)
 
