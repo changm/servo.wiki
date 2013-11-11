@@ -1,0 +1,10 @@
+Today:
+
+* Naive linear scan through rules.
+
+Optimizations we need:
+
+* ID hash, class hash, tag hash (issue #1167).
+* Parallel matching.
+* Interning.
+* "What's above me?" Bloom filter—see Zoomm work.
