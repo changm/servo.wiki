@@ -5,6 +5,6 @@ Today:
 Optimizations we need:
 
 * ID hash, class hash, tag hash (issue #1167).
-* Parallel matching.
+* Parallel matching (landed).
 * Interning.
 * "What's above me?" Bloom filter—see Zoomm work.
