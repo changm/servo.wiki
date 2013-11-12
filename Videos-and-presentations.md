@@ -7,6 +7,8 @@ Here are some videos, presentations, and other media that various contributors h
 * [Robert O'Callahan's mega-presentation](http://robert.ocallahan.org/2012/04/korea.html) - Wide-ranging topics about browser implementation.
 * [Architecting Servo: Pipelines and Parallelism](https://air.mozilla.org/2013-intern-kuehn/) This presentation by Tim Kuehn (Mozilla intern summer 2013) talks about his architecture for pipelines and how they changed to support iframes and more parallelism
 * [Enter the Compartment](https://air.mozilla.org/enter-the-compartment/) - Bobby Holley's presentation on script security and architecture in Gecko
+* Servo Architecture ([slides](http://metajack.im/presentations/servo%20architecture%20-%20suwon%20work%20week%202013.pdf) [[notes]]) - Jack Moffitt's talk from the meeting in Suwon on Servo architecture
+* Rust Patterns (slides [[notes]]) - Lars Bergstrom's talk on Rust programming patterns including making safe abstractions from unsafe code and phantom types
 
 # Internal Things
 
