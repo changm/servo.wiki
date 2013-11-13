@@ -3,9 +3,9 @@
 - Also want to know what concerns are and what other people would like to know. Because I have a plan, but it would help if you ask questions
 - Have an agenda and will stop at the end of each section to let people ask questions. To start, want to talk about what the runtime is and what it covers. Then talk about features. 
 - To talk about the runtime, we need to cover some background issues because some Rust design issues shape the features of the runtime.
-- ilyong: We want to know how many threads are best for performance. Servo created 2*#cores. Is more better?
+- ryan: We want to know how many threads are best for performance. Servo created 2*#cores. Is more better?
 - So servo does what?
-- ilyong: For selector matching, servo created 2*#cores in tasks. Is that best?
+- ryan: For selector matching, servo created 2*#cores in tasks. Is that best?
 - This is using the task pool? We ask for the number of cores and create exactly that number of tasks. Was this your code or Simon's code? Did you measure? 
 - jack: hyperthreading?
 - We take HT into account. Probably takes problems with naive problems in the scheduler. it's better to create more. Since tasks couldn't migrate in the past, we needed to create a lot of tasks to keep the threads busy. So under the current scheduler, you should not need to overcommit. If there are tasks available to work I would expect all of the cores to be running them. But maybe the workload was preventing it? But maybe having more tasks forces the layout task out. I'd be interested. What's different with task-per-core vs. 2-tasks-per-core. There is a lot of 
@@ -100,5 +100,5 @@
 - This is why we use libuv, since it has evented I/O. Critically, it works across all platforms.
 - jack: Key feature is that it uses something other than select on Windows.
 - dherman: Are there concerns about libuv on other platforms?
-- ilyong: Just asking for explanation for others.
+- yichoi: Just asking for explanation for others.
 - libuv is our biggest runtime dependency. It is also a little immature. We think that it is good, but we are wary of being committed to it forever because it is not clear that it will also be the best solution. We can run the standard library without linking to libuv in case libuv ever becomes a problem, we have lots of options for plugging in different event loops.
