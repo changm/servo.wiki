@@ -11,7 +11,8 @@ Here are some videos, presentations, and other media that various contributors h
 * Rust Patterns ([slides](http://people.mozilla.org/~lbergstrom/Korea2013/RustPatterns.pdf) [code](http://people.mozilla.org/~lbergstrom/Korea2013/code.tgz) [notes](https://github.com/mozilla/servo/wiki/Transcription---Notes-from-Rust-Patterns-talk-in-Suwon)) - Lars Bergstrom's talk on Rust programming patterns including making safe abstractions from unsafe code and phantom types
 * Layout/ACID2 (slides [notes](https://github.com/mozilla/servo/wiki/Transription--Layout-and-ACID2)) - jaemonpark, joonwonlee on the ACID2 remaining issues
 * Rust Runtime - ([notes](https://github.com/mozilla/servo/wiki/Transcription--Rust-Runtime)) Brian Anderson's talk on the Rust runtime
-* Rust Concurrency - ([notes](https://github.com/mozilla/servo/wiki/Transcription--Rust-Concurrency)) Brian Anderson's talk on the Rust concurrency
+* Rust Concurrency - (code [notes](https://github.com/mozilla/servo/wiki/Transcription--Rust-Concurrency)) Brian Anderson's talk on the Rust concurrency
+* Parallelism - (slides [notes](https://github.com/mozilla/servo/wiki/Transcription--Parallelism)) Pradeep and Ryan's talk on parallelism
 
 # Internal Things
 
