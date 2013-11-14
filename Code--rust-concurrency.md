@@ -1,4 +1,4 @@
-```
+```rust
 use std::cell::Cell;
 use std::comm::SharedChan;
 
