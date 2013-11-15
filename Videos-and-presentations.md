@@ -13,7 +13,7 @@ Here are some videos, presentations, and other media that various contributors h
 * Rust Runtime - ([notes](https://github.com/mozilla/servo/wiki/Transcription--Rust-Runtime)) Brian Anderson's talk on the Rust runtime
 * Rust Concurrency - ([code](https://github.com/mozilla/servo/wiki/Code--Rust-Concurrency) [notes](https://github.com/mozilla/servo/wiki/Transcription--Rust-Concurrency)) Brian Anderson's talk on the Rust concurrency
 * Parallelism - (slides [notes](https://github.com/mozilla/servo/wiki/Transcription--Parallelism)) Pradeep and Ryan's talk on parallelism
-* Debugging and editing tools (and workflow) ([slides](https://github.com/mozilla/servo/wiki/Debugging-and-editing-tools)) - Lars, Keegan, and Pradeep's demos and explanations
+* Debugging and editing tools (and workflow) ([slides](https://github.com/mozilla/servo/wiki/Debugging-and-editing-tools) [notes](https://github.com/mozilla/servo/wiki/Transcription--Debuggig-and-editing-tools)) - Lars, Keegan, and Pradeep's demos and explanations
 
 # Internal Things
 
