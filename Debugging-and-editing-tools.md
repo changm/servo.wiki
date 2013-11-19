@@ -1,3 +1,5 @@
+### Transcript of the Debugging and Tools talk given at Samsung
+
 * lars: we want to talk about github, the tools we use on servo, and how to debug and profile servo. one of the things we want to talk about first is not being shy on github. we are always hapy to respond; to request review, use "r? @username" which is short for review. please ask again if we don't respond within 24 hours, we want to help but sometimes get overwhelmed. on IRC you can always ask if someone is available to talk with "username: ping"; if they are available, respond with "pong", but it's not necessary if they're already active. if you want feedback on your changes before you create a pull request, you can commit to your local repository and put a link in the corresponding issue. we are happy to provide feedback while you're waiting for approval.
 * lars: moving on to build issues - if not profiling, we recommend passing these flags to the configure script: "../configure --disable-optimize --enable-debug". Servo will build ~4x faster with optimizations off, and you can use gdb to get useful information while debugging. You can perform individual builds without optimizations with "make CFG_DISABLE_OPTIMIZE=1".
 * lars: about configure: if you have changes in submodules and reconfigure, it will throw away your changes.
@@ -30,3 +32,13 @@
 * kmc: please add the instructions for using flymake and autocompletion (and tags) to the wiki!
 * jack: how do you keep the tags up to date?
 * pradeep: manually.
+
+### To create Tags table for Emacs
+Assuming you are in the root directory of the Servo project,
+```
+    RUST_SRC=./src/compiler/rust/src
+    ctags-exuberant -e -f TAGS.emacs --options=$RUST_SRC/etc/ctags.rust -R src
+```
+will build the tags table in TAGS.emacs (takes ~5s)
+
+You can then jump to the definition of any function or struct or enum by using `M-.` (`Alt + .`)
