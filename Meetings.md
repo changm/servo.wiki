@@ -8,6 +8,8 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 (most recent at top)
 
+
+* [[Meeting-2013-11-25]] (Nvidia troubles, IDE, license, PR reviews, string interning, Rust ARM, build, timezones)
 * [[Meeting-2013-11-18]] (ACID2 tracking, Windows)
 * [[Meeting-2013-11-04]] (Samsung trip, Mac builder issues, priorities)
 * [[Meeting-2013-10-28]] (OSX version, rustpkg, SSL, string interning, seoul agenda, retina display, reflow performance, Android compositing)
