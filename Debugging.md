@@ -65,16 +65,3 @@ for b in blocks:
         for ln in b:
             print ln
 ~~~
-
-### Other memory debugging
-
-Also you can edit `src/compiler/rust/src/rt/memory_region.h` and set
-`RUSTRT_TRACK_ALLOCATIONS` to 3 and then run with `DETAILED_LEAKS=1`,
-and also probably apply [this commit](https://github.com/mozilla/rust/commit/2d82d9364c194d0ee6c46c378dfdb4d8b04a581a)
-and the previous one.  Then when free goes wrong, it will print a backtrace of
-where that object was allocated, assuming you're talking about things allocated
-by the Rust RT.
-
-Alas I didn't find that information to be very useful; it's easy enough to
-guess where something was allocated, anyway, but hard to figure out where we
-failed to increment a refcount or something.
