@@ -14,6 +14,10 @@ To make X requests synchronous, set `_Xdebug = 1`.  In GDB:
 
 The program needs to be running for the symbol to be loaded, so break on `main` or something and do it there.
 
+### Debugging stack exhaustion
+
+You might need to break on `__morestack` in order to get a useful backtrace.
+
 ### Source information
 
 If you build Servo with `../configure --enable-debug` then the binaries will
