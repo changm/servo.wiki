@@ -8,6 +8,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 (most recent at top)
 
+* [[Meeting-2013-12-09]] (SF work week, Android builds and testing, removing @ from layout)
 * [[Meeting-2013-12-02]] (OpenGL driver change testing, metabugs, build system changes)
 * [[Meeting-2013-11-25]] (Nvidia troubles, IDE, license, PR reviews, string interning, Rust ARM, build, timezones)
 * [[Meeting-2013-11-18]] (ACID2 tracking, Windows)
