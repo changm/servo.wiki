@@ -37,10 +37,27 @@ We are currently still working on the first numbered release, [[Version 0.1]]. T
 * String interning
 * Replace the HTML parser
 
+### Graphics
+
+* Multiprocess
+
 ### Infrastructure
 
+* Replace build with cmake
 * Enable ref tests on all platforms
 * Enable content tests on Linux
 
+## Later
 
+### Embedding
+
+### Layout
+
+* Flexbox
+
+### Content
+
+* CSS transitions / web animations
+
+### Windows
 
