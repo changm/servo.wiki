@@ -21,7 +21,7 @@ We are currently still working on the first numbered release, [[Version 0.1]]. T
 * Incremental flow tree construction ([notes](https://github.com/mozilla/servo/wiki/Incremental-flow-tree-construction))
 * Display list based invalidation (DLBI)
 * Parallel CSS matching
-* Parallel flow tree construction
+* [Parallel flow tree construction] (https://github.com/mozilla/servo/issues/1332)
 
 ### Android support
 
