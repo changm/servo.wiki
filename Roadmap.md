@@ -15,7 +15,7 @@ There are two immediate goals for Servo:
 
 * Incremental flow tree construction ([notes](https://github.com/mozilla/servo/wiki/Incremental-flow-tree-construction))
 * Display list based invalidation (DLBI)
-* Parallel CSS matching [#1319]https://github.com/mozilla/servo/issues/1319)
+* Parallel CSS matching [#1319](https://github.com/mozilla/servo/issues/1319)
 * [Parallel flow tree construction] (https://github.com/mozilla/servo/issues/1332)
 
 ### Android support
