@@ -5,7 +5,7 @@ There are two immediate goals for Servo:
 
 ## Milestones / Releases
 
-We are currently still working on the first numbered release, [[Version 0.1]]. That release will be gated on features that support the two goals above, and subsequent releases will be time based.
+We are working on the first numbered release, [[Version 0.1]]. That release will be gated on features that support the two goals above, and subsequent releases will be time based.
 
 ## In progress
 
