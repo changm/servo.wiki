@@ -1,7 +1,7 @@
 There are two immediate goals for Servo:
 
 * _Demonstrate good performance at tasks that are hard for other engines._ Servo aims to have better latency and throughput than existing engines in modern workloads. We need to identify these scenarios, create test cases, and orient our work towards implementing them. Latency is particularly important for user experience demos; throughput is good for benchmarks.
-* _Implement the entire Servo architecture._ In order to be a believable, we need to render most web pages faithfully with all of our major architectural pieces implemented.
+* _Implement the entire Servo architecture._ In order to be convincing, we need to render most web pages faithfully with all of our major architectural pieces implemented.
 
 ## In progress
 
