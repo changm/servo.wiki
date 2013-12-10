@@ -35,7 +35,7 @@ We are currently still working on the first numbered release, [[Version 0.1]]. T
 * Upgrade JavaScript. Requires Rust support for linking against C++ libraries.
 * Implement [bindings](https://github.com/mozilla/servo/wiki/Priority-of-dom-bindings )
 * String interning
-* Replace the HTML parser
+* [Replace the HTML parser](https://github.com/mozilla/servo/issues/1289)
 
 ### Graphics
 
@@ -46,6 +46,8 @@ We are currently still working on the first numbered release, [[Version 0.1]]. T
 * Replace build with cmake
 * Enable ref tests on all platforms
 * Enable content tests on Linux
+* Shutdown issues [#1097](https://github.com/mozilla/servo/issues/1097)
+* NVidia issues [#1185](https://github.com/mozilla/servo/issues/1185), [#668](https://github.com/mozilla/servo/issues/668)
 
 ## Later
 
