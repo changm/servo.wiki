@@ -35,6 +35,7 @@ There are two immediate goals for Servo:
 
 ### Graphics
 
+* NVidia issues [#1185](https://github.com/mozilla/servo/issues/1185), [#668](https://github.com/mozilla/servo/issues/668)
 * Multiprocess
 
 ### Infrastructure
@@ -43,7 +44,6 @@ There are two immediate goals for Servo:
 * Enable ref tests on all platforms
 * Enable content tests on Linux [#1336](https://github.com/mozilla/servo/issues/1336)
 * Shutdown issues [#1097](https://github.com/mozilla/servo/issues/1097)
-* NVidia issues [#1185](https://github.com/mozilla/servo/issues/1185), [#668](https://github.com/mozilla/servo/issues/668)
 
 ## Milestones / Releases
 
