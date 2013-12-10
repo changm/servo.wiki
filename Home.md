@@ -1,7 +1,7 @@
 * [[Design]] - notes about Servo's design
 * [[Meetings]] - notes, minutes, etc.  
+* [[Roadmap]] - work in progress and milestones
 * [Submodule descriptions](https://github.com/mozilla/servo/blob/master/src/README.md)
-* [[Roadmap]] - milestones
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
 * [Contributing](https://github.com/mozilla/servo/blob/master/CONTRIBUTING.md)
 * [[Debugging]]
