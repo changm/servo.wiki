@@ -10,10 +10,11 @@ We are currently still working on the first numbered release, [[Version 0.1]]. T
 ## In progress
 
 ### Acid2 support
-https://github.com/mozilla/servo/issues/1366
+* [Acid2 tracking issue](https://github.com/mozilla/servo/issues/1366)
+
 
 ### Acid3 support
-https://github.com/mozilla/servo/issues/1233
+* [Acid3 tracking issue](https://github.com/mozilla/servo/issues/1233)
 
 ### Layout
 
