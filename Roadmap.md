@@ -12,7 +12,6 @@ We are currently still working on the first numbered release, [[Version 0.1]]. T
 ### Acid2 support
 * [Acid2 tracking issue](https://github.com/mozilla/servo/issues/1366)
 
-
 ### Acid3 support
 * [Acid3 tracking issue](https://github.com/mozilla/servo/issues/1233)
 
@@ -20,7 +19,7 @@ We are currently still working on the first numbered release, [[Version 0.1]]. T
 
 * Incremental flow tree construction ([notes](https://github.com/mozilla/servo/wiki/Incremental-flow-tree-construction))
 * Display list based invalidation (DLBI)
-* Parallel CSS matching
+* Parallel CSS matching [#1319]https://github.com/mozilla/servo/issues/1319)
 * [Parallel flow tree construction] (https://github.com/mozilla/servo/issues/1332)
 
 ### Android support
@@ -32,9 +31,10 @@ We are currently still working on the first numbered release, [[Version 0.1]]. T
 
 ### Content
 
+* Parallel tokenizing [#1009](https://github.com/mozilla/servo/issues/1009)
 * Upgrade JavaScript. Requires Rust support for linking against C++ libraries.
 * Implement [bindings](https://github.com/mozilla/servo/wiki/Priority-of-dom-bindings )
-* String interning
+* [String interning](https://github.com/mozilla/servo/issues/1153)
 * [Replace the HTML parser](https://github.com/mozilla/servo/issues/1289)
 
 ### Graphics
@@ -45,7 +45,7 @@ We are currently still working on the first numbered release, [[Version 0.1]]. T
 
 * Replace build with cmake
 * Enable ref tests on all platforms
-* Enable content tests on Linux
+* Enable content tests on Linux [#1336](https://github.com/mozilla/servo/issues/1336)
 * Shutdown issues [#1097](https://github.com/mozilla/servo/issues/1097)
 * NVidia issues [#1185](https://github.com/mozilla/servo/issues/1185), [#668](https://github.com/mozilla/servo/issues/668)
 
