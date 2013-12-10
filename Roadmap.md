@@ -61,3 +61,7 @@ We are currently still working on the first numbered release, [[Version 0.1]]. T
 
 ### Windows
 
+### Benchmarks
+
+* Ideas [[here|Benchmarks]], though we'd like to be more layout-focused than JS-focused.
+
