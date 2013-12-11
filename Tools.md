@@ -4,7 +4,7 @@ Useful tools and tricks for contributing to Servo:
 
 ### To create Tags table for Emacs
 Assuming you are in the root directory of the Servo project,
-```
+``` bash
     RUST_SRC=./src/compiler/rust/src
     ctags-exuberant -e -f TAGS.emacs --options=$RUST_SRC/etc/ctags.rust -R src
 ```
