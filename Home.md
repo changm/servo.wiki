@@ -6,6 +6,7 @@
 * [Contributing](https://github.com/mozilla/servo/blob/master/CONTRIBUTING.md)
 * [[Debugging]]
 * [[Testing]]
+* [[Tools]]
 * [[Coding standards]]
 * [[Relevant-spec-links]] - List of the web specifications to use as references while implementing servo
 * [[Videos and presentations]] - About servo and some general background on browser implementation
