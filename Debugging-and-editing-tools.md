@@ -33,12 +33,3 @@
 * jack: how do you keep the tags up to date?
 * pradeep: manually.
 
-### To create Tags table for Emacs
-Assuming you are in the root directory of the Servo project,
-```
-    RUST_SRC=./src/compiler/rust/src
-    ctags-exuberant -e -f TAGS.emacs --options=$RUST_SRC/etc/ctags.rust -R src
-```
-will build the tags table in TAGS.emacs (takes ~5s)
-
-You can then jump to the definition of any function or struct or enum by using `M-.` (`Alt + .`)
