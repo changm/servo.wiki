@@ -16,4 +16,12 @@ Lots of research has already been done on reducing power consumption in browsers
 
 ### How does the power consumption of multiple cores at low freq. compare to one core full-blast? Mobile vs. desktop?
 
-## 
+## Correctness
+
+### Right now, incremental reflow is often wrong. Can we do better?
+
+## Safety
+
+We have Rust in place for many of our memory safety-related issues.
+
+### How can we better manage the JS-to-Rust interactions and GC integration?
