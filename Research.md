@@ -1,3 +1,5 @@
+This page is intended to capture some of the open problems currently under investigation, either here or with one of our collaborators.
+
 ## Parallelism
 
 We propose taking advantage of the parallel hardware available to us today and the increasing trend, particularly on mobile processors. But, is that useful?
