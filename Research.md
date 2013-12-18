@@ -4,7 +4,7 @@ We propose taking advantage of the parallel hardware available to us today and t
 
 ### What is the page perf breakdown today for top sites?
 
-TODO: break down top sites. e.g., ala [http://www.cs.illinois.edu/homes/mai4/pubs/adrenaline-hotpar12-paper.pdf](HOTPAR 12), into Javascript, OS, Render, Layout, CSS, and Other.
+TODO: break down top sites. e.g., ala [HOTPAR 12](http://www.cs.illinois.edu/homes/mai4/pubs/adrenaline-hotpar12-paper.pdf), into Javascript, OS, Render, Layout, CSS, and Other.
 
 ### In those areas, how much parallelism is available?
 
@@ -12,6 +12,6 @@ In areas we are trying to parallelize, particularly rendering, layout, and CSS, 
 
 ## Power
 
-Lots of research has already been done on reducing power consumption in browsers, particularly in the mobile space. The pre-fetch tricks for network access are widespread, and at this point power is split evenly [http://users.eecs.northwestern.edu/~msw978/resources/jsslow.pdf](display, CPU, radio). How can we reduce CPU further?
+Lots of research has already been done on reducing power consumption in browsers, particularly in the mobile space. The pre-fetch tricks for network access are widespread, and at this point power is split evenly [display, CPU, radio](http://users.eecs.northwestern.edu/~msw978/resources/jsslow.pdf). How can we reduce CPU further?
 
 ### How does the power consumption of multiple cores at low freq. compare to one core full-blast? Mobile vs. desktop?
