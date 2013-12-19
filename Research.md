@@ -2,7 +2,7 @@ This page is intended to capture some of the open problems currently under inves
 
 ## Parallelism
 
-We propose taking advantage of the parallel hardware available to us today and the increasing trend, particularly on mobile processors. But, is that useful?
+We propose taking advantage of the parallel hardware available to us today and the increasing number to be available tomorrow, particularly on mobile processors. But, how much of a performance win can we expect to get?
 
 ### What is the page perf breakdown today for top sites?
 
