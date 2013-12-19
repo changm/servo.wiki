@@ -43,7 +43,6 @@ There are two immediate goals for Servo:
 * Replace build with cmake
 * Enable ref tests on all platforms
 * Enable content tests on Linux [#1336](https://github.com/mozilla/servo/issues/1336)
-* Shutdown issues [#1097](https://github.com/mozilla/servo/issues/1097)
 
 ## Milestones / Releases
 
