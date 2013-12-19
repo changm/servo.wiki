@@ -6,7 +6,7 @@ We propose taking advantage of the parallel hardware available to us today and t
 
 ### What is the page perf breakdown today for top sites?
 
-TODO: break down top sites. e.g., ala [HOTPAR 12](http://www.cs.illinois.edu/homes/mai4/pubs/adrenaline-hotpar12-paper.pdf), into Javascript, OS & Windowing/Painting, Parsing, Render, Layout, CSS, and Other.
+We'd like to break down top sites. e.g., ala [HOTPAR 12](http://www.cs.illinois.edu/homes/mai4/pubs/adrenaline-hotpar12-paper.pdf), into Javascript, Networking, Windowing/Painting, Parsing, Render, Layout, CSS, and other.
 
 ### In those areas, how much parallelism is available?
 
