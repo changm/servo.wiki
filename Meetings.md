@@ -8,7 +8,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 (most recent at top)
 
-* [[Meeting-2013-01-06]] (work week, Rust upgrade, buildbots, ACID2 plan)
+* [[Meeting-2013-01-06]] (work week, Rust upgrade, page load analysis, buildbots, ACID2 plan)
 * [[Meeting-2013-12-16]] (Alternate review tools, Rust upgrade, other progress)
 * [[Meeting-2013-12-09]] (SF work week, Android builds and testing, removing @ from layout)
 * [[Meeting-2013-12-02]] (OpenGL driver change testing, metabugs, build system changes)
