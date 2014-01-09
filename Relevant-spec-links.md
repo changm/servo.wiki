@@ -2,6 +2,7 @@
 * DOM living standard: http://dom.spec.whatwg.org/
 * CSSOM editor's draft: http://dev.w3.org/csswg/cssom/
 * CSS2.1: http://www.w3.org/TR/CSS21/
+* Quirks mode: http://quirks.spec.whatwg.org/
 
 ```
 [12:10:08] <Ms2ger> If it's on http://spec.whatwg.org/, use that
