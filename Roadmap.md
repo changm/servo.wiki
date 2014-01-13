@@ -35,7 +35,6 @@ There are two immediate goals for Servo:
 
 ### Graphics
 
-* NVidia issues [#1185](https://github.com/mozilla/servo/issues/1185), [#668](https://github.com/mozilla/servo/issues/668)
 * Multiprocess
 
 ### Infrastructure
