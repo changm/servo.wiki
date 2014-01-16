@@ -52,6 +52,11 @@ export SERVO_URL=http://www.mozilla.com/
 am start com.example.ServoAndroid/android.app.NativeActivity
 ```
 
+Uninstall:
+```
+adb uninstall com.example.ServoAndroid
+```
+
 ## Debugging on-device
 
 First, you will need to enable debugging in the project files by adding `android:debuggable="true"` to the `application` tag in AndroidManifest.xml and changing the calls to `ndk-build` in Makefile to pass `NDK_DEBUG=1`.
