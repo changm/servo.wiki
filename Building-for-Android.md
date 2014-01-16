@@ -1,6 +1,7 @@
 These are preliminary cross-build instructions of Servo for Android.
 We can create share object binaries for Android with in-tree Rust compiler.
 
+## Set up toolchain
 
 At first,
 We need some android development tools like NDK, SDK and toolchain for cross-compile.
@@ -19,7 +20,7 @@ Install the Debian packages below.
 sudo apt-get install autoconf2.13 curl libtool ia32-libs
 ```
 
-Build Servo
+## Build Servo
 ```sh
 git clone https://github.com/mozilla/servo.git
 cd servo
@@ -28,7 +29,44 @@ mkdir -p build && cd build
 make
 ```
 
-Important Notices.
+## Building the Servo Android libraries (and APK file)
+
+```
+cd src/platform/android/servo-android-glue/
+make all
+make with-libs
+```
+
+## Installing and running on-device
+
+Installing:
+```
+cd src/platform/android/servo-android-glue/bin/
+adb install ServoAndroid-debug.apk
+```
+
+Running:
+```
+adb shell
+export SERVO_URL=http://www.mozilla.com/
+am start com.example.ServoAndroid/android.app.NativeActivity
+```
+
+## Debugging on-device
+
+First, you will need to enable debugging in the project files by adding `android:debuggable="true"` to the `application` tag in AndroidManifest.xml and changing the calls to `ndk-build` in Makefile to pass `NDK_DEBUG=1`.
+
+```
+cd src/platform/android/servo-android-glue/
+~/android-ndk-r9c/ndk-gdb --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb  --launch=android.app.NativeActivity --verbose
+```
+
+To get symbols resolved, you may need to provide additional library paths:
+```
+set solib-search-path /Users/larsberg/servo-arm/src/platform/android/servo-android-glue/obj/local/armeabi/:/Users/larsberg/servo-arm/src/platform/android/servo-android-glue/libs/armeabi
+```
+
+## Important Notices.
 - We uses freeglut of android version for window system.
 In this case, the application can be executed with android native application, not java app.
 The android freeglut has android_main internally and starts program from there so that we should link freeglut functions with rust-freeglut ffi functions to prevent program crash.
@@ -53,7 +91,3 @@ default resource path : /sdcard/servo (in android)
 default font configuration : /sdcard/servo/.fcconfig (in android)
 default fallback font : Roboto
 ```
-
-
---TODO--
- 
