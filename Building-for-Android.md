@@ -52,6 +52,11 @@ export SERVO_URL=http://www.mozilla.com/
 am start com.example.ServoAndroid/android.app.NativeActivity
 ```
 
+Force-stop:
+```
+adb shell am force-stop com.example.ServoAndroid
+```
+
 Uninstall:
 ```
 adb uninstall com.example.ServoAndroid
