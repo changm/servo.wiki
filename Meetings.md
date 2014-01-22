@@ -8,6 +8,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 (most recent at top)
 
+* [[Meeting-2014-01-21]] (Workweek, list items in ACID2, overflow:hidden, servo on android)
 * [[Meeting-2014-01-13]] (Rust upgrade, testing, de-@, workweek, publicity)
 * [[Meeting-2014-01-06]] (work week, Rust upgrade, page load analysis, buildbots, ACID2 plan)
 * [[Meeting-2013-12-16]] (Alternate review tools, Rust upgrade, other progress)
