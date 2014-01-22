@@ -12,7 +12,7 @@ Install NDK and SDK refer to guideline on the website.
 We should setup toolchain from NDK.
 Example command to setup standalone tool chain:
 ```sh   
-'ndk root'/build/tools/make-standalone-toolchain.sh --platform=android-14 --install-dir='dir to install' --ndk-dir='ndk dir'
+'ndk root'/build/tools/make-standalone-toolchain.sh --platform=android-18 --install-dir='dir to install' --ndk-dir='ndk dir'
 ```
 
 Install the Debian packages below.
