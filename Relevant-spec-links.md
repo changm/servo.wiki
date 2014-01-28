@@ -1,5 +1,6 @@
 * HTML living standard: http://www.whatwg.org/specs/web-apps/current-work/multipage/
 * DOM living standard: http://dom.spec.whatwg.org/
+* DOM Level 3 Events: https://dvcs.w3.org/hg/dom3events/raw-file/tip/html/DOM3-Events.html
 * CSSOM editor's draft: http://dev.w3.org/csswg/cssom/
 * CSS2.1: http://www.w3.org/TR/CSS21/
 * Quirks mode: http://quirks.spec.whatwg.org/
