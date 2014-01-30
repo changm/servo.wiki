@@ -1,29 +1,37 @@
-Extracted from: [(link)](https://groups.google.com/forum/#!topic/mozilla.dev.servo/n5znQnK297s)
-
 1. Create a local branch:
 
-`$ git checkout -b <local_branch> --track origin/master `
+ `$ git checkout -b <local_branch> origin/master`
 
 2. Code/hack/do stuff then commit:
 
-`$ git commit -a `
+ `$ git commit -a `
 
 3. Push local branch to your cloned repository: 
 
-`$ git push <your_repository> <local_branch> `
+ `$ git push --set-upstream <your_repository> <local_branch>[:remote_name] `
 
 4. Create a PR in GitHub (which also creates a Critic link automagically) 
 
-5. Wait for reviewers' feedback - if something needs to be fixed, fix it in a separate patch: (step 2) and then push it to your cloned repository without forcing (step 3) 
+5. Wait for reviewers' feedback - if something needs to be fixed, fix it in a new commit on the same 
+branch, optionally using `--fixup`:
 
-6. After receiving "Accepted" in Critic, squash or fixup all your patches together (I usually do fixup, as I tend to provide complete commit changelog on the first patch): 
+ `$ git commit --fixup=<sha1_of_first_commit_on_branch>`
 
-`$ git rebase -i origin/master `
+6. Use `git push` to update the Pull Request. Repeat steps 4-6 until the review is accepted.
 
-7. Update origin/master, rebasing your local branch so you make sure your patch still applies correctly: 
+7. After receiving "Accepted" in Critic, squash or fixup all your patches together: 
 
-`$ git pull --rebase `
+ `$ git rebase -i origin/master `
 
-8. Finally do a force push (and further ask for r? on #servo): 
+8. Update origin/master, rebasing your local branch so you make sure your patch still applies correctly: 
 
-`$ git push -f <your_repository> <local_branch> `
+ `$ git fetch origin`
+ `$ git rebase origin/master`
+
+9. Force-push your changes: 
+
+ `$ git push -f `
+
+10. If Step 7. resulted in a non-trivial merge use the "Rebase Branch" button on critic to rebase your review, supplying the SHA1 of the parent of the first commit on your branch as the "Upstream" field on critic. Then re-enable tracking on critic and wait for the merge commit to be reviewed *Ask for help if this step is daunting*; it's much easier to give help than to fix an incorrectly rebased branch.
+
+11. Once the review is complete and you have pushed a squashed branch based on master, ask for r+ on GitHub so that bors can integrate your changes.
