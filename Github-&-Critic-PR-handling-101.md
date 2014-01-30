@@ -17,7 +17,7 @@ branch, optionally using `--fixup`:
 
  `$ git commit --fixup=<sha1_of_first_commit_on_branch>`
 
-6. Use `git push` to update the Pull Request. Repeat steps 4-6 until the review is accepted.
+6. Use `git push` to update the Pull Request. Repeat steps 5-6 until the review is accepted.
 
 7. After receiving "Accepted" in Critic, squash or fixup all your patches together: 
 
