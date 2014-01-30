@@ -21,9 +21,7 @@ branch, optionally using `--fixup`:
 
 7. After receiving "Accepted" in Critic, squash or fixup all your patches together: 
 
- `$ git fetch origin`
-
- `$ git rebase -i --autosquash origin/master`
+ `$ git rebase -i --autosquash <commit_on_master_branch_is_based_on>`
 
 8. Update origin/master, rebasing your local branch so you make sure your patch still applies correctly: 
 
