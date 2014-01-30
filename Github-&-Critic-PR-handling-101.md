@@ -33,6 +33,6 @@ branch, optionally using `--fixup`:
 
  `$ git push -f `
 
-10. If Step 7. resulted in a non-trivial merge use the "Rebase Branch" button on critic to rebase your review, supplying the SHA1 of the parent of the first commit on your branch as the "Upstream" field on critic. Then re-enable tracking on critic and wait for the merge commit to be reviewed *Ask for help if this step is daunting*; it's much easier to give help than to fix an incorrectly rebased branch.
+10. If Step 8. resulted in a non-trivial merge use the "Rebase Branch" button on critic to rebase your review, supplying the SHA1 of the parent of the first commit on your branch as the "Upstream" field on critic. Then re-enable tracking on critic and wait for the merge commit to be reviewed *Ask for help if this step is daunting*; it's much easier to give help than to fix an incorrectly rebased branch.
 
 11. Once the review is complete and you have pushed a squashed branch based on master, ask for r+ on GitHub so that bors can integrate your changes.
