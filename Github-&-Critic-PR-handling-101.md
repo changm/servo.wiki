@@ -1,6 +1,9 @@
-1. Create a local branch:
+In these instructions `<mozilla>` is the name of the remote pointing to the remote at`git@github.com:mozilla/servo.git` and `<fork>` is the remote pointing at your fork of the repository.
 
- `$ git checkout -b <local_branch> origin/master`
+1. Fetch the latest code and create a local branch:
+
+ `$ git fetch <mozilla>`
+ `$ git checkout -b <local_branch> <mozilla>/master`
 
 2. Code/hack/do stuff then commit:
 
@@ -8,7 +11,7 @@
 
 3. Push local branch to your cloned repository: 
 
- `$ git push --set-upstream <your_repository> <local_branch>[:remote_name] `
+ `$ git push --set-upstream <fork> <local_branch>[:remote_name] `
 
 4. Create a PR in GitHub (which also creates a Critic link automagically) 
 
@@ -23,11 +26,11 @@ branch, optionally using `--fixup`:
 
  `$ git rebase -i --autosquash <commit_on_master_branch_is_based_on>`
 
-8. Update origin/master, rebasing your local branch so you make sure your patch still applies correctly: 
+8. Update `<mozilla>`, rebasing your local branch so you make sure your patch still applies correctly: 
 
- `$ git fetch origin`
+ `$ git fetch <mozilla>`
 
- `$ git rebase origin/master`
+ `$ git rebase <mozilla>/master`
 
 9. Force-push your changes: 
 
