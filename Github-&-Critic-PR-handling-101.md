@@ -3,6 +3,7 @@ In these instructions `<mozilla>` is the name of the remote pointing to the remo
 1. Fetch the latest code and create a local branch:
 
  `$ git fetch <mozilla>`
+
  `$ git checkout -b <local_branch> <mozilla>/master`
 
 2. Code/hack/do stuff then commit:
