@@ -8,6 +8,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 (most recent at top)
 
+* [[Meeting-2014-02-03]] (display lists, event handlers for DOM objects, tables review, absolute positioning status, list items status)
 * [[Meeting-2014-01-27]] (fontconfig linux, JSManaged blockers, ref/content tests, planning)
 * [[Meeting-2014-01-21]] (Workweek, list items in ACID2, overflow:hidden, servo on android)
 * [[Meeting-2014-01-13]] (Rust upgrade, testing, de-@, workweek, publicity)
