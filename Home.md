@@ -25,6 +25,11 @@
 * [[Layout Overview]]
 * [[Student projects]]
 
+Random notes
+
+* [[Github challenges]]
+
+
 Older information
 
 [[Using Rust Spidermonkey Prototype]]  
