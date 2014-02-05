@@ -1,4 +1,4 @@
-We use GitHub today and enjoy it for its strong git integration and especially its strong connection to the community, which makes it easier to get new volunteers. But, it has a number of challenges for us.
+We use GitHub today and enjoy it for its seamless git integration and especially its strong connection to the community, which makes it easier to get new volunteers. But, it has a number of challenges for us.
 
 ## Issue tracking
 
