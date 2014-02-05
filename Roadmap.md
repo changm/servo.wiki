@@ -3,6 +3,8 @@ There are two overarching goals for Servo in 2014:
 * _Demonstrate better performance than other engines._ Servo aims to have significantly better latency and throughput than existing engines.
 * _Implement the entire Servo architecture._ In order to be convincing, we need to render most web pages faithfully with all of our major architectural pieces implemented.
 
+This roadmap outlines our 2014 planning and highlights both the rough goals for each quarter as well as some of the biggest feature items we hope work with our partners and the community to deliver in those quarters. It does not go into too many details, infrastructure work, product plans, etc.
+
 ## Q1 goal: browsing wikipedia
 
 * Pass ACID2
