@@ -1,0 +1,1 @@
+placeholder for in-depth text about expectations for XHR gsoc project
