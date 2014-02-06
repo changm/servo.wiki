@@ -13,3 +13,9 @@ We use GitHub today and enjoy it for its seamless git integration and especially
 * Comments made on a commit are lost after a rebase.
 
 * Comments made on a commit are not matched to a corresponding additional commit, for example when the original submitter fixes the thing being commented on.
+
+* Commit comments are lost a month after the commit if the contributing branch is deleted.
+
+* It's impossible to track "parts of this are reviewed" vs. "parts of this have not been"
+
+* Spam of one email per comment, which can be a lot for any non-trivial PR.
