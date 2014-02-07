@@ -19,3 +19,7 @@ We use GitHub today and enjoy it for its seamless git integration and especially
 * It's impossible to track "parts of this are reviewed" vs. "parts of this have not been"
 
 * Spam of one email per comment, which can be a lot for any non-trivial PR.
+
+## Search
+
+* The wiki is not searched by the search box at the top of the page, plus it's blocked from robot indexing, meaning you have to look manually through each page in the wiki for what you want.
