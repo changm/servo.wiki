@@ -1,17 +1,19 @@
 # Background on layout's three passes
 
-## Bottom-up  "bubble widths" computes minimum intrinsic widthes and preferred widths
+* Bottom-up  `bubble widths` computes minimum intrinsic widthes and preferred widths
 
-In gecko, "getMinAndPrefWidth
+In gecko, `getMinAndPrefWidth`
 
-## Top-down "assign widths" 
+* Top-down "assign widths" 
 
-In gecko: "reflow"
+In gecko: `reflow`
 
-## Bottom-up "assign heights" assigns heights and stores overflow
+* Bottom-up "assign heights" assigns heights and stores overflow
 
-In gecko: FinishAndStoreOverflow
+In gecko: `FinishAndStoreOverflow`
+
 Does text layout and line breaking. Once you do that, you know how tall you are.
+
 - jack: what is store overflow?
 - pcwalton: once you assign height you know your dimensions. Assign heights also needs to compute how much of you "stuck out" of your box. Important because we need to know if the node is in the visible region or not. Roc told us that we need to be able to store our overflow in order to support enormous pages. Store overflow is done by union'ing all of your children and has been optimized.
 
