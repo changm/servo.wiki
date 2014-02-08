@@ -23,3 +23,7 @@ We use GitHub today and enjoy it for its seamless git integration and especially
 ## Search
 
 * The wiki is not searched by the search box at the top of the page, plus it's blocked from robot indexing, meaning you have to look manually through each page in the wiki for what you want.
+
+## Attachments
+
+* Issue reporters have no way to attach their HTML/JS/CSS that shows the bug involved to the issue.
