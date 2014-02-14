@@ -8,6 +8,7 @@ Here are some videos, presentations, and other media that various contributors h
 * [Introduction to Servo Project](https://vreplay.mozilla.com/replay/showRecordDetails.html?recId=439) This was an internal conference that was recorded.
 * [Robert O'Callahan's mega-presentation](http://robert.ocallahan.org/2012/04/korea.html) - Wide-ranging topics about browser implementation.
 * [Architecting Servo: Pipelines and Parallelism](https://air.mozilla.org/2013-intern-kuehn/) This presentation by Tim Kuehn (Mozilla intern summer 2013) talks about his architecture for pipelines and how they changed to support iframes and more parallelism
+* [Servo: Designing and Implementing a Parallel Browser](http://www.infoq.com/presentations/servo-parallel-browser) - Jack Moffitt's talk from Strange Loop 2013
 * [Servo: Parallelizing the Browser](http://www.joshmatthews.net/tpeservo/mozilla.html) - Josh Matthews' overview talk at Mozilla Taipei (fall 2013)
 * [Servo: Parallelizing the Browser](http://www.joshmatthews.net/fosdemservo) - Josh Matthews' overview talk at FOSDEM 2014
 * Servo Architecture ([slides](http://metajack.im/presentations/servo%20architecture%20-%20suwon%20work%20week%202013.pdf) [notes](https://github.com/mozilla/servo/wiki/Transcription---Notes-from-Servo-Architecture-talk-in-Suwon)) - Jack Moffitt's talk from the meeting in Suwon on Servo architecture
