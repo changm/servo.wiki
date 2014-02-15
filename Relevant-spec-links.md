@@ -1,7 +1,7 @@
 The general rules are
 
 1. Prefer WHATWG specs over W3C ones
-2. If you have to use a W3C spec always use the Editor's Draft
+2. If you have to use a W3C spec, always use the Editor's Draft
 
 Spec links:
 
