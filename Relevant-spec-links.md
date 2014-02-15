@@ -19,7 +19,7 @@ Spec links:
   * Part of [Chapter 12. Generated content, automatic numbering, and lists](http://www.w3.org/TR/CSS2/generate.html) → [CSS Counter Styles](http://dev.w3.org/csswg/css-counter-styles/)
   * [Chapter 14. Colors and Backgrounds](http://www.w3.org/TR/CSS2/colors.html) → [CSS Color](http://dev.w3.org/csswg/css-color/) and [CSS Backgrounds and Borders](http://dev.w3.org/csswg/css-backgrounds/)
   * [Chapter 15. Fonts](http://www.w3.org/TR/CSS2/fonts.html) → [CSS Fonts](http://dev.w3.org/csswg/css-fonts/)
-  * [Chapter 16. Text](http://www.w3.org/TR/CSS2/text.html) → [CSS Text](http://dev.w3.org/csswg/css-text/)
+  * [Chapter 16. Text](http://www.w3.org/TR/CSS2/text.html) → [CSS Text](http://dev.w3.org/csswg/css-text/) and [CSS Text Decoration](http://dev.w3.org/csswg/css-text-decor/)
   * [Appendix A. Aural style sheets](http://www.w3.org/TR/CSS2/aural.html) → [CSS Speech](http://dev.w3.org/csswg/css-speech/)
   * [Appendix D. Default style sheet for HTML 4](http://www.w3.org/TR/CSS2/sample.html) → [HTML, Chapter 14. Rendering](http://www.whatwg.org/specs/web-apps/current-work/multipage/rendering.html)
 * CSS editor’s drafts: http://dev.w3.org/csswg/
