@@ -1,6 +1,6 @@
 The general rules are
 
-1. Prefer WHATWG specs over W3C ones, always
+1. Prefer WHATWG specs over W3C ones
 2. If you have to use a W3C spec always use the Editor's Draft
 
 Spec links:
@@ -13,10 +13,11 @@ Spec links:
   
   Some chapters are superseded by newer specs. Look at CSS2 for the feature-set to prioritize, but at the new specs (which are often more detailed and precise) for implementation.
   * [Chapter 4. Syntax and basic data types](http://www.w3.org/TR/CSS2/syndata.html) → [CSS Syntax](http://dev.w3.org/csswg/css-syntax/) and [CSS Values and Units](http://dev.w3.org/csswg/css-values/)
-  * [Chapter 5. Selectors](http://www.w3.org/TR/CSS2/selector.html) → [Selectors](http://dev.w3.org/csswg/selectors4/)
+  * [Chapter 5. Selectors](http://www.w3.org/TR/CSS2/selector.html) → [Selectors](http://dev.w3.org/csswg/selectors4/) and [Selectors Level 3, Chapter 7. Pseudo-elements](http://dev.w3.org/csswg/selectors3/#pseudo-elements)
   * [Chapter 6. Assigning property values, Cascading, and Inheritance](http://www.w3.org/TR/CSS2/cascade.html) → [CSS Cascade](http://dev.w3.org/csswg/css-cascade/)
   * [Chapter 7. Media types](http://www.w3.org/TR/CSS2/media.html) → [Media Queries](http://dev.w3.org/csswg/mediaqueries/) and [CSS Conditional Rules](http://dev.w3.org/csswg/css-conditional/)
   * Part of [Chapter 12. Generated content, automatic numbering, and lists](http://www.w3.org/TR/CSS2/generate.html) → [CSS Counter Styles](http://dev.w3.org/csswg/css-counter-styles/)
+  * [Chapter 13. Paged Media](http://www.w3.org/TR/CSS2/page.html) → [CSS Paged Media](http://dev.w3.org/csswg/css-page/) and [CSS Fragmentation](http://dev.w3.org/csswg/css-break/)
   * [Chapter 14. Colors and Backgrounds](http://www.w3.org/TR/CSS2/colors.html) → [CSS Color](http://dev.w3.org/csswg/css-color/) and [CSS Backgrounds and Borders](http://dev.w3.org/csswg/css-backgrounds/)
   * [Chapter 15. Fonts](http://www.w3.org/TR/CSS2/fonts.html) → [CSS Fonts](http://dev.w3.org/csswg/css-fonts/)
   * [Chapter 16. Text](http://www.w3.org/TR/CSS2/text.html) → [CSS Text](http://dev.w3.org/csswg/css-text/) and [CSS Text Decoration](http://dev.w3.org/csswg/css-text-decor/)
