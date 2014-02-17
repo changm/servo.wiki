@@ -11,7 +11,7 @@ Spec links:
 * CSSOM editor's draft: http://dev.w3.org/csswg/cssom/
 * CSS2: http://www.w3.org/TR/CSS2/
   
-  Some chapters are superseded by newer specs. Look at CSS2 for the feature-set to prioritize, but at the new specs (which are often more detailed and precise) for implementation.
+  Some chapters are superseded by newer specs. Look at CSS2 for the feature-set to prioritize, but at the new specs (which are often more detailed and precise) for implementation. Consider the stability of the spec before implementing new features.
   * [Chapter 4. Syntax and basic data types](http://www.w3.org/TR/CSS2/syndata.html) → [CSS Syntax](http://dev.w3.org/csswg/css-syntax/) and [CSS Values and Units](http://dev.w3.org/csswg/css-values/)
   * [Chapter 5. Selectors](http://www.w3.org/TR/CSS2/selector.html) → [Selectors](http://dev.w3.org/csswg/selectors4/) and [Selectors Level 3, Chapter 7. Pseudo-elements](http://dev.w3.org/csswg/selectors3/#pseudo-elements)
   * [Chapter 6. Assigning property values, Cascading, and Inheritance](http://www.w3.org/TR/CSS2/cascade.html) → [CSS Cascade](http://dev.w3.org/csswg/css-cascade/)
