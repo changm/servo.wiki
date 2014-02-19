@@ -1,3 +1,6 @@
+Mentor: Josh Matthews (jdm in #servo on [irc.mozilla.org](http://irc.mozilla.org))
+Other knowledgeable people: Ms2ger, jgraham in #servo
+
 This project will focus on synchronous and asynchronous GET and POST requests. There are multiple parts:
 * create a Rust type that implements a very simplified version of the [WebIDL interface](http://xhr.spec.whatwg.org/#interface-xmlhttprequest) supporting synchronous requests (the constructor, `open`, `send`, `status`, `statusText`, `responseText`)
 * implement a synchronous GET request using something like `load_whole_resource` in `resource_task.rs`. Create tests that demonstrate that it works.
