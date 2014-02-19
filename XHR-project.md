@@ -1,4 +1,15 @@
-placeholder for in-depth text about expectations for XHR gsoc project
+This project will focus on synchronous and asynchronous GET and POST requests. There are multiple parts:
+* create a Rust type that implements a very simplified version of (WebIDL interface)[http://xhr.spec.whatwg.org/#interface-xmlhttprequest] supporting synchronous requests (the constructor, `open`, `send`, `status`, `statusText`, `responseText`)
+* implement a synchronous GET request using something like `load_whole_resource` in resource_task. Create tests that demonstrate that it works.
+* create a simple test harness that runs a Python HTTP server to allow for automated testing.
+* implement asynchronous GET requests that integrate with the main event loop in `script_task.rs` (see `ScriptMsg`)
+* make the Rust XMLHttpRequest type implement the XMLHttpRequestEventTarget interface, focusing on simple events such as `onerror` and `onload` to start (see other EventTarget-derived examples such as Window and its associated load event). Dispatch these events based on events received in the ScriptTask event loop.
+* implement `readyState` and the `onreadystatechange` event.
+* implement a basic `responseType` that supports fetching either JSON or plain text
+* implement other APIs such as `abort` (and `onabort`), `timeout` (and `ontimeout`), `setRequestHeader`, `getResponseHeader`, and `getAllResponseHeaders`
+* assuming that https://github.com/chris-morgan/rust-http/pull/23 is complete, implement a very basic `send` that supports sending a string as the request content
+
+Throughout this process, find good representative samples of real web sites that use XHR and figure out what is required to make them work correctly. In addition, strive to write tests for each new feature added to the Servo XHR implementation. 
 
 Spec: http://xhr.spec.whatwg.org/
 
