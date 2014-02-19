@@ -1,5 +1,5 @@
 This project will focus on synchronous and asynchronous GET and POST requests. There are multiple parts:
-* create a Rust type that implements a very simplified version of (WebIDL interface)[http://xhr.spec.whatwg.org/#interface-xmlhttprequest] supporting synchronous requests (the constructor, `open`, `send`, `status`, `statusText`, `responseText`)
+* create a Rust type that implements a very simplified version of the [WebIDL interface](http://xhr.spec.whatwg.org/#interface-xmlhttprequest) supporting synchronous requests (the constructor, `open`, `send`, `status`, `statusText`, `responseText`)
 * implement a synchronous GET request using something like `load_whole_resource` in resource_task. Create tests that demonstrate that it works.
 * create a simple test harness that runs a Python HTTP server to allow for automated testing.
 * implement asynchronous GET requests that integrate with the main event loop in `script_task.rs` (see `ScriptMsg`)
