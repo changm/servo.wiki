@@ -1,4 +1,4 @@
-Mentor: Josh Matthews (jdm in #servo on [irc.mozilla.org](http://irc.mozilla.org))
+Mentor: Josh Matthews (jdm in #servo on [irc.mozilla.org](http://irc.mozilla.org), josh@joshmatthews.net)
 
 Other knowledgeable people: Ms2ger, jgraham in #servo
 
