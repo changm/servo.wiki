@@ -9,7 +9,6 @@ Contributors outside the core Servo team generally don't join the video call, bu
 (most recent at top)
 * [[Meeting-2014-02-10]] (string interning, embedding, onbeforeunload, acid2 status, testing, parallelism, incr. layout, e-easy bugs, rust upgrade, documentation)
 * [[Meeting-2014-02-03]] (display lists, event handlers for DOM objects, tables review, absolute positioning status, list items status)
-* [[Meeting-2014-02-03]] (display lists, event handlers for DOM objects, tables review, absolute positioning status, list items status)
 * [[Meeting-2014-01-27]] (fontconfig linux, JSManaged blockers, ref/content tests, planning)
 * [[Workweek-displaylist]] 
 * [[Workweek-pixels]] 
