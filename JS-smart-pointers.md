@@ -1,8 +1,8 @@
-## What is this `JS<T>` type?
+### What is this `JS<T>` type?
 
 DOM objects have special lifetime requirements due to their interactions with the JavaScript engine, which requires us to use smart pointers to encapsulate them. That may sound complicated, but it's actually very easy in practice. `JS<T>` types should be passed by reference when possible, and cloned when necessary (this only clones the pointer container, not the underlying DOM object).
 
-## If I have a `JS<Node>`, how do I call a method/access a property on `Node`?
+### If I have a `JS<Node>`, how do I call a method/access a property on `Node`?
 
 ```rust
 fn do_something(node: &JS<Node>) {
@@ -16,7 +16,7 @@ fn do_some_mutation(node: &mut JS<Node>) {
 
 The `get` and `get_mut` methods will return a borrowed reference to the wrapped DOM object, allowing you to interact with it as you would expect.
 
-## How can I perform casts up and down a DOM hierarchy?
+### How can I perform casts up and down a DOM hierarchy?
 
 Let's say you have a `JS<Element>` type. `Node` is a parent type of `Element`, and `HTMLTitleElement` is a derived class of Element. Therefore, we can do the following:
 
