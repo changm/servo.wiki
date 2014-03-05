@@ -11,6 +11,7 @@ Spec links:
 * Quirks mode: http://quirks.spec.whatwg.org/
 * URL: http://url.spec.whatwg.org/
 * Encoding: http://encoding.spec.whatwg.org/
+* MIME sniffing: http://mimesniff.spec.whatwg.org/
 * CSS editor’s drafts: http://dev.w3.org/csswg/
   * Status of each spec: http://www.w3.org/Style/CSS/current-work
   * CSSOM: http://dev.w3.org/csswg/cssom/
