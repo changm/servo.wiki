@@ -1,9 +1,9 @@
 The general rules are
 
-1. Prefer WHATWG specs over W3C ones
+1. Prefer WHATWG specifications over W3C ones
 2. If you have to use a W3C spec, always use the Editor's Draft
 
-Spec links:
+## Spec links
 
 * HTML living standard: http://www.whatwg.org/specs/web-apps/current-work/multipage/
 * DOM living standard: http://dom.spec.whatwg.org/
@@ -15,22 +15,25 @@ Spec links:
 * CSS editor’s drafts: http://dev.w3.org/csswg/
   * Status of each spec: http://www.w3.org/Style/CSS/current-work
   * CSSOM: http://dev.w3.org/csswg/cssom/
-  * CSS2: http://dev.w3.org/csswg/css2/
+  * CSS 2: http://dev.w3.org/csswg/css2/
 
-    Some chapters are superseded by newer specs. Look at CSS2 for the feature-set to prioritize, but at the new specs (which are often more detailed and precise) for implementation. Consider the stability of the spec before implementing new features.
-    * [Chapter 4. Syntax and basic data types](http://dev.w3.org/csswg/css2/syndata.html) → [CSS Syntax](http://dev.w3.org/csswg/css-syntax/) and [CSS Values and Units](http://dev.w3.org/csswg/css-values/)
-    * [Chapter 5. Selectors](http://dev.w3.org/csswg/css2/selector.html) → [Selectors](http://dev.w3.org/csswg/selectors4/) and [Selectors Level 3, Chapter 7. Pseudo-elements](http://dev.w3.org/csswg/selectors3/#pseudo-elements)
-    * [Chapter 6. Assigning property values, Cascading, and Inheritance](http://dev.w3.org/csswg/css2/cascade.html) → [CSS Cascade](http://dev.w3.org/csswg/css-cascade/)
-    * [Chapter 7. Media types](http://dev.w3.org/csswg/css2/media.html) → [Media Queries](http://dev.w3.org/csswg/mediaqueries/) and [CSS Conditional Rules](http://dev.w3.org/csswg/css-conditional/)
-    * [Chapter 10. Visual formatting model details](http://dev.w3.org/csswg/css2/visudet.html)
-      * *Preferred (minimum) width*, *shrink-to-fit* → [CSS Intrinsic & Extrinsic Sizing](http://dev.w3.org/csswg/css-sizing/)
-      * Sizing of replaced elements → [CSS Image Values and Replaced Content, Chapter 5. Sizing Images and Objects in CSS](http://dev.w3.org/csswg/css-images-3/#sizing)
-    * [Chapter 12. Generated content, automatic numbering, and lists](http://dev.w3.org/csswg/css2/generate.html)
-      * 12.4 *Automatic counters and numbering* and 12.5. *Lists* → [CSS Lists and Counters](http://dev.w3.org/csswg/css-lists/)
-      * Values of `list-style-type` → [CSS Counter Styles](http://dev.w3.org/csswg/css-counter-styles/)
-    * [Chapter 13. Paged Media](http://dev.w3.org/csswg/css2/page.html) → [CSS Paged Media](http://dev.w3.org/csswg/css-page/) and [CSS Fragmentation](http://dev.w3.org/csswg/css-break/)
-    * [Chapter 14. Colors and Backgrounds](http://dev.w3.org/csswg/css2/colors.html) → [CSS Color](http://dev.w3.org/csswg/css-color/) and [CSS Backgrounds and Borders](http://dev.w3.org/csswg/css-backgrounds/)
-    * [Chapter 15. Fonts](http://dev.w3.org/csswg/css2/fonts.html) → [CSS Fonts](http://dev.w3.org/csswg/css-fonts/)
-    * [Chapter 16. Text](http://dev.w3.org/csswg/css2/text.html) → [CSS Text](http://dev.w3.org/csswg/css-text/) and [CSS Text Decoration](http://dev.w3.org/csswg/css-text-decor/)
-    * [Appendix A. Aural style sheets](http://dev.w3.org/csswg/css2/aural.html) → [CSS Speech](http://dev.w3.org/csswg/css-speech/)
-    * [Appendix D. Default style sheet for HTML 4](http://dev.w3.org/csswg/css2/sample.html) → [HTML, Chapter 14. Rendering](http://www.whatwg.org/specs/web-apps/current-work/multipage/rendering.html)
+## CSS 2
+
+CSS 2 is a special snowflake. Some, but not all, of its chapters are superseded by newer specs. Look at CSS 2 for the feature-set to prioritize, but at the new specs (which are often more detailed and precise) for implementation. Consider the stability of the spec before implementing new features.
+
+* [Chapter 4. Syntax and basic data types](http://dev.w3.org/csswg/css2/syndata.html) → [CSS Syntax](http://dev.w3.org/csswg/css-syntax/) and [CSS Values and Units](http://dev.w3.org/csswg/css-values/)
+* [Chapter 5. Selectors](http://dev.w3.org/csswg/css2/selector.html) → [Selectors](http://dev.w3.org/csswg/selectors4/) and [Selectors Level 3, Chapter 7. Pseudo-elements](http://dev.w3.org/csswg/selectors3/#pseudo-elements)
+* [Chapter 6. Assigning property values, Cascading, and Inheritance](http://dev.w3.org/csswg/css2/cascade.html) → [CSS Cascade](http://dev.w3.org/csswg/css-cascade/)
+* [Chapter 7. Media types](http://dev.w3.org/csswg/css2/media.html) → [Media Queries](http://dev.w3.org/csswg/mediaqueries/) and [CSS Conditional Rules](http://dev.w3.org/csswg/css-conditional/)
+* [Chapter 10. Visual formatting model details](http://dev.w3.org/csswg/css2/visudet.html)
+  * *Preferred (minimum) width*, *shrink-to-fit* → [CSS Intrinsic & Extrinsic Sizing](http://dev.w3.org/csswg/css-sizing/)
+  * Sizing of replaced elements → [CSS Image Values and Replaced Content, Chapter 5. Sizing Images and Objects in CSS](http://dev.w3.org/csswg/css-images-3/#sizing)
+* [Chapter 12. Generated content, automatic numbering, and lists](http://dev.w3.org/csswg/css2/generate.html)
+  * 12.4 *Automatic counters and numbering* and 12.5. *Lists* → [CSS Lists and Counters](http://dev.w3.org/csswg/css-lists/)
+  * Values of `list-style-type` → [CSS Counter Styles](http://dev.w3.org/csswg/css-counter-styles/)
+* [Chapter 13. Paged Media](http://dev.w3.org/csswg/css2/page.html) → [CSS Paged Media](http://dev.w3.org/csswg/css-page/) and [CSS Fragmentation](http://dev.w3.org/csswg/css-break/)
+* [Chapter 14. Colors and Backgrounds](http://dev.w3.org/csswg/css2/colors.html) → [CSS Color](http://dev.w3.org/csswg/css-color/) and [CSS Backgrounds and Borders](http://dev.w3.org/csswg/css-backgrounds/)
+* [Chapter 15. Fonts](http://dev.w3.org/csswg/css2/fonts.html) → [CSS Fonts](http://dev.w3.org/csswg/css-fonts/)
+* [Chapter 16. Text](http://dev.w3.org/csswg/css2/text.html) → [CSS Text](http://dev.w3.org/csswg/css-text/) and [CSS Text Decoration](http://dev.w3.org/csswg/css-text-decor/)
+* [Appendix A. Aural style sheets](http://dev.w3.org/csswg/css2/aural.html) → [CSS Speech](http://dev.w3.org/csswg/css-speech/)
+* [Appendix D. Default style sheet for HTML 4](http://dev.w3.org/csswg/css2/sample.html) → [HTML, Chapter 14. Rendering](http://www.whatwg.org/specs/web-apps/current-work/multipage/rendering.html)
