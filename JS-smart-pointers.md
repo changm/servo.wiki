@@ -28,3 +28,7 @@ if base.get().type_id() == ElementNodeTypeId(HTMLTitleElementTypeId) {
 ```
 
 Downcasting is an unsafe operation, so you must be confident that the cast will succeed or task failure will occur.
+
+### How can I make a JS<T> from a type T?
+
+This is not possible, unfortunately, and is the reason for the `abstract_self` arguments in many methods. To obtain a JS type for a self value, you need to modify Bindings.conf and add the method to a `needsAbstract` list for the type (see the configuration for `Node` for examples), which will add an `abstract_self` argument to the method argument list - this corresponds to the self value wrapped in a `JS<T>` smart pointer. Any non-self values must be passed in by callers; in general, prefer passing `&JS<T>` instead of `&T`.
