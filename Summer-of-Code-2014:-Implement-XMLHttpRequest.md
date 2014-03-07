@@ -2,6 +2,8 @@ Mentor: Josh Matthews (jdm in #servo on [irc.mozilla.org](http://irc.mozilla.org
 
 Other knowledgeable people: Ms2ger, jgraham in #servo
 
+### Project breakdown
+
 This project will focus on synchronous and asynchronous GET and POST requests. There are multiple parts:
 * create a Rust type that implements a very simplified version of the [WebIDL interface](http://xhr.spec.whatwg.org/#interface-xmlhttprequest) supporting synchronous requests (the constructor, `open`, `send`, `status`, `statusText`, `responseText`)
 * implement a synchronous GET request using something like `load_whole_resource` in `resource_task.rs`. Create tests that demonstrate that it works.
@@ -20,3 +22,11 @@ Spec: http://xhr.spec.whatwg.org/
 Reference: https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest
 
 Gecko's implementation: [nsXMLHttpRequest.cpp](http://mxr.mozilla.org/mozilla-central/source/content/base/src/nsXMLHttpRequest.cpp) and [nsXMLHttpRequest.h](http://mxr.mozilla.org/mozilla-central/source/content/base/src/nsXMLHttpRequest.h)
+
+### Suggestions for preparation
+
+* read DOM code (src/components/script/dom), and understand the relationship between WebIDL interfaces (src/components/script/dom/webidls) and their Rust implementations
+* read code that dispatches DOM events (search for the "load" event in script_task.rs)
+* understand how the ScriptTask event loop interacts with DOM code (see the timer API in window.rs, for example)
+* read code that interacts with the networking stack (see the HTML parser in hubbub_html_parser.rs, for example)
+* understand the rust-http API (https://github.com/chris-morgan/rust-http) and how it relates to the needs of XMLHttpRequest
