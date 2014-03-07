@@ -30,3 +30,4 @@ Gecko's implementation: [nsXMLHttpRequest.cpp](http://mxr.mozilla.org/mozilla-ce
 * understand how the ScriptTask event loop interacts with DOM code (see the timer API in window.rs, for example)
 * read code that interacts with the networking stack (see the HTML parser in hubbub_html_parser.rs, for example)
 * understand the rust-http API (https://github.com/chris-morgan/rust-http) and how it relates to the needs of XMLHttpRequest
+* gain experience using Rust by solving an [easy DOM issue](https://github.com/mozilla/servo/issues?labels=A-content%2Fdom%2CE-easy&page=1&state=open). Please leave a comment saying that you're working on it.
