@@ -33,3 +33,7 @@ There are techniques for avoiding doing the sort of one-up patching of intermedi
 We have Rust in place for many of our memory safety-related issues, particularly use-after-free and single ownership within a set of parallel, concurrent tasks. However, those are not the only type of memory safety issues a browser faces.
 
 ### How can we better manage the JS-to-Rust interactions and GC integration?
+
+## Interesting papers
+
+* Cuckoo hashing for GPUs — http://idav.ucdavis.edu/~dfalcant/research/hashing.php
