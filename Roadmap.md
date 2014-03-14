@@ -8,7 +8,7 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 ## Q1 goal: browsing wikipedia
 
 * Pass ACID2
-* Implement JSManaged
+* Implement JSManaged (done)
 * Incremental layout
 * Parallel layout
 * HiDPI mode
