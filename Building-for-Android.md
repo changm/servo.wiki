@@ -32,17 +32,42 @@ make
 ## Building the Servo Android libraries (and APK file)
 
 ```
-cd src/platform/android/servo-android-glue/
-make all
-make with-libs
+make package
 ```
 
 ## Installing and running on-device
 
 Installing:
 ```
-cd src/platform/android/servo-android-glue/bin/
+cd build
 adb install ServoAndroid-debug.apk
+```
+
+Running:
+```
+adb shell
+export SERVO_URL=http://www.mozilla.com/
+am start com.example.ServoAndroid/android.app.NativeActivity
+```
+
+Force-stop:
+```
+adb shell am force-stop com.example.ServoAndroid
+```
+
+Uninstall:
+```
+adb uninstall com.example.ServoAndroid
+```
+
+## Installing and running in the emulator
+
+To set up the emulator, use the `android` tool installed with the SDK. Create a default Nexus7 device with an SDCard of size greater than 100MB. After creating it, open the filw ~/.android/avd/nexus7.avd/config.ini and change the `hw.dPad` and `hw.mainKeys` configuration files to `yes`.
+
+Installing (note that we install using -s to install to the SDCard, as there is insufficient space in default device images on the main disk):
+```
+cd build
+adb install -s ServoAndroid-debug.apk
 ```
 
 Running:
