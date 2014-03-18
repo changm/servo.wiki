@@ -7,6 +7,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 ## Meetings
 
 (most recent at top)
+* [[Meeting-2014-03-17]] (rust upgrade, z-index, acid2 breakdown)
 * [[Meeting-2014-03-10]] (parsing, embedding, writing modes, ACID2, rust upgrade, layout workweek, CSS on GPU)
 * [[Meeting-2014-02-24]] (embedding, jsmanaged, rust upgrade, vtables, recruiting)
 * [[Meeting-2014-02-10]] (string interning, embedding, onbeforeunload, acid2 status, testing, parallelism, incr. layout, e-easy bugs, rust upgrade, documentation)
