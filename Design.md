@@ -65,7 +65,7 @@ The pipeline consists of three main tasks:
 * _[Script]_—Script's primary mission is to create and own the DOM and execute the JavaScript engine. It receives events from multiple sources, including navigation events, and routes them as necessary. When the content task needs to query information about layout it must send a request to the layout task.
 * _[Layout]_—Layout takes a snapshot of the DOM, calculates styles, and constructs the main layout data structure, the [flow tree]. The flow tree is used to calculate the layout of nodes and from there build a [display list], which is sent to the render task.
 * _[Renderer]_—The renderer receives a display list and renders visible portions to one or more tiles, possibly in parallel.
-* _Compositor_—The compositor composites the tiles from the renderer and sends to the screen for display. As the UI thread, the compositor is also the first receiver of UI events, which are generally immediately sent to content for processing (although some events, such as scroll events, can be handled initially by the compositor for responsiveness).
+* _[Compositor]_—The compositor composites the tiles from the renderer and sends to the screen for display. As the UI thread, the compositor is also the first receiver of UI events, which are generally immediately sent to content for processing (although some events, such as scroll events, can be handled initially by the compositor for responsiveness).
 
 [constellation]: https://github.com/mozilla/servo/blob/master/src/components/main/constellation.rs
 [script]: https://github.com/mozilla/servo/blob/master/src/components/script/script_task.rs
@@ -73,6 +73,7 @@ The pipeline consists of three main tasks:
 [flow tree]: https://github.com/mozilla/servo/blob/master/src/components/main/layout/flow.rs
 [renderer]: https://github.com/mozilla/servo/blob/master/src/components/gfx/render_task.rs
 [display list]: https://github.com/mozilla/servo/blob/master/src/components/gfx/display_list.rs
+[compositor]: https://github.com/mozilla/servo/blob/master/src/components/main/compositing/compositor_task.rs
 
 Two complex data structures are involved in multi-task communication in this pipeline: the _DOM_ and the _display list_. The DOM is communicated from content to layout and the display list from layout to the renderer. Figuring out an efficient and type-safe way to represent, share, and/or transmit these two structures is one of the major challenges for the project.
 
