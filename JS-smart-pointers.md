@@ -36,7 +36,7 @@ This is not possible, unfortunately, and is the reason for the `abstract_self` a
 ### How do we provide object graph to SpiderMonkey’s Garbage Collection?
 
 #### create
-When Servo creates a Rusty DOM object, the binding code creates a wrapper `JSObject` which is created by SpiderMonkey, is correspond to each Rusty DOM Object. It’s produced and set to the Rusty object in `FooBinding::Wrap`.
+When Servo creates a Rusty DOM object, the binding code creates a wrapper `JSObject` with SpiderMonkey, is correspond to each Rusty DOM Object. It’s produced and set to the Rusty object in `FooBinding::Wrap`.
 
 In `FooBinding::Wrap`, the wrapper JSObject gets the pointer for Rusty Object to itself. And the same time,  the wrapper `JSObject` are set to the Rusty Object’s `Reflector` field (All Rusty DOM objects have `dom::bindings::utils::Reflector` in their most basis field). These step are the “binding” work to create the relationship of both objects.
 
@@ -45,7 +45,7 @@ In `FooBinding::Wrap`, the wrapper JSObject gets the pointer for Rusty Object to
 This is very tricky and magically mechanism helped by Rust Compiler.
 The outline is:
 
-1. SpiderMonkey's GC calls `JSClass.trace` defined in FooBinding when marking phase. This JSClass is basis of each wrapper JSObject.
+1. SpiderMonkey's GC calls `JSClass.trace` defined in `FooBinding` when marking phase. This JSClass is basis of each wrapper JSObject.
 2. `JSClass.trace` calls `Foo::trace()` defined in InhertTypes.rs.
 3. `Foo::trace()` calls `Foo::encode()`. This `encode()` method is derived by the annotation of `#[deriving(Encodable)]` for a Rust DOM Element struct.
 4. `Foo::encode()` calls `JS<T>::encode()` method of  `JS<T>` which is contained to `Foo`’s member. So this is the compiler magic!  Rust compiler generates [codes like this](https://github.com/mozilla/rust/blob/db5206c32a879d5058d6a5cdce39c13c763fbdd5/src/libsyntax/ext/deriving/encodable.rs) for all structs annotated `#[deriving(Encodable)]`. This is based on [the assumption](https://github.com/mozilla/servo/blob/54da52fa774ce2ee59fcf811af595bf292169ad8/src/components/script/dom/bindings/trace.rs#L16).
