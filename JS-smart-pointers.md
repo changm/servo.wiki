@@ -33,12 +33,12 @@ Downcasting is an unsafe operation, so you must be confident that the cast will 
 
 This is not possible, unfortunately, and is the reason for the `abstract_self` arguments in many methods. To obtain a JS type for a self value, you need to modify Bindings.conf and add the method to a `needsAbstract` list for the type (see the configuration for `Node` for examples), which will add an `abstract_self` argument to the method argument list - this corresponds to the self value wrapped in a `JS<T>` smart pointer. Any non-self values must be passed in by callers; in general, prefer passing `&JS<T>` instead of `&T`.
 
-### How do we provide object graph to SpiderMonkey’s Gaberge Collection?
+### How do we provide object graph to SpiderMonkey’s Garbage Collection?
 
 #### create
 When Servo creates a Rusty DOM object, the binding code creates a wrapper `JSObject` which is created by SpiderMonkey, is correspond to each Rusty DOM Object. It’s produced and set to the Rusty object in `FooBinding::Wrap`.
 
-In `FooBinding::Wrap`, the warpper JSObject gets the pointer for Rusty Object to itself. And the same time,  the wrapper `JSObject` are set to the Rusty Object’s `Reflector` field (All Rusty DOM objects have `dom::bindings::utils::Reflector` in their most basis field). These step are the “binding” work to create the relationship of both objects.
+In `FooBinding::Wrap`, the wrapper JSObject gets the pointer for Rusty Object to itself. And the same time,  the wrapper `JSObject` are set to the Rusty Object’s `Reflector` field (All Rusty DOM objects have `dom::bindings::utils::Reflector` in their most basis field). These step are the “binding” work to create the relationship of both objects.
 
 
 #### Trace object graph from SpiderMonkey GC.
