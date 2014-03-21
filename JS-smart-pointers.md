@@ -52,7 +52,7 @@ The outline is:
 5. `JS<T>::encode()` calls `dom::bindings::trace::trace_reflector()`.
 6. `trace_reflector()` fetches the reflector that is reachable from a Rust object, and notifies it to the GC with using JSTracer.
 7. This operation continues to the end of the graph.
-8. Finally, GC gets whether Rust object lives or not from JSObjects which is hold by Rust objects.
+8. Finally, GC gets whether Rust object lives or not from JSObjects which is hold by Rust object.
 
 
 #### destruct
