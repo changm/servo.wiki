@@ -12,4 +12,4 @@ Usually, "make reconfig" or "make restart" is a good first step (the latter will
 
 Their status can be viewed at: http://servo-buildbot.pub.build.mozilla.org/buildslaves
 
-Note that only the Macs are dedicated machines. The Linux machines are hosted on AWS and are only spun up when a build is being requested. They are also subject to demand, as if our current bid price is lower than the going rate, it may be some time before we are allocated a machine.
+Note that only the Macs are dedicated machines. The Linux machines are hosted on AWS and are only spun up when a build is being requested. They are also subject to demand, so if Amazon is out of our instance type, it may be some time before we are allocated a machine. That said, they usually spin up within 5 minutes of the OSX builders.
