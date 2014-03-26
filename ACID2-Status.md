@@ -15,7 +15,8 @@ Final one is based around the font-size of 20em but overflow:hidden and height o
 Q: what are we missing something?
  ( https://gist.github.com/larsbergstrom/9774034#file-acid2-html-L113 )
 
-A: I believe we need two things - something like the line-height changes in https://github.com/mozilla/servo/pull/1919 and support in tables for respecting the "strut" required for inline elements beyond just ScannedTextBox per http://www.w3.org/TR/CSS21/visudet.html#leading )
+A: I believe we need two things - something like the line-height changes in https://github.com/mozilla/servo/pull/1919 and support in tables for respecting the "strut" required for inline elements beyond just ScannedTextBox per http://www.w3.org/TR/CSS21/visudet.html#leading ).
+That's consistent with Gecko: http://mxr.mozilla.org/mozilla-central/source/layout/generic/nsLineLayout.cpp#1399
 
 ## Additional links / notes
 
