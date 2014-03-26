@@ -7,7 +7,7 @@ http://imgur.com/OegjAao
 
 ## Remaining items:
 - scalp needs stacking contexts to get fixed/absolute positioning working (pcwalton)
-- pseudo-element PR to get the nose working (hyunejunkim - https://github.com/mozilla/servo/pull/1974)
+- pseudo-element PR to get the nose working (hyunejunkim - https://github.com/mozilla/servo/pull/1974, though this does not currently appear to load the ACID2 test or correctly render the nose)
 - auto table-layout to get the chin fixed (june0cho - fixed in https://github.com/mozilla/servo/pull/1982, image at: http://imgur.com/NgcMiIB)
 - bug at the bottom with a visible RED element that should be invisible
 
