@@ -8,7 +8,7 @@ http://imgur.com/OegjAao
 ## Remaining items:
 - scalp needs stacking contexts to get fixed/absolute positioning working (pcwalton)
 - pseudo-element PR to get the nose working (hyunejunkim - https://github.com/mozilla/servo/pull/1974)
-- auto table-layout to get the chin fixed (june0cho - no issue, personal branch)
+- auto table-layout to get the chin fixed (june0cho - fixed in https://github.com/mozilla/servo/pull/1982, image at: http://imgur.com/NgcMiIB)
 - bug at the bottom with a visible RED element that should be invisible
 
 Final one is based around the font-size of 20em but overflow:hidden and height of 10px. 
