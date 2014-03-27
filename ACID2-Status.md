@@ -7,7 +7,7 @@ Note that auto table layout shrinks the width that bottom two element: http://im
 
 ## Remaining items:
 - review & land pcwalton's PR
-- pseudo-element PR to get the nose working (hyunejunkim - https://github.com/mozilla/servo/pull/1974, though this does not currently appear to load the ACID2 test or correctly render the nose)
+- pseudo-element PR to get the nose working (hyunejunkim - https://github.com/mozilla/servo/pull/1974, now correctly rendering the nose: http://imgur.com/LuxPAEo)
 - auto table-layout to get the chin fixed (june0cho - fixed in https://github.com/mozilla/servo/pull/1982, image at: http://imgur.com/NgcMiIB)
 
 ## Additional links / notes
