@@ -1,12 +1,11 @@
 ## Current status
 
-pcwalton has a PR that implements most of the missing bits of ACID2 (https://github.com/mozilla/servo/pull/1987):
-http://i.imgur.com/YE7dSDj.png
+pcwalton is attempting to merge his changes with those of hyunejunkim and june0cho. It resulted in: http://i.imgur.com/MhlIpL1.png, though he suspects that it is just a mis-rebase/merge of the auto table layout features
 
-The other two open PRs, if they merge safely with pcwalton's other changes, appear to fix all known issues with rendering ACID2.
+Once he tracks that down, we just need to finish reviewing and land this work.
 
 ## Remaining items:
-- review & land pcwalton's PR
+- review & land pcwalton's PR that implements most of the missing bits of ACID2 (https://github.com/mozilla/servo/pull/1987): http://i.imgur.com/YE7dSDj.png
 - pseudo-element PR to get the nose working (hyunejunkim - https://github.com/mozilla/servo/pull/1974, now correctly rendering the nose: http://imgur.com/LuxPAEo)
 - auto table-layout to get the chin fixed (june0cho - fixed in https://github.com/mozilla/servo/pull/1982, image at: http://imgur.com/NgcMiIB)
 
