@@ -3,7 +3,7 @@
 pcwalton has a PR that implements most of the missing bits of ACID2 (https://github.com/mozilla/servo/pull/1987):
 http://i.imgur.com/YE7dSDj.png
 
-Note that auto table layout shrinks the width that bottom two element: http://imgur.com/NgcMiIB
+The other two open PRs, if they merge safely with pcwalton's other changes, appear to fix all known issues with rendering ACID2.
 
 ## Remaining items:
 - review & land pcwalton's PR
