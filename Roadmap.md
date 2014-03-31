@@ -7,38 +7,36 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 
 ## Q1 goal: browsing wikipedia
 
-* Pass ACID2
+* Pass ACID2 (done)
 * Implement JSManaged (done)
-* Incremental layout
-* Parallel layout
-* HiDPI mode
-* W3C platform tests
-* dromaeo CSS benchmark
-* Nightly builds
-* Android buildbot support
+* Parallel layout (done)
 
 ## Q2 goal: support basic webapps
 
-* Pass ACID3 (requires many features, including forms and SVG)
 * xmlhttprequest
-* compiler trace hooks (for javascript support)
+* cross-language inlining + SpiderMonkey upgrade
 * webgl
-* bidi
-* writing modes
-* DLBI
-* CSSOM
-* viewport-only display lists
-* embedding
-* visualization support
-* html5 parser
+* HiDPI mode
+* Vertical writing modes
+* BiDi
+* Pagination
+* Embedding
+* Incremental layout
+* HTML5 parser
+* COW DOM
+* Scrolling / pinch-zoom, esp. on Android
+* W3C platform tests
+* CSS WG tests <http://test.csswg.org/suites/css2.1/20110323/html4/toc.html>
+* Android buildbot support
+* Visualization support?
 
 ## Q3 goal: feature growth & architecture tests
 
 * flexbox
-* fragments
+* CSS - many features, per CSS tests
+* DOM - many features, per web platform tests
 * TLS/SSL
 * caching
-* cross-language inlining (for javascript)
 * canvas
 * web animations
 
