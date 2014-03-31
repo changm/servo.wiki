@@ -1,5 +1,5 @@
 * Add the new webidl file to [src/components/script/dom/webidls](https://github.com/mozilla/servo/blob/master/src/components/script/dom/webidls)
-* Add an entry to [Bindings.conf](https://github.com/mozilla/servo/blob/master/src/components/script/dom/bindings/codegen/Bindings.conf) - if there's a `addExternalInterface` call that references the new name, remove it
+* Add an entry to [Bindings.conf](https://github.com/mozilla/servo/blob/master/src/components/script/dom/bindings/codegen/Bindings.conf)
 * Create your implementation `lowercasename.rs` in [src/components/script/dom](https://github.com/mozilla/servo/blob/master/src/components/script/dom) - you'll need a `#[deriving(Encodable)]` struct containing a Reflector at minimum, as well as implementation of the `Reflectable` trait. Look at [blob.rs](https://github.com/mozilla/servo/blob/master/src/components/script/dom/blob.rs) for a nice, minimal reference.
 * Add your implementation to [script.rs](https://github.com/mozilla/servo/blob/master/src/components/script/script.rs) to ensure it is compiled.
 * Build, and fix up any compile errors (such as missing methods or incorrect argument types in your new implementation).
