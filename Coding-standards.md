@@ -22,3 +22,7 @@ dom/lowercasespecname.rs => implementation
 dom/bindings/lowercasespecname.rs => manual bindings goop
 
 dom/bindings/codegen/specname_bindings.rs => codegen bindings goop
+
+## See also
+
+* [[JS smart pointers]]
