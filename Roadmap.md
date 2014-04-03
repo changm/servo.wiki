@@ -11,7 +11,7 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 * Implemented JSManaged
 * Implemented parallel layout
 
-## Q2 goal: support basic webapps
+## Q2 goals: finish layout architecture; support basic webapps
 
 * xmlhttprequest
 * cross-language inlining + SpiderMonkey upgrade
