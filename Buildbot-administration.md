@@ -6,9 +6,9 @@ It runs as a cron job.
 
 ## Buildbot master
 
-Buildbot is the automated system that notices when bors has marked a PR for testing and merge. Its server is: buildbot-master-servo-01.srv.servo.releng.use1.mozilla.com (note: requires Mozilla VPN access).
-The buildbot sources are in /builds/buildbot/servo1. 
-Usually, "make reconfig" or "make restart" is a good first step (the latter will interrupt running builds though).
+Buildbot is the automated system that notices when bors has marked a PR for testing and merge. Its server is: `buildbot-master-servo-01.srv.servo.releng.use1.mozilla.com (note: requires Mozilla VPN access).
+The buildbot sources are in `/builds/buildbot/servo1`. 
+Usually, `make reconfig` or `make restart` is a good first step (the latter will interrupt running builds though).
 
 ## Build slaves
 
