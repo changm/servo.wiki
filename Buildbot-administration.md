@@ -15,3 +15,5 @@ Usually, `make reconfig` or `make restart` is a good first step (the latter will
 Their status can be viewed at: http://servo-buildbot.pub.build.mozilla.org/buildslaves
 
 Note that only the Macs are dedicated machines. The Linux machines are hosted on AWS and are only spun up when a build is being requested. They are also subject to demand, as if our current bid price is lower than the going rate, it may be some time before we are allocated a machine.
+
+To figure out a slave hostname, view any build log and find the HOSTNAME environment variable at the top. The cloned source resides in `/builds/slave/{linux,mac}/build/`, and the actual build resides in the `objdir` subdirectory.
