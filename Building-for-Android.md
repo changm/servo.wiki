@@ -9,8 +9,8 @@ Android NDK can be downloaded from http://developer.android.com/tools/sdk/ndk/in
 Android SDK can be downloaded from http://developer.android.com/sdk/index.html .
 Install NDK and SDK refer to guideline on the website.
 
-We should setup toolchain from NDK.
-Example command to setup standalone tool chain:
+First, create an Android toolchain from the NDK.
+Example command to setup standalone Android tool chain:
 ```sh   
 'ndk root'/build/tools/make-standalone-toolchain.sh --platform=android-18 --install-dir='dir to install' --ndk-dir='ndk dir'
 ```
