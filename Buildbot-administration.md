@@ -19,3 +19,7 @@ Note that only the Macs are dedicated machines. The Linux machines are hosted on
 To figure out a slave hostname, view any build log and find the HOSTNAME environment variable at the top. The cloned source resides in `/builds/slave/{linux,mac}/build/`, and the actual build resides in the `objdir` subdirectory.
 
 Log in as `root` or `servobld`; there are no individual accounts on slaves.
+
+## Handling a build failure related to a Rust upgrade
+
+If there is a failure related to Makefile.backup, which can happen after Rust upgrades on the first time a builder spins up, you can `cd /builds/slave/linux/build/objdir && rm -rf *`. Also, make sure that /builds/slave/linux/build/rust doesn't exist (the backup rust).
