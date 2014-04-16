@@ -16,6 +16,11 @@ The general rules are:
   * Status of each spec: http://www.w3.org/Style/CSS/current-work
   * CSSOM: http://dev.w3.org/csswg/cssom/
   * CSS 2: http://dev.w3.org/csswg/css2/
+* [WebComponents](http://w3c.github.io/webcomponents/explainer/)
+  * Shadow DOM: http://w3c.github.io/webcomponents/spec/shadow/
+  * HTML Templates: https://dvcs.w3.org/hg/webcomponents/raw-file/tip/spec/templates/index.html
+  * HTML Imports: http://www.w3.org/TR/html-imports/
+  * Custom Elements: http://w3c.github.io/webcomponents/spec/custom/
 
 ## CSS 2
 
