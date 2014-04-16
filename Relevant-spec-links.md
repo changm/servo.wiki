@@ -19,7 +19,7 @@ The general rules are:
 * [WebComponents](http://w3c.github.io/webcomponents/explainer/)
   * Shadow DOM: http://w3c.github.io/webcomponents/spec/shadow/
   * HTML Templates: https://dvcs.w3.org/hg/webcomponents/raw-file/tip/spec/templates/index.html
-  * HTML Imports: http://www.w3.org/TR/html-imports/
+  * HTML Imports: http://w3c.github.io/webcomponents/spec/imports/
   * Custom Elements: http://w3c.github.io/webcomponents/spec/custom/
 
 ## CSS 2
