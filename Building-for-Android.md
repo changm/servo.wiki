@@ -108,6 +108,12 @@ To get symbols resolved, you may need to provide additional library paths:
 set solib-search-path /Users/larsberg/servo-arm/src/platform/android/servo-android-glue/obj/local/armeabi/:/Users/larsberg/servo-arm/src/platform/android/servo-android-glue/libs/armeabi
 ```
 
+## PandaBoard
+
+If you are using a PandaBoard, Servo is known to run on Android with the instructions above using the following build of Android for PandaBoard:
+http://releases.linaro.org/12.10/android/leb-panda
+
+
 ## Important Notices.
 - We uses freeglut of android version for window system.
 In this case, the application can be executed with android native application, not java app.
