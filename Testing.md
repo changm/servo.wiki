@@ -24,6 +24,6 @@ is the same as
 p { font-size: 40px; }
 ~~~
 
-`!=` assertions are also supported but currently unused.
+`!=` assertions are also supported.
 
 For new tests, you can add new pairs of files, or ideally a single new file that uses an existing one as reference.  If you're adding a regression test for a bug, make sure the test fails on the buggy code if you can.
