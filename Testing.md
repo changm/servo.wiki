@@ -4,6 +4,7 @@ You can run the test suite yourself through these `make` targets:
 
 * `make check-content`: Loads the pages from `src/test/html/content/` inside headless Servo instances.  These contain JavaScript to exercise various parts of our DOM implementation and its JavaScript bindings.
 * `make check-ref`: Renders pages from `src/test/ref/` to image files.  These come in pairs which use different HTML/CSS that should render identically.  The test harness will compare the image files to make sure they match. 
+* `make check-wpt`: Runs the [web platform tests](https://github.com/w3c/web-platform-tests) on Servo. [More information](https://github.com/mozilla/servo/wiki/Running-Web-Platform-Tests-on-Servo)
 * `make check`: Runs unit tests (functions tagged with `#[test]`) inside Servo and its dependencies.  May also run ref or content tests depending on your platform.
 
 ## Reftests
