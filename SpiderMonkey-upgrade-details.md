@@ -20,7 +20,7 @@ Upgrade [bindgen](https://github.com/crabtw/rust-bindgen/):
 * Check out external copy of LLVM, follow [clang instructions](http://clang.llvm.org/get_started.html)
 * Update to last official revision used by Servo's Rust's copy
 * Check out revisions of compiler-rt and clang that are from approximately the same date as official revision
-* Compile LLVM and clang
+* `configure --enable-optimized; make`
 * Add a symlink to the newly built libclang.so and libclang.a sitting in rust-bindgen's working dir
 * Find a revision of bindgen that builds with Servo's current rustc
 * Build bindgen with Servo's rustc with -L.
