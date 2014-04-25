@@ -10,7 +10,8 @@ Comment out
 `builtin(include, ../../build/autoconf/python-virtualenv.m4)dnl`
 in js/src/aclocal.m4.
 
-~~~~
+***
+
 Second attempt:
 ```
 cd ~/mozilla-central
