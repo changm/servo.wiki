@@ -23,4 +23,4 @@ Upgrade [bindgen](https://github.com/crabtw/rust-bindgen/):
 * `configure --enable-optimized; make`
 * Add a symlink to the newly built libclang.so and libclang.a sitting in rust-bindgen's working dir
 * Find a revision of bindgen that builds with Servo's current rustc
-* Build bindgen with Servo's rustc with -L.
+* Build bindgen with Servo's rustc.
