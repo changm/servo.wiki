@@ -2,7 +2,7 @@ We follow the [Rust coding conventions](https://github.com/mozilla/rust/wiki/Not
 
 ## Platform specific code
 
-Each crate contains it's own platform-specific code - we don't have a single platform abstraction layer for all of servo.
+Each crate contains its own platform-specific code - we don't have a single platform abstraction layer for all of servo.
 
 ```
 some_crate/mod.rs
