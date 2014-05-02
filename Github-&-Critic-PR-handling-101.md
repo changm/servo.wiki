@@ -33,7 +33,7 @@ branch, optionally using `--fixup`:
 
  `$ git push -f <fork> <local_branch>`
 
-9. Use the "Rebase Branch" button on critic to rebase your review, supplying the SHA1 of the parent of the first commit on your branch as the "Upstream" field on critic. Then re-enable tracking on critic and wait for the merge commit to be reviewed **Ask for help if this step is daunting**; it's much easier to give help than to fix an incorrectly rebased branch.
+9. Use the "Rebase Branch" button on critic to rebase your review, supplying the SHA1 of the parent of the first commit on your branch as the "Upstream" field on critic. This SHA1 appears in `git log` on your branch corresponding to the commit immediately preceding to your work. Then re-enable tracking on critic and wait for the merge commit to be reviewed **Ask for help if this step is daunting**; it's much easier to give help than to fix an incorrectly rebased branch.
 
 10. Once your patch is accepted and based on a recent master, squash the commits together for a cleaner history (if needed):
 
