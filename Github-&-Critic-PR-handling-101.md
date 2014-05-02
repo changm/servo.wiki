@@ -39,6 +39,6 @@ branch, optionally using `--fixup`:
 
     `$ git rebase -i --autosquash <mozilla>/master`
 
-11. Force push the squashed commits to github and inform critic about the history change using the "rebase" button, as before.
+11. Force push the squashed commits to github and optionally inform critic about the history change using the "rebase" button, as before.
 
 12. Once the review is complete and you have pushed a squashed branch based on master, ask for r+ on GitHub so that bors can integrate your changes.
