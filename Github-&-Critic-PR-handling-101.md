@@ -23,20 +23,22 @@ branch, optionally using `--fixup`:
 
 6. Use `git push` to update the Pull Request. Repeat steps 5-6 until the review is accepted.
 
-7. After receiving "Accepted" in Critic, squash or fixup all your patches together: 
-
- `$ git rebase -i --autosquash <commit_on_master_branch_is_based_on>`
-
-8. Update `<mozilla>`, rebasing your local branch so you make sure your patch still applies correctly: 
+7. Once you patch is accepted, or when you know there is a substantive change on master that affects your patch, update `<mozilla>`, rebasing your local branch so you make sure your patch still applies correctly: 
 
  `$ git fetch <mozilla>`
 
  `$ git rebase <mozilla>/master`
 
-9. Force-push your changes: 
+8. Force-push your changes: 
 
  `$ git push -f `
 
-10. If Step 8. resulted in a non-trivial merge use the "Rebase Branch" button on critic to rebase your review, supplying the SHA1 of the parent of the first commit on your branch as the "Upstream" field on critic. Then re-enable tracking on critic and wait for the merge commit to be reviewed *Ask for help if this step is daunting*; it's much easier to give help than to fix an incorrectly rebased branch.
+9. Use the "Rebase Branch" button on critic to rebase your review, supplying the SHA1 of the parent of the first commit on your branch as the "Upstream" field on critic. Then re-enable tracking on critic and wait for the merge commit to be reviewed *Ask for help if this step is daunting*; it's much easier to give help than to fix an incorrectly rebased branch.
 
-11. Once the review is complete and you have pushed a squashed branch based on master, ask for r+ on GitHub so that bors can integrate your changes.
+10. Once your patch is accepted and based on a recent master, squash the commits together for a cleaner history:
+
+    `$ git rebase -i --autosquash <mozilla>/master`
+
+11. Force push the squashed commits to github and inform critic about the history change using the "rebase" button, as before.
+
+12. Once the review is complete and you have pushed a squashed branch based on master, ask for r+ on GitHub so that bors can integrate your changes.
