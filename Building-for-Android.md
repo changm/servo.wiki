@@ -25,7 +25,7 @@ sudo apt-get install autoconf2.13 curl libtool ia32-libs
 git clone https://github.com/mozilla/servo.git
 cd servo
 mkdir -p build && cd build
-../configure --target-triples=arm-linux-androideabi --android-cross-path=<Android toolchain path> --android-ndk-path=<Android NDK path> --android-sdk-path=<Android SDK path>
+../configure --target=arm-linux-androideabi --android-cross-path=<Android toolchain path> --android-ndk-path=<Android NDK path> --android-sdk-path=<Android SDK path>
 make
 ```
 
