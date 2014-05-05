@@ -17,8 +17,7 @@
 * [Bors's queue](http://servo-buildbot.pub.build.mozilla.org/bors/bors.html)
 * [Buildbot status](http://servo-buildbot.pub.build.mozilla.org), [[Buildbot administration]]
 * [[Priority of CSS Properties]]
-* [[Priority of DOM Bindings]]
-* [[Priority of DOM implementation]]
+* [[DOM documentation]]
 * [[Compositor Layer Design]]
 * [[Acid test features]]
 * [[Incremental flow tree construction]]
