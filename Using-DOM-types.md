@@ -25,7 +25,7 @@ modifies_a_document(&mut *document);
 
 ```rust
 fn do_something(node: &JSRef<Node>) {
-  node.parent_node().map(|parent| ...);
+  node.parent_node.root().map(|parent| ...);
 }
 
 fn do_some_mutation(node: &mut JSRef<Node>) {
