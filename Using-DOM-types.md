@@ -8,6 +8,17 @@ DOM objects have special lifetime requirements due to their interactions with th
 * all DOM type arguments to any function must be `&JSRef<T>` or `&mut JSRef<T>`
 * all functions that return DOM type values must return `Temporary<T>`
 
+### How do I obtain a `JSRef<T>` value?
+
+`JSRef<T>` values are safe references to rooted DOM values. In practice this means you must root a DOM value (either `Temporary<T>` or `JS<T>`) via the `root` method, then dereference the root to obtain a `JSRef<T>`, like so:
+
+```rust
+let window = self.window.root();
+takes_a_window(&*window);
+let mut document = window.Document().root();
+modifies_a_document(&mut *document);
+```
+
 ### If I have a `JSRef<Node>`, how do I access a property on `Node`?
 
 `JSRef<T>` values are safe references to DOM values, and will automatically dereference to the underlying Rust value.
