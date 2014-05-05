@@ -67,4 +67,4 @@ let base: &JSRef<Node> = NodeCast::from_ref(element);
 let derived: Option<&JSRef<HTMLTitleElement>> = HTMLTitleElementCast::to_ref(element);
 ```
 
-Downcasting is a fallible operation, so you need to unwrap the resulting value (and risk failure) or pattern match against `Some`.
+Downcasting is a fallible operation, so you need to unwrap the resulting value (and risk failure) or pattern match against `Some`. There are also `from_mut_ref` and `to_mut_ref` methods, along with `from_unrooted` (which takes a Temporary argument for historical reasons).
