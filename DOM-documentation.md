@@ -8,3 +8,4 @@ Ongoing work:
 
 * [[Priority of DOM Bindings]]
 * [[Priority of DOM implementation]]
+* [Steps required to update SpiderMonkey](https://github.com/mozilla/servo/wiki/SpiderMonkey-upgrade-details)
