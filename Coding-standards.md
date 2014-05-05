@@ -17,12 +17,12 @@ If not inside platform, you never access platform::$(port_name)::mod, you access
 
 Specification name == TypeName
 
+Specification method == TypeName::MethodName
+
+Non-standard method == TypeName::method_name
+
 dom/lowercasespecname.rs => implementation
-
-dom/bindings/lowercasespecname.rs => manual bindings goop
-
-dom/bindings/codegen/specname_bindings.rs => codegen bindings goop
 
 ## See also
 
-* [[JS smart pointers]]
+* [[https://github.com/mozilla/servo/wiki/Using-DOM-types]]
