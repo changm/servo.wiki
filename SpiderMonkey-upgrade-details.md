@@ -16,11 +16,13 @@ Port non-upstreamed patches forward:
 * https://github.com/mozilla-servo/mozjs/commit/81aeed0b6159acdedf7dd530fb6c3bde5ddbb70a
 * https://github.com/mozilla-servo/mozjs/commit/2f49752829e5cf68b68caee62c338a7c989c7992
 
-Upgrade [bindgen](https://github.com/crabtw/rust-bindgen/):
+<strike>Upgrade [bindgen](https://github.com/crabtw/rust-bindgen/):
 * Check out external copy of LLVM, follow [clang instructions](http://clang.llvm.org/get_started.html)
 * Update to last official revision used by Servo's Rust's copy
 * Check out revisions of compiler-rt and clang that are from approximately the same date as official revision
 * `configure --enable-optimized; make`
 * Add a symlink to the newly built libclang.so and libclang.a sitting in rust-bindgen's working dir
 * Find a revision of bindgen that builds with Servo's current rustc
-* Build bindgen with Servo's rustc.
+* Build bindgen with Servo's rustc.</strike>
+
+bindgen only supports C, and not only is jsapi.h full of C++, it includes lots of very C++y other headers. Good luck.
