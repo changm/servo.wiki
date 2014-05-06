@@ -23,6 +23,6 @@ Port non-upstreamed patches forward:
 * `configure --enable-optimized; make`
 * Add a symlink to the newly built libclang.so and libclang.a sitting in rust-bindgen's working dir
 * Find a revision of bindgen that builds with Servo's current rustc
-* Build bindgen with Servo's rustc.</strike>
+* Build bindgen with Servo's rustc.
 
-bindgen only supports C, and not only is jsapi.h full of C++, it includes lots of very C++y other headers. Good luck.
+`./bindgen -allow-bitfields -l mozjs -o jsapi.rs -match js -x c++ -std=c++11 -D  __STDC_LIMIT_MACROS -D SERVO_NO_OVERLOAD ~/sdb/servo/src/support/spidermonkey/mozjs/js/src/jsapi.h -I  ~/sdb/servo/build/x86_64-unknown-linux-gnu/src/support/spidermonkey/mozjs/dist/include/ -isystem /usr/lib/x86_64-linux-gnu/gcc/x86_64-linux-gnu/4.5/include -isystem /usr/lib/gcc/x86_64-redhat-linux/4.7.0/include -isystem /usr/local/include/c++/4.6.3/ -isystem /usr/local/include/c++/4.6.3/x86_64-unknown-linux-gnu/`
