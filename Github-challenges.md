@@ -20,6 +20,12 @@ We use GitHub today and enjoy it for its seamless git integration and especially
 
 * Spam of one email per comment, which can be a lot for any non-trivial PR.
 
+## External review tool integration
+
+If we use an external tool like [Critic](https://critic.hoppipolla.co.uk/), which addresses many of the above GitHub issues, that brings some issues of its own.
+
+* It would be nice for the external tool's status (e.g., number of pending issues to resolve; percentage of PR reviewed, etc.) in the GitHub PR page.
+
 ## Search
 
 * The wiki is not searched by the search box at the top of the page, plus it's blocked from robot indexing, meaning you have to look manually through each page in the wiki for what you want.
