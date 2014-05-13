@@ -7,6 +7,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 ## Meetings
 
 (most recent at top)
+* [[Meeting-2014-05-13]] (Rust upgrade; 32-bit support; HTML parser; blog posts; gfx rendering ideas)
 * [[Meeting-2014-05-05]] (Introduction; rooting PR; project management; 32-bit support)
 * [[Meeting-2014-04-28]] (Introductions; rooting PR; Rust upgrade; web platform tests; stable Rust build)
 * [[Meeting-2014-04-21]] (Rust upgrade; mach; new tasks for Samsung; web platform tests; PR queue; iframes)
