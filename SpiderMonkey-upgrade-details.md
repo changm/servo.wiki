@@ -16,7 +16,7 @@ Port non-upstreamed patches forward:
 * https://github.com/mozilla-servo/mozjs/commit/81aeed0b6159acdedf7dd530fb6c3bde5ddbb70a
 * https://github.com/mozilla-servo/mozjs/commit/2f49752829e5cf68b68caee62c338a7c989c7992
 
-<strike>Upgrade [bindgen](https://github.com/crabtw/rust-bindgen/):
+Upgrade [bindgen](https://github.com/crabtw/rust-bindgen/):
 * Check out external copy of LLVM, follow [clang instructions](http://clang.llvm.org/get_started.html)
 * Update to last official revision used by Servo's Rust's copy
 * Check out revisions of compiler-rt and clang that are from approximately the same date as official revision
