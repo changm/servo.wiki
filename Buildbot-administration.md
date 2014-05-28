@@ -10,6 +10,8 @@ Buildbot is the automated system that notices when bors has marked a PR for test
 The buildbot sources are in `/builds/buildbot/servo1`. 
 After you `sudo su - servobld`, usually `make reconfig` or `make restart` is a good first step (the latter will interrupt running builds though).
 
+Sometimes the git polling processes can get wedged, which shows up in the buildbot log as a sudden lack of git-related information; this can be resolved by killing the long-running git processes that are visible on the master.
+
 ## Build slaves
 
 Their status can be viewed at: http://servo-buildbot.pub.build.mozilla.org/buildslaves
