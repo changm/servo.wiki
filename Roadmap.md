@@ -16,18 +16,20 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 * xmlhttprequest
 * cross-language inlining + SpiderMonkey upgrade
 * HiDPI mode
-* Scrolling / pinch-zoom, esp. on Android
-* Vertical writing modes
+* Scrolling / pinch-zoom
+* Android support (get scrolling, zoom, 32bit, networking working)
+* Android buildbot support
+* Writing modes
 * BiDi
 * Pagination
-* Embedding
+* Embedding / shell
 * HTML parser in Rust
 * Incremental layout
-* WebGL
+* Optimizing inlines and SIMD experiments
 * COW DOM
 * W3C platform tests
 * CSS WG tests <http://test.csswg.org/suites/css2.1/20110323/html4/toc.html>
-* Android buildbot support
+
 
 ### Stretch Q2 items
 
