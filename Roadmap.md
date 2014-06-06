@@ -44,7 +44,7 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 * CSS - many features, per CSS tests
 * DOM - many features, per web platform tests
 * TLS/SSL
-* caching
+* caching and ServiceWorker
 * canvas
 * web animations
 
