@@ -1,4 +1,4 @@
-In Servo, we currently use several multiple graphical toolkits to handle basic window creation, mouse and keyboard events, and top-level draw surface creation. The two in use today are Rust wrappers around [glfw](https://github.com/mozilla-servo/rust-glfw) and [glut](https://github.com/mozilla-servo/rust-glut).
+In Servo, we currently use several graphical toolkits to handle basic window creation, mouse and keyboard events, and top-level draw surface creation. The two in use today are Rust wrappers around [glfw](https://github.com/mozilla-servo/rust-glfw) and [glut](https://github.com/mozilla-servo/rust-glut).
 
 # Per-toolkit code inside of Servo
 
