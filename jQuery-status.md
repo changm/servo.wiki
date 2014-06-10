@@ -1,7 +1,6 @@
 
-
 Thing | Status | Links/Notes
 ----|------|----
-`querySelector()` | Works  | (link to PR)
-`querySelectorAll()` | In review  | (link to PR)
+`querySelector()` | Works  | Issue: #851 PR: #2591 
+`querySelectorAll()` | In review  | Issue: #851 PR: (WIP)
 `$.ajax` | Partially works  | GET works (everything doable with our current XHR implementation is doable with jQuery). POST is broken, but #2631 should fix it
