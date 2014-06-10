@@ -7,6 +7,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 ## Meetings
 
 (most recent at top)
+* [[Meeting-2014-06-09]] (prebuilt Rust status; next Servo workweek; Servo logo)
 * [[Workweek-roadmap]]
 * [[Meeting-2014-05-19]] (Rust upgrade & releng; upgrade process; typed units)
 * [[Meeting-2014-05-13]] (Rust upgrade; 32-bit support; HTML parser; blog posts; gfx rendering ideas)
