@@ -11,17 +11,17 @@ To create a new cached Rust compiler:
 git fetch upstream
 ```
 
-1. Create a branch with the hash of the Rust commit you are interested in:
+2. Create a branch with the hash of the Rust commit you are interested in:
 ```
 git checkout -b travis 0935beba717bf6d3b54ad1b2eace359dea5dfca0
 ```
 
-1. Cherry-pick the commit containing the `.travis.yml` changes (held in the `mozilla-servo/rust CI` branch):
+3. Cherry-pick the commit containing the `.travis.yml` changes (held in the `mozilla-servo/rust CI` branch):
 ```
 git cherry-pick 78aa1af4b90968cc0df81b57377937fb7e4370ef
 ```
 
-1. Update the travis branch on `mozilla-servo/rust` to generate a new build:
+4. Update the travis branch on `mozilla-servo/rust` to generate a new build:
 ```
 git push -f origin travis
 ```
