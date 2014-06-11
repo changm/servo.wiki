@@ -7,24 +7,24 @@ A special TravisCI integration is connected to our fork of [Rust](http://github.
 To create a new cached Rust compiler:
 
 1. Fetch the latest upstream changes
-```
-git fetch upstream
-```
+    ```
+    git fetch upstream
+    ```
 
-2. Create a branch with the hash of the Rust commit you are interested in:
-```
-git checkout -b travis 0935beba717bf6d3b54ad1b2eace359dea5dfca0
-```
+1. Create a branch with the hash of the Rust commit you are interested in:
+    ```
+    git checkout -b travis 0935beba717bf6d3b54ad1b2eace359dea5dfca0
+    ```
 
-3. Cherry-pick the commit containing the `.travis.yml` changes (held in the `mozilla-servo/rust CI` branch):
-```
-git cherry-pick 78aa1af4b90968cc0df81b57377937fb7e4370ef
-```
+1. Cherry-pick the commit containing the `.travis.yml` changes (held in the `mozilla-servo/rust CI` branch):
+    ```
+    git cherry-pick 78aa1af4b90968cc0df81b57377937fb7e4370ef
+    ```
 
-4. Update the travis branch on `mozilla-servo/rust` to generate a new build:
-```
-git push -f origin travis
-```
+1. Update the travis branch on `mozilla-servo/rust` to generate a new build:
+    ```
+    git push -f origin travis
+    ```
 
 The TravisCI infrastructure should now automatically start building the Rust compiler in all appropriate configurations. You can track it at: https://travis-ci.org/mozilla-servo/rust
 
