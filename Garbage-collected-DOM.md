@@ -1,5 +1,5 @@
 ### How do we provide object graph to SpiderMonkey’s Garbage Collection?
-[The current implementation](https://github.com/mozilla/servo/commit/58b776e0b559cd08db9ecb44dd0b1bbea731af57) is the following:
+[The current design](https://github.com/mozilla/servo/commit/58b776e0b559cd08db9ecb44dd0b1bbea731af57) is:
 
 #### Create
 When Servo creates a Rusty DOM object, the binding code creates a wrapper `JSObject` with SpiderMonkey, is correspond to each Rusty DOM Object. It’s produced and set to the Rusty object in `FooBinding::Wrap`.
@@ -27,7 +27,7 @@ When destructing DOM objects (wrapper JSObjects) by SpiderMonkey,  SpiderMonkey 
 In this function, the pointer of Rusty DOM Object that is contained in the wrapper JSObject is unwrapped, it cast to Rust owned pointer, and we assign its owned pointer  to the empty local variable of `FooBinding::_finalize()`. Thus we can destruct the Rusty Object after we left from it.
 
 
-### Interact with Exact GC’s rooting
+#### Interact with Exact GC’s rooting
 For supporting SpiderMonkey’s exact GC rooting, we introduce [some types](https://github.com/mozilla/servo/wiki/Using-DOM-types):
 
 - `JS<T>` is used for the DOM typed field in a DOM type structure. GC can trace them recursively while enclosing DOM object (maybe root) is alive.
