@@ -7,6 +7,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 ## Meetings
 
 (most recent at top)
+* [[Meeting-2014-06-23]] (next workweek; goals; devtools; rust ICE; rust workweek; travis; interns; memory usage)
 * [[Meeting-2014-06-17]] (Weekly statuses; approval workflow with Travis; embedding; web platform tests)
 * [[Meeting-2014-06-09]] (prebuilt Rust status; next Servo workweek; Servo logo)
 * [[Workweek-roadmap]]
