@@ -1,3 +1,5 @@
+*Now, we have the same design document [in the repository](https://github.com/mozilla/servo/blob/master/src/components/script/dom/bindings/DESIGN.md). This document may be old and different from the latest design.*
+
 ### How do we provide object graph to SpiderMonkey’s Garbage Collection?
 [The current design](https://github.com/mozilla/servo/commit/58b776e0b559cd08db9ecb44dd0b1bbea731af57) is:
 
