@@ -33,21 +33,21 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 * Browser shell
 * Pagination
 * CSS - many features, per CSS tests
+* Dev tools
 * DOM - many features, per web platform tests
 * TLS/SSL
-* caching and ServiceWorker
-* canvas
-* web animations
 * Support for xvfb (for headless testing)
 * Change to EFL or SDL from GLFW & GLUT
 
 ## Q4 goal: dogfoodable
 
-* dev tools
+* Caching and ServiceWorker
 * New graphics pipeline
 
 ## Potential future work
 
+* canvas
+* web animations
 * COW DOM
 * CSSOM
 * Visualization support
