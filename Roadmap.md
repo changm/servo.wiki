@@ -20,39 +20,39 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 * Android support (get scrolling, zoom, 32bit, networking working)
 * Android buildbot support
 * Writing modes
-* BiDi
-* Pagination
 * Embedding / shell
 * HTML parser in Rust
 * Incremental layout
 * Optimizing inlines and SIMD experiments
-* COW DOM
 * W3C platform tests
 * CSS WG tests <http://test.csswg.org/suites/css2.1/20110323/html4/toc.html>
 
-
-### Stretch Q2 items
-
-* Support for xvfb (for headless testing)
-* Change to EFL or SDL from GLFW & GLUT
-* CSSOM
-* Visualization support
-
 ## Q3 goal: feature growth & architecture tests
 
-* flexbox
+* BiDi
+* Browser shell
+* Pagination
 * CSS - many features, per CSS tests
 * DOM - many features, per web platform tests
 * TLS/SSL
 * caching and ServiceWorker
 * canvas
 * web animations
-
+* Support for xvfb (for headless testing)
+* Change to EFL or SDL from GLFW & GLUT
 
 ## Q4 goal: dogfoodable
 
+* dev tools
+* New graphics pipeline
+
+## Potential future work
+
+* COW DOM
+* CSSOM
+* Visualization support
+* Flexbox
 * multiprocess
-* browser shell
 * multimedia
 * sandboxing
 * addons
@@ -60,4 +60,3 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 * bookmarks
 * history
 * cookies
-* dev tools
