@@ -29,9 +29,8 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 
 ## Q3 goal: feature growth & architecture tests
 
-* BiDi
+* Vertical text
 * Browser shell
-* Pagination
 * CSS - many features, per CSS tests
 * Dev tools
 * DOM - many features, per web platform tests
@@ -41,6 +40,7 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 
 ## Q4 goal: dogfoodable
 
+* Pagination
 * Caching and ServiceWorker
 * New graphics pipeline
 
