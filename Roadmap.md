@@ -28,35 +28,42 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 * CSS WG tests <http://test.csswg.org/suites/css2.1/20110323/html4/toc.html>
 
 ## Q3 goal: feature growth & architecture tests
-
-* Vertical text
-* Browser shell
-* CSS - many features, per CSS tests
-* Dev tools
-* DOM - many features, per web platform tests
-* TLS/SSL
-* Support for xvfb (for headless testing)
-* Change to EFL or SDL from GLFW & GLUT
+   * Vertical text
+   * Browser shell
+   * CSS - many features, per CSS tests
+   * Dev tools
+   * DOM - many features, per web platform tests
+   * TLS/SSL
+   * Pointer/touch
+   * Support for xvfb for headless
+   * Change to EFL or SDL from GLFW & GLUT
+   * ServiceWorker
+   * JS Interpreter
+   * "wikipedia works"?
 
 ## Q4 goal: dogfoodable
 
-* Pagination
-* Caching and ServiceWorker
-* New graphics pipeline
+   * Pagination
+   * Forms
+   * Content editable
+   * Caching
+   * New graphics pipeline
+   * High quality mobile
+   * Nightlies 
 
 ## Potential future work
 
-* canvas
-* web animations
-* COW DOM
-* CSSOM
-* Visualization support
-* Flexbox
-* multiprocess
-* multimedia
-* sandboxing
-* addons
-* prefs
-* bookmarks
-* history
-* cookies
+   * canvas
+   * web animations
+   * COW DOM
+   * CSSOM
+   * Visualization support
+   * Flexbox
+   * multiprocess
+   * multimedia
+   * sandboxing
+   * addons
+   * prefs
+   * bookmarks
+   * history
+   * cookies
