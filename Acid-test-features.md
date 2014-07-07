@@ -13,7 +13,7 @@
 * ✔ `position: fixed` (#782)
 * ✔ `max-width` (#783)
 * ☐ `min-height`, `max-height` (#784)
-* ☐ `+` combinator (#785)
+* ✔ `+` combinator (#785)
 
 ### Line 2
 
