@@ -7,6 +7,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 ## Meetings
 
 (most recent at top)
+* [[Meeting-2014-07-07]] (intern; snapshots; EFL; Travis; warnings; rust-http; workweek; skia & azure; newbors)
 * [[Meeting-2014-06-30]] (SM upgrade; layers; quadtree; 32-bit)
 * [[Meeting-2014-06-23]] (next workweek; goals; devtools; rust ICE; rust workweek; travis; interns; memory usage)
 * [[Meeting-2014-06-17]] (Weekly statuses; approval workflow with Travis; embedding; web platform tests)
