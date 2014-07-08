@@ -1,0 +1,34 @@
+### SDL + graphics stack real talk
+
+- jack: should we ditch glut/glfw for egl, sdl, or something of its nature? also, should we implement bas' idea of a new API for browsers?
+- pcwalton: no thoughts beyond the mailing thread.
+- jack: context is samsung wants to ditch azure dependency, and bas discussed this new API built directly on openGL and would be really fast.
+- zwarich: until you add svg.
+- jack: problem with gecko is that it draws so many different things, it's a multi-year project. we could bring up a new graphics library without too much extra effort if it's small.
+- pcwalton: worried about scope creep. if someone on the graphics team _wants_ to do it, adding it for servo would be really nice. not only because we don't draw as much, but also because we do display lists per node. gecko builds a display list, throws it away, lots of recursive calls that don't relate to dom tree - for parallelism, servo's way is lots of display items that are merged as progress up the tree. in theory we could retain display list items from layout to layout. bas was saying that retaining items can retain gpu items they correspond to, which is very nice. text could retain cached texture atlast for glyphs for fonts, could have items retain gpu state. when coupled with incremental reflow, can know when font is no longer needed and can trash gpu resource. with imm. mode api like skiagl, can't do that and need cache of most recently used fonts. with retained mode api like bas' idea (and cached display items), we could have more precise information about what items need to be stored on gpu. much easier to do on servo. blink is thinking about doing it with skiapicture-per-element due to stacking contexts.
+- jack: we have really heavyweight library we're not using much of, designed around single-threaded rendering which already causes problems for us.
+- pcwalton: would like to switch to cpu rendering by default. good PR, download, install, be happy.
+- zwarich: big problem of gpu-backed 2d renderer is all bugs for glteximage2d - typical text rendering is mosaic of chunks of larger texture. right way to do it is uniform grid of 32x32. for each glyph, if it's over the box size, split it up. if you implement it that way using teximage2d, performance problems on mobile. none of the extensions to make it good are standardized. interested in what azure or skia are doing on linux.
+- SimonSapin: There was an article about how Android's font renderer does GPU rendering: https://medium.com/on-coding/androids-font-renderer-c368bbde87d9
+- jack: remember, samsung driving this discussion talking about deploying on specialized hardware under their control.
+- zwarich: at a hardware level, this problem shouldn't exist. (something about cache flushing having no impact). most drivers try to get state back into state for immediate rendering, will flush cache on every texture render(?). purely problem caused by opengl's interface. might be better if can fill up a texture and not use teximage2d, need fallback path to do what current renderers are doing. don't know how to do that in a platform-independent way.
+- pcwalton: on android there's surfacetexture, but there's also android fragmentation. these are arguments against gpu in general. lots of gfx team gung-ho about gpu rendering. we should do cpu-rendering by default. if you have control over the hardware you're in a better position. orthogonal to creating a new graphics API - don't feel we have the resources to do this. I would strongly push the gfx team to experiment with servo first. could write the library in rust! question about canvas and SVG - canvas needs to be immediate mode API regardless, since the API is immediate mode, so you need to use azure or something.
+- zwarich: tangent was just one aspect of writing graphics library. just that one problem is a hard one. writing a new (??) wouldn't be too terrible, and would be faster than what we're currently doing.
+- pcwalton: could switch to cpu rendering and use all cores.
+- brson: preference for distributing work for painting?
+- pcwalton: spawn a task per tile. could cache tasks, but surprising if it matters.
+- jack: send message with index of tile and pointer to display list?
+- pcwalton: yes
+- zwarich: if running on a GPU, already doing heavy-weight synchronization. spawning tasks shouldn't be comparable.
+- pcwalton: (gfx technobabble)
+- zwarich: on many platforms doesn't make sense to render on multiple threads since just takes locks in the driver.
+- pcwalton: bas' problem with the atlas is due to immediate mode API, don't know whether to get rid of it, so use heuristics. whereas we know what's on the page, but can't tell skia about it. we can do better if we hold on to gpu resources via retained api.
+- gw: with some knowledge don't have to build atlas per thread. you can share them.
+- kmc: save on gpu memory
+- gw: when rendering on 1080p will be blown away by gpu
+- kmc: re: gpu scheduling being disaster, could work with vendors and talk about using servo as good demo for improvements.
+- pcwalton: I want to be able to reserve cores.
+- kmc: talk to amd and nvidia about this, probably have contacts.
+- pcwalton: should try coregraphics accelerated on mac, should be better than skia. apparently safari is shipping that today.
+- mbrubeck: firefox uses azure with direct2d/3d backends on windows. there's a reason we ended up with azure.
+- jack: andreas thinks we should use ANGLE. we need it for webgl eventually anyway.
