@@ -20,6 +20,11 @@ Install the Debian packages below.
 sudo apt-get install autoconf2.13 curl libtool ia32-libs
 ```
 
+Or the OSX packages:
+```
+brew install nspr
+```
+
 ## Build Servo
 ```sh
 git clone https://github.com/mozilla/servo.git
