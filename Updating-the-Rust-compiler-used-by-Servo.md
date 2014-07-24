@@ -2,8 +2,6 @@ The Rust compiler is prebuilt for Servo, targeting our main host platforms (OSX 
 
 # Prebuilding a Rust compiler
 
-A special TravisCI integration is connected to our fork of [Rust](http://github.com/mozilla-servo/rust), in the travis branch. It will automatically build on OSX and Linux and then deploy that build to an S3 bucket corresponding to the git SHA of the head commit.
-
 To create a new cached Rust compiler:
 
 1. Fetch the latest upstream changes
@@ -13,24 +11,26 @@ To create a new cached Rust compiler:
 
 1. Create a branch with the hash of the Rust commit you are interested in:
     ```
-    git checkout -b travis 0935beba717bf6d3b54ad1b2eace359dea5dfca0
+    git checkout 0935beba717bf6d3b54ad1b2eace359dea5dfca0
     ```
 
-1. Cherry-pick the commit containing the `.travis.yml` changes (held in the `mozilla-servo/rust CI` branch):
+1. Build with cross-compilation enabled. Linux:
     ```
-    git cherry-pick 78aa1af4b90968cc0df81b57377937fb7e4370ef
+    ./configure  --target=arm-linux-androideabi --android-cross-path=/home/larsberg/ndk-standalone && make clean ; make -j4 rustc-stage2 && make dist
+    ```
+OSX:
+    ```
+    ./configure --target=arm-linux-androideabi --android-cross-path=/Users/larsberg/ndk-standalone/ && make clean ; make -j4 rustc-stage2 && make dist
     ```
 
-1. Update the travis branch on `mozilla-servo/rust` to generate a new build:
+1. Upload the binary produced to the s3 bucket:
     ```
-    git push -f origin travis
+    s3cmd put dist/rust-* s3://servo-rust/b3a732a3eab60862068b1006973de5924bcda9e2/
     ```
-
-The TravisCI infrastructure should now automatically start building the Rust compiler in all appropriate configurations. You can track it at: https://travis-ci.org/mozilla-servo/rust
 
 # Updating the Rust compiler version used in Servo
 
-Once a build has been uploaded, the SHA of the head commit from our Rust fork needs to be entered into the file src/compiler/rust/compiler-version. A subsequent run of the configure script will pull down the new compiler from our S3 bucket and use that instead of the old one.
+Once a build has been uploaded, the SHA of the head commit from our Rust fork needs to be entered into the file src/compiler/rust-snapshot-hash/. A subsequent run of the configure script will pull down the new compiler from our S3 bucket and use that instead of the old one.
 
 # Updating submodules
 
