@@ -7,6 +7,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 ## Meetings
 
 (most recent at top)
+* [[Meeting-2014-07-21]] (Rust blockers; review tool; Linux reftests)
 * [[Meeting-2014-07-14]] (Android; contractor; coordinate spaces; 32-bit; stack sizes; graphics; HTML; CI)
 * [[Meeting-2014-07-07]] (intern; snapshots; EFL; Travis; warnings; rust-http; workweek; skia & azure; newbors)
 * [[Meeting-2014-06-30]] (SM upgrade; layers; quadtree; 32-bit)
