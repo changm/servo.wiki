@@ -17,14 +17,14 @@
 
 ### Line 2
 
-* ☐ Attribute selectors; e.g. `[class~=one]`, `[class=second\ two]`, `[class="second two"]` (#786)
+* ✔ Attribute selectors; e.g. `[class~=one]`, `[class=second\ two]`, `[class="second two"]` (#786)
 
 ### Line 3
 
-* ☐ `background-image` (#777)
+* ✔ `background-image` (#777)
 * ✔ `data:` URLs (#778)
-* ☐ `*` selector (#779)
-* ☐ Multiple class selectors; e.g. `.foo.bar` (#780)
+* ✔ `*` selector (#779)
+* ✔ Multiple class selectors; e.g. `.foo.bar` (#780)
 
 ### Lines 4 and 5
 
@@ -35,17 +35,17 @@
 ### Lines 6, 7, 8, and 9
 
 * ☐ Negative margins (#789)
-* ☐ `hover` selector (#790)
+* ✔ `hover` selector (#790)
 * ✔ `border-style` (#747)
 * ☐ Negative clearance per CSS 2.1 § 8.3.1, 9.5.1 (#791)
-* ☐ Transparent PNGs (#714)
+* ✔ Transparent PNGs (#714)
 * ✔ Margin collapse (#725, #759)
-* ☐ Generated content (#805)
+* ✔ Generated content (#805)
 
 ### Lines 10 and 11
 
-* ☐ `position: relative` (#792)
-* ☐ `float: inherit` (#793)
+* ✔ `position: relative` (#792)
+* ✔ `float: inherit` (#793)
 * ☐ Negative heights (#794)
 
 ### Line 14: Chin
