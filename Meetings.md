@@ -7,7 +7,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 ## Meetings
 
 (most recent at top)
-* [[Meeting-2014-08-12]] (workweek; memory usage update; Android status; parallel builds)
+* [[Meeting-2014-08-11]] (workweek; memory usage update; Android status; parallel builds)
 * [[Meeting-2014-08-04]] (`JS<T>` interface; flaky tests; perf and power measurements; Cargo-ifying Servo)
 * [[Meeting-2014-07-29]] (submodule docs; rust upgrade; android builder; 32 bit builds; w-p-t on travis; github ACL; layout & parallelism report; ready/renderstate; HTML parser)
 * [[Meeting-2014-07-21]] (Rust blockers; review tool; Linux reftests)
