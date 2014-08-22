@@ -1,4 +1,4 @@
-We use GitHub today and enjoy it for its seamless git integration and especially its strong connection to the community, which makes it easier to get new volunteers. But, it has a number of challenges for us.
+We (and the [Rust](https://github.com/rust-lang/rust) team) use GitHub today and enjoy it for its seamless git integration and especially its strong connection to the community, which makes it easier to get new volunteers. But, it has a number of challenges for us.
 
 ## Issue tracking
 
@@ -8,7 +8,7 @@ We use GitHub today and enjoy it for its seamless git integration and especially
 
 ## Patch reviews
 
-* When a new commit is added to a branch used as the source for a pull request, it is sometimes reported in the UI in the wrong time sequence order. This breaks some of our builder automation.
+* When a new commit is added to a branch used as the source for a pull request, it is sometimes reported in the UI in the wrong time sequence order. This breaks some of our builder [automation](https://github.com/graydon/bors).
 
 * Comments made on a commit are lost after a rebase.
 
