@@ -69,11 +69,11 @@ The pipeline consists of three main tasks:
 
 [constellation]: https://github.com/servo/servo/blob/master/src/components/compositing/constellation.rs
 [script]: https://github.com/mozilla/servo/blob/master/src/components/script/script_task.rs
-[layout]: https://github.com/mozilla/servo/blob/master/src/components/main/layout/layout_task.rs
-[flow tree]: https://github.com/mozilla/servo/blob/master/src/components/main/layout/flow.rs
-[renderer]: https://github.com/mozilla/servo/blob/master/src/components/gfx/render_task.rs
-[display list]: https://github.com/mozilla/servo/blob/master/src/components/gfx/display_list.rs
-[compositor]: https://github.com/mozilla/servo/blob/master/src/components/main/compositing/compositor.rs
+[layout]: https://github.com/servo/servo/blob/master/src/components/layout/layout_task.rs
+[flow tree]: https://github.com/servo/servo/blob/master/src/components/layout/flow.rs
+[renderer]: https://github.com/servo/servo/blob/master/src/components/gfx/render_task.rs
+[display list]: https://github.com/servo/servo/blob/master/src/components/gfx/display_list/mod.rs
+[compositor]: https://github.com/servo/servo/blob/master/src/components/compositing/compositor.rs
 
 Two complex data structures are involved in multi-task communication in this pipeline: the _DOM_ and the _display list_. The DOM is communicated from content to layout and the display list from layout to the renderer. Figuring out an efficient and type-safe way to represent, share, and/or transmit these two structures is one of the major challenges for the project.
 
