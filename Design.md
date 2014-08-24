@@ -67,7 +67,7 @@ The pipeline consists of three main tasks:
 * _[Renderer]_—The renderer receives a display list and renders visible portions to one or more tiles, possibly in parallel.
 * _[Compositor]_—The compositor composites the tiles from the renderer and sends to the screen for display. As the UI thread, the compositor is also the first receiver of UI events, which are generally immediately sent to content for processing (although some events, such as scroll events, can be handled initially by the compositor for responsiveness).
 
-[constellation]: https://github.com/mozilla/servo/blob/master/src/components/main/constellation.rs
+[constellation]: https://github.com/servo/servo/blob/master/src/components/compositing/constellation.rs
 [script]: https://github.com/mozilla/servo/blob/master/src/components/script/script_task.rs
 [layout]: https://github.com/mozilla/servo/blob/master/src/components/main/layout/layout_task.rs
 [flow tree]: https://github.com/mozilla/servo/blob/master/src/components/main/layout/flow.rs
