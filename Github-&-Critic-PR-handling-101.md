@@ -1,4 +1,4 @@
-In these instructions `<mozilla>` is the name of the remote pointing to the remote at`git@github.com:mozilla/servo.git` and `<fork>` is the remote pointing at your fork of the repository.
+In these instructions `<mozilla>` is the name of the remote pointing to the remote at`git@github.com:servo/servo.git` and `<fork>` is the remote pointing at your fork of the repository.
 
 1. Fetch the latest code and create a local branch:
 
