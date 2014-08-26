@@ -14,6 +14,8 @@ In these instructions `<mozilla>` is the name of the remote pointing to the remo
 
  `$ git push --set-upstream <fork> <local_branch>[:remote_name] `
 
+(`git push -u <fork> <local_branch>` should work if you want it to be on the same branch on your remote)
+
 4. Create a PR in GitHub (which also creates a Critic link automagically) 
 
 5. Wait for reviewers' feedback - if something needs to be fixed, fix it in a new commit on the same 
@@ -21,13 +23,23 @@ branch, optionally using `--fixup`:
 
  `$ git commit --fixup=<sha1_of_relevant_commit_on_branch>`
 
+Alternatively, add the following to your `.gitconfig` and simply use `git fixup`
+
+```
+[alias]
+    fixup = !sh -c 'git commit -m \"fixup! $(git log -1 --format='\\''%s'\\'' $@ | sed \"s/fixup\\! //\")\"' -
+    ri = rebase --interactive --autosquash
+```
+
 6. Use `git push` to update the Pull Request. Repeat steps 5-6 until the review is accepted.
 
-7. Once your patch is accepted, or when you know there is a substantive change on master that affects your patch, update `<mozilla>` and rebase your local branch to make sure your patch still applies correctly: 
+7. When you know there is a substantive change on master that affects your patch, update `<mozilla>` and rebase your local branch to make sure your patch still applies correctly: 
 
  `$ git fetch <mozilla>`
 
  `$ git rebase <mozilla>/master`
+
+You may have to fix merge conflicts on the way
 
 8. Force-push your changes: 
 
