@@ -46,7 +46,7 @@ Script task:
 https://wiki.mozilla.org/Remote_Debugging_Protocol_Stream_Transport
 https://wiki.mozilla.org/Remote_Debugging_Protocol
 
-http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/main.js?force=1 (base server stuff)
-http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/ (home of all actor implementations for server side)
-http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/webconsole.js?force=1 (the webconsole server actor implementation)
-http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/webconsole/client.js?force=1 (the webconsole client actor implementation)
+* http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/main.js?force=1 (base server stuff)
+* http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/ (home of all actor implementations for server side)
+* http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/webconsole.js?force=1 (the webconsole server actor implementation)
+* http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/webconsole/client.js?force=1 (the webconsole client actor implementation)
