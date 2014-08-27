@@ -8,8 +8,8 @@ Devtools client task:
 * loops reading the socket stream
 * accepts and produces JSON wire protocol: https://wiki.mozilla.org/Remote_Debugging_Protocol_Stream_Transport
 * sends synchronous messages to script task to perform operations such as:
-** evaluating JS in the current global, return result
-** enumerating the properties on a JS object
+ * evaluating JS in the current global, return result
+ * enumerating the properties on a JS object
 
 Script task:
 * polls devtools port for pending requests
