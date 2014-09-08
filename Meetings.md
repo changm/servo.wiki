@@ -6,7 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
-(most recent at top)
+* [[Meeting-2014-09-08]] (cargo; script compilation memory usage; blocking issues; android; sharegl; busy-waiting)
 * [[Meeting-2014-08-25]] (new intern; workweek location; Travis CI; cargo; libgreen; security data analysis; power measurements)
 * [[Meeting-2014-08-18]] (unsafe code audit; new lifetime rules; `JS<T>` blog post; Servo vs. Firefox perf and power; bloom filter)
 * [[Meeting-2014-08-11]] (workweek; memory usage update; Android status; parallel builds)
