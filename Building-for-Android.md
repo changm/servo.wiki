@@ -37,15 +37,10 @@ brew install nspr
 ```sh
 git clone https://github.com/mozilla/servo.git
 cd servo
-mkdir -p build && cd build
-../configure --target=arm-linux-androideabi --android-cross-path=<Android toolchain path> --android-ndk-path=<Android NDK path> --android-sdk-path=<Android SDK path>
-make
-```
-
-## Building the Servo Android libraries (and APK file)
-
-```
-make package
+ANDROID_TOOLCHAIN=/path/to/toolchain ANDROID_NDK=/path/to/ndk PATH=$PATH:/path/to/toolchain/bin ./mach build --target arm-linux-androideabi
+cd ports/android
+ANDROID_NDK=/path/to/ndk ANDROID_SDK=/path/to/sdk make
+ANDROID_SDK=/path/to/sdk make install
 ```
 
 ## Installing and running on-device
@@ -53,7 +48,7 @@ make package
 Installing:
 ```
 cd build
-adb install ServoAndroid-debug.apk
+adb install -r ServoAndroid-debug.apk
 ```
 
 Running:
