@@ -25,7 +25,7 @@ PATH=$PATH:$ANDROID_TOOLCHAIN/bin # add the toolchain to your $PATH
 
 Install the Debian packages below.
 ```sh
-sudo apt-get install autoconf2.13 curl libtool ia32-libs
+sudo apt-get install curl ia32-libs
 ```
 
 Or the OSX packages:
@@ -47,7 +47,7 @@ ANDROID_SDK=/path/to/sdk make install
 
 Installing:
 ```
-cd build
+cd ports/android
 adb install -r ServoAndroid-debug.apk
 ```
 
@@ -74,7 +74,7 @@ To set up the emulator, use the `android` tool installed with the SDK. Create a 
 
 Installing (note that we install using -s to install to the SDCard, as there is insufficient space in default device images on the main disk):
 ```
-cd build
+cd ports/android
 adb install -s ServoAndroid-debug.apk
 ```
 
@@ -107,7 +107,7 @@ adb logcat
 First, you will need to enable debugging in the project files by adding `android:debuggable="true"` to the `application` tag in AndroidManifest.xml and changing the calls to `ndk-build` in Makefile to pass `NDK_DEBUG=1`.
 
 ```
-cd src/platform/android/servo-android-glue/
+cd ports/android
 ~/android-ndk-r9c/ndk-gdb --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb  --launch=android.app.NativeActivity --verbose
 ```
 
