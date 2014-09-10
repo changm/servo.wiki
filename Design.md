@@ -67,13 +67,13 @@ The pipeline consists of three main tasks:
 * _[Renderer]_—The renderer receives a display list and renders visible portions to one or more tiles, possibly in parallel.
 * _[Compositor]_—The compositor composites the tiles from the renderer and sends to the screen for display. As the UI thread, the compositor is also the first receiver of UI events, which are generally immediately sent to content for processing (although some events, such as scroll events, can be handled initially by the compositor for responsiveness).
 
-[constellation]: https://github.com/servo/servo/blob/master/src/components/compositing/constellation.rs
-[script]: https://github.com/mozilla/servo/blob/master/src/components/script/script_task.rs
-[layout]: https://github.com/servo/servo/blob/master/src/components/layout/layout_task.rs
-[flow tree]: https://github.com/servo/servo/blob/master/src/components/layout/flow.rs
-[renderer]: https://github.com/servo/servo/blob/master/src/components/gfx/render_task.rs
-[display list]: https://github.com/servo/servo/blob/master/src/components/gfx/display_list/mod.rs
-[compositor]: https://github.com/servo/servo/blob/master/src/components/compositing/compositor.rs
+[constellation]: https://github.com/servo/servo/blob/master/components/compositing/constellation.rs
+[script]: https://github.com/mozilla/servo/blob/master/components/script/script_task.rs
+[layout]: https://github.com/servo/servo/blob/master/components/layout/layout_task.rs
+[flow tree]: https://github.com/servo/servo/blob/master/components/layout/flow.rs
+[renderer]: https://github.com/servo/servo/blob/master/components/gfx/render_task.rs
+[display list]: https://github.com/servo/servo/blob/master/components/gfx/display_list/mod.rs
+[compositor]: https://github.com/servo/servo/blob/master/components/compositing/compositor.rs
 
 Two complex data structures are involved in multi-task communication in this pipeline: the _DOM_ and the _display list_. The DOM is communicated from content to layout and the display list from layout to the renderer. Figuring out an efficient and type-safe way to represent, share, and/or transmit these two structures is one of the major challenges for the project.
 
@@ -81,7 +81,7 @@ Two complex data structures are involved in multi-task communication in this pip
 
 Servo's [DOM] is a tree with versioned nodes that may be shared between a single writer and many readers. The DOM uses a [copy-on-write] strategy to allow the writer to modify the DOM in parallel with readers. The writer is always the content task and the readers are always layout tasks or subtasks thereof.
 
-[DOM]: https://github.com/mozilla/servo/blob/master/src/components/script/dom/node.rs
+[DOM]: https://github.com/mozilla/servo/blob/master/components/script/dom/node.rs
 [copy-on-write]: https://github.com/mozilla/servo/blob/master/src/servo/dom/cow.rs
 
 DOM nodes are Rust values whose lifetimes are managed by the JavaScript garbage collector. JavaScript accesses DOM nodes directly—there is no XPCOM or similar infrastructure.
@@ -108,6 +108,6 @@ Web pages depend on a wide variety of external resources, with many mechanisms o
 
 Traditionally, browsers have been single-threaded, performing I/O on the "main thread", where most computation also happens. This leads to latency problems. In Servo there is no "main thread" and the loading of all external resources is handled by a single [resource manager] task.
 
-[resource manager]: https://github.com/mozilla/servo/blob/master/src/components/net/resource_task.rs
+[resource manager]: https://github.com/mozilla/servo/blob/master/components/net/resource_task.rs
 
 Browsers have many caches, and Servo's task-based architecture means that it will probably have more than extant browser engines (e.g. we might have both a global task-based cache and a task-local cache that stores results from the global cache to save the round trip through the scheduler). Servo should have a unified caching story, with tunable caches that work well in low-memory environments.
