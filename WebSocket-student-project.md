@@ -7,3 +7,4 @@
 * Implement sending simple short strings that fit within a [single frame](http://tools.ietf.org/html/rfc6455#section-5.2) of the protocol
 * Implement receiving simple data and the `onmessage` event
 * Implement sending fragmented payloads across multiple frames of the protocol
+* Pass [tests](https://github.com/servo/web-platform-tests/tree/servo/websockets)
