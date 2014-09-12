@@ -1,0 +1,8 @@
+# Implement Window.sessionStorage and Window.localStorage
+
+* [Create and implement](https://github.com/servo/servo/wiki/Adding-a-new-WebIDL-binding) the Storage, WindowSessionStorage, and WindowLocalStorage WebIDL interfaces defined in the spec
+* Create a storage task (similar to the [resource task](http://mxr.mozilla.org/servo/source/components/net/resource_task.rs)) which will contain all stored data
+* Define a message-passing interface for reading and writing stored data for a particular origin
+* Store a channel to the storage task in the Page structure that sends messages from the previous interface, and make use of it in the implementation of Storage
+* Cause a message to be broadcast (via the Constellation) when changing a stored value ([c.f. sending a storage notification](http://www.whatwg.org/specs/web-apps/current-work/multipage/webstorage.html#send-a-storage-notification))
+* When the message is received by a window, dispatch a StorageEvent at the window
