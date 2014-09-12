@@ -6,3 +6,4 @@ All of these projects will require reading and writing [Rust](http://rust-lang.o
 * Expand the coverage of the [developer tools](https://github.com/servo/servo/pull/3172) for inspecting web content in Servo remotely from a Firefox browser - requires the ability to read [JavaScript code in Firefox](http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/)
 * Implement proper [JS error reporting](https://github.com/servo/servo/issues/3311)
 * Implement the Element [innerHTML setter](https://github.com/servo/servo/issues/849) - [spec](http://domparsing.spec.whatwg.org/#innerhtml)
+* Implement [MIME sniffing](https://github.com/servo/servo/issues/3144) - [spec](http://mimesniff.spec.whatwg.org/)
