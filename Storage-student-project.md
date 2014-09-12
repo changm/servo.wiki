@@ -6,3 +6,4 @@
 * Store a channel to the storage task in the Page structure that sends messages from the previous interface, and make use of it in the implementation of Storage
 * Cause a message to be broadcast (via the Constellation) when changing a stored value ([c.f. sending a storage notification](http://www.whatwg.org/specs/web-apps/current-work/multipage/webstorage.html#send-a-storage-notification))
 * When the message is received by a window, dispatch a StorageEvent at the window
+* Pass as many [tests](https://github.com/servo/web-platform-tests/tree/servo/webstorage) as possible
