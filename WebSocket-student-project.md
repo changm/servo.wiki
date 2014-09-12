@@ -1,7 +1,7 @@
 # Implement WebSockets
 
 * [Create and implement the WebSocket interface](https://github.com/servo/servo/wiki/Adding-a-new-WebIDL-binding); comment out anything that causes a Python error from CodegenRust.py (such as the optional second constructor argument and the `Exposed` annotation), and comment out the `send()` methods that don't take a DOMString argument.
-* Focus on the [constructor](http://www.whatwg.org/specs/web-apps/current-work/multipage/comms.html#dom-websocket) (which returns a new `WebSocket` object) and initiating a basic connection to a serverf following §4.1 of the [protocol spec](http://tools.ietf.org/html/rfc6455#section-4.1) (create a new HTTP request that include the `Upgrade: websocket` header, using the [resource task](http://mxr.mozilla.org/servo/source/components/net/resource_task.rs#147))
+* Focus on the [constructor](http://www.whatwg.org/specs/web-apps/current-work/multipage/comms.html#dom-websocket) (which returns a new `WebSocket` object) and initiating a basic connection to a server following §4.1 of the [protocol spec](http://tools.ietf.org/html/rfc6455#section-4.1) (create a new HTTP request that include the `Upgrade: websocket` header, using the [resource task](http://mxr.mozilla.org/servo/source/components/net/resource_task.rs#147))
 * Make the `stream` member of the `BufferedResponse` in `rust-http` public to enable writing further data to the original connection socket
 * Implement connection closing per the spec, and implement the `close` method on the API, along with the `onopen` and `onclose` events
 * Implement sending simple short strings that fit within a [single frame](http://tools.ietf.org/html/rfc6455#section-5.2) of the protocol
