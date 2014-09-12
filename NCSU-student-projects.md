@@ -1,4 +1,4 @@
-All of these projects will require reading and writing [Rust](http://rust-lang.org/) code; see the language [tutorial](http://doc.rust-lang.org/tutorial.html) for an introduction.
+All of these projects will require reading and writing [Rust](http://rust-lang.org/) code; see the language [tutorial](http://doc.rust-lang.org/tutorial.html) for an introduction. It will also often be useful to be able to read and write simple HTML/JS for understanding existing automated tests and writing your own.
 
 * [Implement Window.sessionStorage](https://github.com/servo/servo/wiki/Storage-student-project) (and shim Window.localStorage too) ([spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/webstorage.html#webstorage))
 * [Implement the WebSocket API](https://github.com/servo/servo/wiki/WebSocket-student-project) and demonstrate a page communicating with a WebSocket server - [HTML spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/comms.html#network), [protocol](http://tools.ietf.org/html/rfc6455)
