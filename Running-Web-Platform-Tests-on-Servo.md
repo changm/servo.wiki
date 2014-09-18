@@ -1,1 +1,1 @@
-See the [documentation for the web platform tests in the tree](https://github.com/servo/servo/blob/master/src/test/wpt/README.md).
+See the [documentation for the web platform tests in the tree](https://github.com/servo/servo/blob/master/tests/wpt/README.md).
