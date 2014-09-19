@@ -1,5 +1,7 @@
 # Integrate an XML parser
 
+Background information: An important part of loading web pages is the process of turning HTML source into a DOM. We have parsers that do that in Servo already, but the ability to turn XHTML (based on XML) into a DOM is missing. We need a parser that can read XML and build a tree of DOM nodes out of it in the same manner that the current HTML parser does; using it as a model for the new parser is encouraged. 
+
 * Make [RustyXML](https://github.com/Florob/RustyXML) a [dependency of the script crate](http://mxr.mozilla.org/servo/source/components/script/Cargo.toml)
 * Create a Parser trait has a parse_chunk method
 * Create an HTMLParser struct that contains the hubbub-related data in parse_html (such as the TreeHandler), and have it impl the Parser trait
