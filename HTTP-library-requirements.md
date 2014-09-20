@@ -1,0 +1,6 @@
+Servo has some unique requirements when it comes to interacting with the networking stack.
+
+* Raw byte access to HTTP header content
+  * for reasons?
+* Raw access to the original socket for WebSockets - the initial connection is an HTTP request to the server with the `Upgrade` field present, and subsequent non-HTTP communication on the same socket proceeds after the server's response is received
+* Must be as liberal as possible in accepting data, because the real world is dumb
