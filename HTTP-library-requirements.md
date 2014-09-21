@@ -10,6 +10,10 @@ Servo has some unique requirements when it comes to interacting with the network
 * Ability to easily tie end-to-end state to an HTTP request/response + redirects (e.g. for implementing content security policy).
 * Ability to cancel HTTP transactions.
 * Request prioritization, including for requests that have already been made (e.g. by throttling on the TCP level and so forth; talk to Patrick McManus about the work he's done on Necko to support this sort of thing).
+* Request introspection
+  * needed to support APIs like ServiceWorker, which intercept requests before they are initiated
+* Synthesizing responses
+  * needed for ServiceWorker, which allows content JS to replace an intercepted request with an arbitrary synthesized response
 * Upload/download progress notifications.
 * Proxy support?  Unclear where this should happen.
 * Sufficient API surface for timing information to implement performance/resource timing APIs.
