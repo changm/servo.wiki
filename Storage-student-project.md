@@ -1,8 +1,8 @@
 # Implement Window.sessionStorage and Window.localStorage
 
-Background information: Persistent storage on the web is used by many services such as the popular Disqus commenting interface. Implementing this important specification in Servo will allow stateful web applications to run, and will help expose any architectural problems that Servo's radical design may cause.
+**Background information**: Persistent storage on the web is used by many services such as the popular Disqus commenting interface. Implementing this important specification in Servo will allow stateful web applications to run, and will help expose any architectural problems that Servo's radical design may cause.
 
-Initial step: build Servo, add a new WebIDL interface (Storage) along with a Rust implementation of the interface, and make it build successfully again
+**Initial step**: build Servo, add a new WebIDL interface (Storage) along with a Rust implementation of the interface, and make it build successfully again
 
 * [Create and stub](https://github.com/servo/servo/wiki/Adding-a-new-WebIDL-binding) the Storage WebIDL interface defined in the spec
 * Create and stub the WindowSessionStorage WebIDL interface defined in the spec, making it return a Storage instance
