@@ -37,7 +37,7 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
    * Pointer/touch
    * Support for xvfb for headless
    * Change to EFL or SDL from GLFW & GLUT
-   * ServiceWorker
+   * DOM workers
    * JS Interpreter
    * "wikipedia works"?
 
