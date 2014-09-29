@@ -2,7 +2,7 @@
 
 **Background information**: Form controls (e.g. checkboxes, text inputs, radio buttons, etc.) are a significant source of complexity in many web engines. Servo is interesting in exploring alternate ways of implementing them that are easier to maintain and implement than writing native Rust code. This project requires exploring the limitations of [WebComponents](http://webcomponents.org/) as a platform for re-implementing the common HTML form controls using standard HTML elements, CSS, and JavaScript. No Rust code is required, and this work will be performed in feature-complete browsers like Firefox and Chrome.
 
-**Initial step**: Set up a web development environment, including the [Polymer](https://www.polymer-project.org/) library, and demonstrate a simple `servo-checkbox` element that is functionally identical to a regular checkbox input (it can simply contain a regular HTML input element for this initial step).
+**Initial step**: Set up a web development environment, including the [Polymer](https://www.polymer-project.org/) library, and demonstrate a simple `servo-checkbox` element that is functionally identical to a regular checkbox input (it can simply contain a regular HTML input element for this initial step). It is highly recommended to take some time to learn about [WebComponents](http://webcomponents.org/), for which the Polymer library is a [polyfill](http://en.wikipedia.org/wiki/Polyfill).
 
 * In the `servo-checkbox` element, replicate the simple behaviour of a regular checkbox without using a native form control. Display some kind of visual indication of checked/unchecked state, support toggling via clicks.
 * Create a `servo-radio` element, replicate the simple behaviour of a regular radio button.
