@@ -9,4 +9,4 @@ For any project, if you are encountering general language-related problems (e.g.
 * Implement proper [JS error reporting](https://github.com/servo/servo/issues/3311)
 * [Evaluate replacing C image and font libraries](https://github.com/servo/servo/wiki/Replace-C-libraries-student-project) with modern Rust equivalents
 * Implement [MIME sniffing](https://github.com/servo/servo/issues/3144) - [spec](http://mimesniff.spec.whatwg.org/)
-* Prototype a JavaScript implementation of HTML form controls (details forthcoming) - [spec](https://html.spec.whatwg.org/multipage/forms.html#the-input-element)
+* Prototype a [JavaScript implementation](Prototype-JS-form-controls-student-project) of HTML form controls - [spec](https://html.spec.whatwg.org/multipage/forms.html#the-input-element), [base library to use](https://www.polymer-project.org/)
