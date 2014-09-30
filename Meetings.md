@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Meeting-2014-09-29]] (CI; DOM binding safety; SpiderMonkey upgrade; test harness improvements; dogfooding; security; workweek; incremental reflow)
 * [[Meeting-2014-09-22]] (workweek; CI infra; new HTTP library; libgreen removal; html5ever; cargo issues; pointer issues; rust hi-pri issues)
 * [[Meeting-2014-09-15]] (Static suite issues; Rust upgrade; Selector bloom filter; Table layout & specs; COW DOM research; Rust inheritance)
 * [[Meeting-2014-09-08]] (cargo; script compilation memory usage; blocking issues; android; sharegl; busy-waiting)
