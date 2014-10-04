@@ -77,12 +77,11 @@ The pipeline consists of three main tasks:
 
 Two complex data structures are involved in multi-task communication in this pipeline: the _DOM_ and the _display list_. The DOM is communicated from content to layout and the display list from layout to the renderer. Figuring out an efficient and type-safe way to represent, share, and/or transmit these two structures is one of the major challenges for the project.
 
-### The copy-on-write DOM
+### The nwrite DOM
 
-Servo's [DOM] is a tree with versioned nodes that may be shared between a single writer and many readers. The DOM uses a [copy-on-write] strategy to allow the writer to modify the DOM in parallel with readers. The writer is always the content task and the readers are always layout tasks or subtasks thereof.
+Servo's [DOM] is a tree with versioned nodes that may be shared between a single writer and many readers. The DOM uses a copy-on-write strategy to allow the writer to modify the DOM in parallel with readers. The writer is always the content task and the readers are always layout tasks or subtasks thereof.
 
 [DOM]: https://github.com/mozilla/servo/blob/master/components/script/dom/node.rs
-[copy-on-write]: https://github.com/mozilla/servo/blob/master/src/servo/dom/cow.rs
 
 DOM nodes are Rust values whose lifetimes are managed by the JavaScript garbage collector. JavaScript accesses DOM nodes directly—there is no XPCOM or similar infrastructure.
 
