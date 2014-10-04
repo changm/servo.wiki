@@ -2,7 +2,6 @@
 * [[Meetings]] - notes, minutes, etc.  
 * [[Roadmap]] - work in progress and milestones
 * [[Research]] - open questions
-* [Submodule descriptions](https://github.com/mozilla/servo/blob/master/src/README.md)
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
 * [Contributing](https://github.com/mozilla/servo/blob/master/CONTRIBUTING.md)
 * [[Debugging]]
