@@ -22,24 +22,13 @@ Script task:
 * Script task notifies devtools task of each new global created (need bidirectional communication)
 * Constellation creates new actor for each global, removes actor when global disappears
 
-# Implementation plan
-
-### M1: Evaluating JS in the page global scope
-
-* Make tab actors store a channel to communicate with the corresponding script task, along with a pipeline ID
-* Make the script task evaluate an arbitrary JS string in the environment of the global corresponding with the pipeline ID
-* Add a hashmap to the script task that stores `jsval` values mapped by a string provided by the devtools server - store the result of the JS execution in this map, add appropriate rooting hooks to traverse the hashmap (may require SM upgrade?)
-* Implement Grip concept in devtools crate, add message to unpin JS values and send it when grip actors die
-
-### M2: Investigating layout properties of DOM nodes
-
-* ???
-
 ### Miscellaneous, useful projects
 
 * [EASY] Make devtools server port configurable (turn --devtools boolean arg into one that takes a string)
 * Report live JS errors/console messages to remote console
 * Report cached JS errors/console messages to remote console
+* Report live CSS errors to remote console
+* Report cached CSS errors to remote console
 * Create new, exciting tools outside of the standard set - [simple power monitor example](https://gist.github.com/jdm/873de0d028f5acf9bcc5)
 
 # Useful links
