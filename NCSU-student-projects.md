@@ -4,9 +4,5 @@ For any project, if you are encountering general language-related problems (e.g.
 
 * [Implement Window.sessionStorage](https://github.com/servo/servo/wiki/Storage-student-project) (and shim Window.localStorage too) ([spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/webstorage.html#webstorage))
 * [Implement the WebSocket API](https://github.com/servo/servo/wiki/WebSocket-student-project) and demonstrate a page communicating with a WebSocket server - [HTML spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/comms.html#network), [protocol](http://tools.ietf.org/html/rfc6455)
-* [Integrate an XML parser](https://github.com/servo/servo/wiki/XML-parser-student-project) into Servo to allow viewing XHTML files (such as the ones in the web-platform-tests test collection) - [XML parsing spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/xhtml.html#parsing-xhtml-documents)
-* [Expand the coverage](https://github.com/servo/servo/wiki/Developer-tools-student-project) of the [developer tools](https://github.com/servo/servo/tree/master/components/devtools) for inspecting web content in Servo remotely from a Firefox browser - requires the ability to read [JavaScript code in Firefox](http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/)
-* Implement proper [JS error reporting](https://github.com/servo/servo/issues/3311)
 * [Evaluate replacing C image and font libraries](https://github.com/servo/servo/wiki/Replace-C-libraries-student-project) with modern Rust equivalents
 * Implement [MIME sniffing](https://github.com/servo/servo/issues/3144) - [spec](http://mimesniff.spec.whatwg.org/)
-* Prototype a [JavaScript implementation](Prototype-JS-form-controls-student-project) of HTML form controls - [spec](https://html.spec.whatwg.org/multipage/forms.html#the-input-element), [base library to use](https://www.polymer-project.org/)
