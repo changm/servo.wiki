@@ -6,3 +6,4 @@ For any project, if you are encountering general language-related problems (e.g.
 * [Implement the WebSocket API](https://github.com/servo/servo/wiki/WebSocket-student-project) and demonstrate a page communicating with a WebSocket server - [HTML spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/comms.html#network), [protocol](http://tools.ietf.org/html/rfc6455)
 * [Evaluate replacing C image and font libraries](https://github.com/servo/servo/wiki/Replace-C-libraries-student-project) with modern Rust equivalents
 * Implement [MIME sniffing](https://github.com/servo/servo/issues/3144) - [spec](http://mimesniff.spec.whatwg.org/)
+* [Integrate an XML parser](https://github.com/servo/servo/wiki/XML-parser-student-project) into Servo to allow viewing XHTML files (such as the ones in the web-platform-tests test collection) - [XML parsing spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/xhtml.html#parsing-xhtml-documents)
