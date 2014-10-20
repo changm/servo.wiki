@@ -1,13 +1,14 @@
-Servo has a test suite which runs on every reviewed pull request, via [bors-servo](https://github.com/bors-servo) and the [buildbot](http://servo-buildbot.pub.build.mozilla.org/).
+Servo has a test suite which runs on every reviewed pull request, via [bors-servo](https://github.com/bors-servo) and the [buildbot](http://servo-buildbot.pub.build.mozilla.org/). It uses Mozilla's Mach system to run the tests.
 
-You can run the test suite yourself through these `make` targets:
+You can run the test suite yourself through these `./mach` commands:
 
-* `make check-content`: Loads the pages from `src/test/html/content/` inside headless Servo instances.  These contain JavaScript to exercise various parts of our DOM implementation and its JavaScript bindings.
-* `make check-ref`: Renders pages from `src/test/ref/` to image files using CPU and then GPU rendering.  These come in pairs which use different HTML/CSS that should render identically.  The test harness will compare the image files to make sure they match.
-* `make check-ref-cpu`: The same as `make check-ref`, but only using the CPU.
-* `make check-ref-gpu`: The same as `make check-ref`, but only using the GPU.
-* `make check-wpt`: Runs the [web platform tests](https://github.com/w3c/web-platform-tests) on Servo. [More information](https://github.com/mozilla/servo/wiki/Running-Web-Platform-Tests-on-Servo)
-* `make check`: Runs unit tests (functions tagged with `#[test]`) inside Servo and its dependencies.  May also run ref or content tests depending on your platform.
+* `./mach test`: Runs all the Servo tests. 
+* `./mach test-content`: Loads the pages from `src/test/html/content/` inside headless Servo instances.  These contain JavaScript to exercise various parts of our DOM implementation and its JavaScript bindings.
+* `./mach test-ref`: Renders pages from `src/test/ref/` to image files using CPU and then GPU rendering.  These come in pairs which use different HTML/CSS that should render identically.  The test harness will compare the image files to make sure they match.
+* `./mach test-ref --kind cpu`: The same as `./mach test-ref`, but only using the CPU.
+* `./mach test-ref --kind gpu`: The same as `./mach test-ref`, but only using the GPU.
+* `./mach test-unit`: Runs unit tests (functions tagged with `#[test]`) inside Servo and its dependencies.  May also run ref or content tests depending on your platform.
+* `./mach test-wpt`: Runs the [web platform tests](https://github.com/w3c/web-platform-tests) on Servo. [More information](https://github.com/mozilla/servo/wiki/Running-Web-Platform-Tests-on-Servo)
 
 ## Reftests
 
