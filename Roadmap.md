@@ -51,6 +51,17 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
    * High quality mobile
    * Nightlies 
 
+## Q1 2015
+   * Get embedding story into shape
+   * Explore UI toolkit product
+   * Experiment with chrome (ie, reuse Android chrome)
+   * Incrementalize everything
+
+## Q2 2015
+   * Create dynamic test suite
+   * Add high impact platform features
+   * Add a Rust component to Gecko
+
 ## Potential future work
 
    * canvas
