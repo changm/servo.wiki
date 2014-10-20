@@ -52,10 +52,12 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
    * Nightlies 
 
 ## Q1 2015
+
    * Get embedding story into shape
    * Explore using Servo as a UI toolkit
    * Experiment with chrome (ie, reuse Android chrome)
    * Incrementalize everything
+   * Get the browser "safe enough" to use for basic browsing scenarios
 
 ## Q2 2015
    * Create dynamic test suite
