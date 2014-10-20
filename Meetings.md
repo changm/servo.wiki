@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Meeting-2014-10-20]] (work week agenda; intermittent failure troubles; inversion of control; sync script loading; document load tracking)
 * [[Meeting-2014-10-13]] (meetup speakers; test flakiness; html5ever; incremental reflow; work week)
 * [[Meeting-2014-10-06]] (SM review, html5ever review, Cargo, build stuff, text input review)
 * [[Meeting-2014-09-29]] (CI; DOM binding safety; SpiderMonkey upgrade; test harness improvements; dogfooding; security; workweek; incremental reflow)
