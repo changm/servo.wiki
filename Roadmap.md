@@ -53,7 +53,7 @@ This roadmap outlines our 2014 planning and highlights both the rough goals for 
 
 ## Q1 2015
    * Get embedding story into shape
-   * Explore UI toolkit product
+   * Explore using Servo as a UI toolkit
    * Experiment with chrome (ie, reuse Android chrome)
    * Incrementalize everything
 
