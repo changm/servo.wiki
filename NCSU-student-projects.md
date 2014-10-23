@@ -8,3 +8,4 @@ For any project, if you are encountering general language-related problems (e.g.
 * Implement [MIME sniffing](https://github.com/servo/servo/issues/3144) - [spec](http://mimesniff.spec.whatwg.org/)
 * [Integrate an XML parser](https://github.com/servo/servo/wiki/XML-parser-student-project) into Servo to allow viewing XHTML files (such as the ones in the web-platform-tests test collection) - [XML parsing spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/xhtml.html#parsing-xhtml-documents)
 * [Expand the coverage](https://github.com/servo/servo/wiki/Developer-tools-student-project) of the [developer tools](https://github.com/servo/servo/tree/master/components/devtools) for inspecting web content in Servo remotely from a Firefox browser - requires the ability to read [JavaScript code in Firefox](http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/)
+* Implement proper [JS error reporting](https://github.com/servo/servo/issues/3311)
