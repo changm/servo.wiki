@@ -10,7 +10,7 @@ In 2015, we have two high-level goals for Servo:
 
 This roadmap outlines our 2014/2015 planning and highlights both the rough goals for each quarter as well as some of the biggest feature items we hope work with our partners and the community to deliver in those quarters. It does not go into too many details, infrastructure work, product plans, etc.
 
-## Q313 goal: feature growth & architecture tests
+## Q3 2014 goal: feature growth & architecture tests
    * Vertical text
    * Browser shell
    * CSS - many features, per CSS tests
@@ -24,7 +24,7 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
    * JS Interpreter
    * "wikipedia works"?
 
-## Q413 goal: dogfoodable
+## Q4 2014 goal: dogfoodable
 
    * Pagination
    * Forms
@@ -34,7 +34,7 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
    * High quality mobile
    * Nightlies 
 
-## Q115
+## Q1 2015
 
    * Get embedding story into shape
    * Explore using Servo as a UI toolkit
@@ -42,7 +42,7 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
    * Incrementalize everything
    * Get the browser "safe enough" to use for basic browsing scenarios
 
-## Q215
+## Q2 2015
 
    * Create dynamic test suite
    * Add high impact platform features
