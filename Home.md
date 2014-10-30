@@ -18,7 +18,6 @@
 * [[Priority of CSS Properties]]
 * [[DOM documentation]]
 * [[Compositor Layer Design]]
-* [[Acid test features]]
 * [[Incremental flow tree construction]]
 * [[Layout Overview]]
 * [[Student projects]]
