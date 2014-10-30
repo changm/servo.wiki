@@ -28,6 +28,11 @@ Install the Debian packages below.
 sudo apt-get install curl ia32-libs
 ```
 
+On Ubuntu you may need to do:
+```
+sudo apt-get install curl libc6:i386
+```
+
 Or the OSX packages:
 ```
 brew install nspr
