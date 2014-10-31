@@ -32,7 +32,8 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
    * Caching
    * New graphics pipeline
    * High quality mobile
-   * Nightlies 
+   * Nightlies
+   * Per-tile display lists (#3852)
 
 ## Q1 2015
 
