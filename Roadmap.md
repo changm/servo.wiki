@@ -39,7 +39,7 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
 
    * Get embedding story into shape
    * Explore using Servo as a UI toolkit
-   * Experiment with chrome (i.e., reuse Android chrome)
+   * Android Wikipedia browser (using CEF, glutin) (mbrubeck)
    * Incrementalize everything
    * Get the browser "safe enough" to use for basic browsing scenarios
 
@@ -64,3 +64,4 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
    * bookmarks
    * history
    * cookies
+   * Experiment with chrome (i.e., reuse Android chrome)
