@@ -3,9 +3,10 @@
 DOM objects have special lifetime requirements due to their interactions with the JavaScript engine, which requires us to use smart pointers to encapsulate them. That may sound complicated, but it's actually straightforward in practice:
 
 * all DOM types must contain `JS<T>` for fields that are DOM types (eg. `parent_node: Option<JS<Node>>`)
+* all DOM types should use `DOMRefCell` and internal mutability for mutable fields rather than `&mut` references
 * all WebIDL methods for a DOM type Foo must be declared in a public `FooMethods` trait and implemented on the `JSRef<'a, Foo>` smart pointer
 * all non-WebIDL methods for a DOM type Foo must be declared in other traits (eg. `FooHelpers` and `PrivateFooHelpers` to separate public and private methods) and implemented on the `JSRef<'a, Foo>` smart pointer
-* all DOM type arguments to any function must be `&JSRef<T>` or `&mut JSRef<T>`
+* all DOM type arguments to any function should be `JSRef<T>`, unless it is part of the implementation of a  trait that requires `&JSRef<T>` or `&mut JSRef<T>`
 * all functions that return DOM type values must return `Temporary<T>`
 
 ### How do I obtain a `JSRef<T>` value?
@@ -14,9 +15,7 @@ DOM objects have special lifetime requirements due to their interactions with th
 
 ```rust
 let window = self.window.root();
-takes_a_window(&*window);
-let mut document = window.Document().root();
-modifies_a_document(&mut *document);
+takes_a_window(*window);
 ```
 
 ### If I have a `JSRef<Node>`, how do I access a property on `Node`?
@@ -24,12 +23,8 @@ modifies_a_document(&mut *document);
 `JSRef<T>` values are safe references to DOM values, and will automatically dereference to the underlying Rust value.
 
 ```rust
-fn do_something(node: &JSRef<Node>) {
+fn do_something(node: JSRef<Node>) {
   node.parent_node.root().map(|parent| ...);
-}
-
-fn do_some_mutation(node: &mut JSRef<Node>) {
-  node.something = Some(5);
 }
 ```
 
@@ -60,11 +55,11 @@ self.window.assign(iframe.GetContentWindow());
 
 ### How can I perform casts up and down a DOM hierarchy?
 
-Let's say you have a `&JSRef<Element>` type. `Node` is a parent type of `Element`, and `HTMLTitleElement` is a derived class of Element. Therefore, we can do the following:
+Let's say you have a `JSRef<Element>` type. `Node` is a parent type of `Element`, and `HTMLTitleElement` is a derived class of Element. Therefore, we can do the following:
 
 ```rust
-let base: &JSRef<Node> = NodeCast::from_ref(element);
-let derived: Option<&JSRef<HTMLTitleElement>> = HTMLTitleElementCast::to_ref(element);
+let base: JSRef<Node> = NodeCast::from_ref(element);
+let derived: Option<JSRef<HTMLTitleElement>> = HTMLTitleElementCast::to_ref(element);
 ```
 
-Downcasting is a fallible operation, so you need to unwrap the resulting value (and risk failure) or pattern match against `Some`. There are also `from_mut_ref` and `to_mut_ref` methods, along with `from_unrooted` (which takes a Temporary argument for historical reasons).
+Downcasting is a fallible operation, so you need to unwrap the resulting value (and risk failure) or pattern match against `Some`. There is also a `from_unrooted` method, which takes a `Temporary` argument for historical reasons.
