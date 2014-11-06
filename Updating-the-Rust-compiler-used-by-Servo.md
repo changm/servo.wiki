@@ -16,16 +16,16 @@ To create a new cached Rust compiler:
 
 1. Build with cross-compilation enabled. Linux:
     ```
-    ./configure  --target=arm-linux-androideabi --android-cross-path=/home/larsberg/ndk-standalone && make clean ; make -j4 rustc-stage2 && make dist
+    ./configure --host=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu --target=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,arm-linux-androideabi --android-cross-path=/home/larsberg/ndk-standalone && make clean ; make -j4 rustc-stage2 && make dist
     ```
 OSX:
     ```
-    ./configure --target=arm-linux-androideabi --android-cross-path=/Users/larsberg/ndk-standalone/ && make clean ; make -j4 rustc-stage2 && make dist
+    ./configure --target=x86_64-apple-darwin,i686-apple-darwin,arm-linux-androideabi --android-cross-path=/Users/larsberg/ndk-standalone/ && make clean ; make -j4 rustc-stage2 && make dist
     ```
 
 1. Upload the binary produced to the s3 bucket:
     ```
-    s3cmd put dist/rust-* s3://servo-rust/b3a732a3eab60862068b1006973de5924bcda9e2/
+    s3cmd put dist/rust-* s3://servo-rust/0935beba717bf6d3b54ad1b2eace359dea5dfca0/
     ```
 
 # Updating the Rust compiler version used in Servo
