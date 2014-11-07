@@ -15,6 +15,7 @@ Servo has some unique requirements when it comes to interacting with the network
 * Synthesizing responses
   * needed for ServiceWorker, which allows content JS to replace an intercepted request with an arbitrary synthesized response
 * Upload/download progress notifications.
+  * Ability to query for exact progress of an upload, not just chunk-wise.
 * Proxy support?  Unclear where this should happen.
 * Sufficient API surface for timing information to implement performance/resource timing APIs.
 * Ability to deliver response data on a thread other than the one that started the request.
