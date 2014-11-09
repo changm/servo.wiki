@@ -18,7 +18,7 @@ Example command to setup standalone Android tool chain:
 Set the following environment variables while building.  (You may want to export them from a configuration file like `.bashrc`.)
 ```sh
 ANDROID_SDK=/path/to/sdk
-ANDROID_NDK=/path/to/sdk
+ANDROID_NDK=/path/to/ndk
 ANDROID_TOOLCHAIN=/path/to/toolchain
 PATH=$PATH:$ANDROID_TOOLCHAIN/bin # add the toolchain to your $PATH
 ```
