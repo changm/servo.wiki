@@ -16,7 +16,7 @@ To create a new cached Rust compiler:
 
 1. Build with cross-compilation enabled. Linux:
     ```
-    ./configure --host=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu --target=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,arm-linux-androideabi --android-cross-path=/home/larsberg/ndk-standalone && make clean ; make -j4 rustc-stage2 && make dist
+    ./configure --host=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu --target=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,arm-linux-androideabi --android-cross-path=/home/larsberg/ndk-standalone --enable-llvm-static-stdcpp && make clean ; make -j4 rustc-stage2 && make dist
     ```
 OSX:
     ```
