@@ -3,7 +3,7 @@
 - fabrice: Not sure if you need some overview of how b2g works.
 - jack: Yes.
 - fabrice: It's simple. We use android's basic layers and kernel and a few daemons. Anything you see about Gonk is this small layer that we get from Android. On top of that, we have Gecko. And Gecko has some glue to Gonk, since we have different versions with ICS and newer editions of Android. So the glue changes when those interfaces change. On top of Gonk, we have Gaia that is all the UI on the device. It's all HTML/CSS, including for the Chrome. So Gaia has a special mode for the system app, which provides window management. If you need to display an alert window or other crazy stuff, Gaia has hooks for that. The tricky part of this is that there are some B2G specific Gecko code and some of it is in the Gaia system app. We could not get all the parts of the Gaia embedding into Gaia itself. One important thing in Gaia that we use is special iframes. There is one iframe for the system, and when you open a new window, it's a new iframe. When you open such an iframe (mozbrowser), it gives you special APIs like loadStart, loadEnd, etc.
-- dherman: How big is the surface of non-standard attentions?
+- dherman: How big is the surface of non-standard additions?
 - fabrice: mozbrowser is not too big. In Gaia, it's huge.
 - mbrubeck: Hardware, bluetooth...
 - fabrice: The telephony parts are crazy.
