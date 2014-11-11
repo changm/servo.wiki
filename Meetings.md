@@ -7,6 +7,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 ## Meetings
 
 * [[Meeting-2014-11-10]] (Portland; work week action items; CSS feature tracking; CSSOM supported properties)
+* [[Workweek-android-arm]]
 * [[Workweek-rasterization]]
 * [[Workweek-graphics-toolkit]]
 * [[Meeting-2014-10-27]] (Work week planning, acid2, string interning perf gains, glutin, split builds)
