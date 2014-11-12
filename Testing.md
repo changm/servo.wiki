@@ -14,18 +14,47 @@ You can run the test suite yourself through these `./mach` commands:
 
 Reftests should ideally avoid using simple image baselines, but should attempt to actually render a page in two different manners, in order to avoid platform-specific rendering issues. There are more guidelines from Gecko (which we based ours on) on the [devnet page](https://developer.mozilla.org/en-US/docs/Creating_reftest-based_unit_tests).
 
-The list of reftests is [`src/test/ref/basic.list`](https://github.com/mozilla/servo/blob/master/src/test/ref/basic.list).  Aside from a few commented-out lines, this file gives pairs of HTML files (within [`src/test/ref/`](https://github.com/mozilla/servo/tree/master/src/test/ref)) which are supposed to render exactly the same, pixel for pixel.  For example we check ([`font_size_em.html`](https://github.com/mozilla/servo/blob/master/src/test/ref/font_size_em.html), [`font_size_em_ref.html`](https://github.com/mozilla/servo/blob/master/src/test/ref/font_size_em_ref.html))
+The list of reftests is [`tests/ref/basic.list`](https://github.com/servo/servo/blob/master/tests/ref/basic.list). Aside from a few commented-out lines, this file gives pairs of HTML files (within [`tests/ref/`](https://github.com/servo/servo/blob/master/tests/ref/)) which are supposed to render exactly the same, pixel for pixel.  
+
+For example we check ([`font_size.html`](https://github.com/servo/servo/blob/master/tests/ref/font_size.html), [`font_size_ref.html`](https://github.com/servo/servo/blob/master/tests/ref/font_size_ref.html))
  that
 
-~~~ .css
-body { font-size: 20px; }
-p { font-size: 2em; }
+~~~ .html
+<!DOCTYPE html>
+<title>font-size (issues #1435, #3417)</title>
+<body style="font-size: 20px">
+<p style="font-size: 24pt">24pt is 32px.
+<p style="font-size: 2em">2em is 40px.
+<p style="font-size: 200%">200% is 40px.
+<p style="font-size: smaller">smaller is 17px.
+<p style="font-size: larger">larger is 24px.
+<p style="font-size: xx-small">xx-small is 9.6px.
+<p style="font-size: x-small">x-small is 12px.
+<p style="font-size: small">small is 14.2222…px.
+<p style="font-size: medium">medium is 16px.
+<p style="font-size: large">large is 19.2px.
+<p style="font-size: x-large">x-large is 24px.
+<p style="font-size: xx-large">xx-large is 32px.
 ~~~
 
 is the same as
 
-~~~ .css
-p { font-size: 40px; }
+~~~ .html
+<!DOCTYPE html>
+<title>font-size (issues #1435, #3417)</title>
+<body>
+<p style="font-size: 32px">24pt is 32px.
+<p style="font-size: 40px">2em is 40px.
+<p style="font-size: 40px">200% is 40px.
+<p style="font-size: 17px">smaller is 17px.
+<p style="font-size: 24px">larger is 24px.
+<p style="font-size: 9.6px">xx-small is 9.6px.
+<p style="font-size: 12px">x-small is 12px.
+<p style="font-size: 14.2222222222222222222222222222px">small is 14.2222…px.
+<p style="font-size: 16px">medium is 16px.
+<p style="font-size: 19.2px">large is 19.2px.
+<p style="font-size: 24px">x-large is 24px.
+<p style="font-size: 32px">xx-large is 32px.
 ~~~
 
 `!=` assertions are also supported.
