@@ -14,9 +14,9 @@ To create a new cached Rust compiler:
     git checkout 0935beba717bf6d3b54ad1b2eace359dea5dfca0
     ```
 
-1. Build with cross-compilation enabled. Linux:
+1. Build with cross-compilation enabled. Linux (MUST have GLIBC version 2.17 installed locally!):
     ```
-    ./configure --host=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu --target=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,arm-linux-androideabi --android-cross-path=/home/larsberg/ndk-standalone --enable-llvm-static-stdcpp && make clean ; make -j4 rustc-stage2 && make dist
+    ./configure --host=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu --target=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu,arm-linux-androideabi --android-cross-path=/home/larsberg/ndk-standalone && make clean ; make -j4 rustc-stage2 && make dist
     ```
 OSX:
     ```
