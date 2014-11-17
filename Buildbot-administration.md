@@ -1,3 +1,7 @@
+## Salt
+
+We use SaltStack to configure our build master and the slaves. The sources are at: https://github.com/servo/saltfs/
+
 ## Bors
 
 Bors is the service that watches our PRs for approvals and shephards them into the buildbot queue. Its sources are at: https://github.com/servo/bors
@@ -10,8 +14,16 @@ It runs as a cron job.
 
 Their status can be viewed at: http://build.servo.org/buildslaves
 
+If you need access, create a PR against https://github.com/servo/saltfs/, including your account and SSH pubkey in the common.sls file. To access the machines, log in as `root` on Linux or `Administrator` on OSX; there are no individual accounts on slaves. If you need to test something (e.g., a reftest failure) make sure to `su - servo` to simulate the space.
 
-Log in as `root` or `servobld`; there are no individual accounts on slaves.
+### IP addresses
+- servo-mac1: 208.52.161.130
+- servo-mac2: 208.52.161.128
+- servo-master: 96.126.125.232
+- servo-linux1: 66.228.48.56
+- servo-linux-android1: 72.14.176.110
+
+Linux builders are Linode 8GB machines, with 8GB of RAM and 6 cores. The OSX builders are MacStadium quad core mac minis with 8GB of RAM.
 
 # Setting up a new build slave
 
