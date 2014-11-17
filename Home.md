@@ -24,6 +24,7 @@
 
 Random notes
 
+* [[Governance]]
 * [[Github challenges]]
 
 Understanding how Web Browsers work
