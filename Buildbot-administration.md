@@ -1,27 +1,63 @@
 ## Bors
 
-Bors is the service that watches our PRs for approvals and shephards them into the buildbot queue. Its sources are at: https://github.com/graydon/bors
+Bors is the service that watches our PRs for approvals and shephards them into the buildbot queue. Its sources are at: https://github.com/servo/bors
 
 It runs as a cron job.
 
 ## Buildbot master
 
-Buildbot is the automated system that notices when bors has marked a PR for testing and merge. Its server is: `buildbot-master-servo-01.srv.servo.releng.use1.mozilla.com` (note: requires Mozilla VPN access).
-The buildbot sources are in `/builds/buildbot/servo1`. 
-After you `sudo su - servobld`, usually `make reconfig` or `make restart` is a good first step (the latter will interrupt running builds though).
-
-Sometimes the git polling processes can get wedged, which shows up in the buildbot log as a sudden lack of git-related information; this can be resolved by killing the long-running git processes that are visible on the master.
-
 ## Build slaves
 
-Their status can be viewed at: http://servo-buildbot.pub.build.mozilla.org/buildslaves
+Their status can be viewed at: http://build.servo.org/buildslaves
 
-Note that only the Macs are dedicated machines (e.g. `servo-lion-r5-001.build.servo.releng.scl3.mozilla.com`). The Linux machines are hosted on AWS and are only spun up when a build is being requested (e.g. `servo-linux64-ec2-002.build.servo.releng.use1.mozilla.com`). They are also subject to demand, as if our current bid price is lower than the going rate, it may be some time before we are allocated a machine.
-
-To figure out a slave hostname, view any build log and find the HOSTNAME environment variable at the top. The cloned source resides in `/builds/slave/{linux,mac}/build/`, and the actual build resides in the `objdir` subdirectory.
 
 Log in as `root` or `servobld`; there are no individual accounts on slaves.
 
-## Handling a build failure related to a Rust upgrade
+# Setting up a new build slave
 
-If there is a failure related to Makefile.backup, which can happen after Rust upgrades on the first time a builder spins up, you can `cd /builds/slave/linux/build/objdir && rm -rf *`. Also, make sure that /builds/slave/linux/build/rust doesn't exist (the backup rust).
+## Linux
+
+```
+add-apt-repository -y ppa:saltstack/salt
+apt-get update
+if on master machine: apt-get install salt-master
+apt-get install salt-minion
+echo '96.126.125.232 salt' >> /etc/hosts
+edit /etc/salt/minon_id to have the name of the machine (e.g., servo-linux1)
+service salt-minion restart
+```
+
+## OSX
+
+```
+install brew: 
+ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+install latest Xcode command line tools from https://developer.apple.com/downloads
+hdiutil attach command_line_tools_for_osx_mountain_lion_april_2014.dmg 
+sudo installer -pkg /Volumes/Command\ Line\ Tools\ \(Mountain\ Lion\)/Command\ Line\ Tools\ \(Mountain\ Lion\).mpkg -target /
+brew install git
+ echo export PATH='/usr/local/bin:$PATH' >> ~/.bash_profile
+logout and back in
+brew doctor (should say you are good to go)
+sudo easy_install -s /usr/bin pip
+brew install saltstack
+curl -O https://raw.githubusercontent.com/saltstack/salt/develop/pkg/darwin/com.saltstack.salt.minion.plist
+add     <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>HOME</key>
+        <string>/Users/administrator</string>
+    </dict>
+right after the Label section
+sudo salt-run launchd.write_launchd_plist salt-minion
+sudo cp com.saltstack.salt.minion.plist /Library/LaunchDaemons/
+sudo bash -c "echo '96.126.125.232 salt' >> /etc/hosts"
+edit /etc/salt/minion and set `id: servo-mac$N` where $N is the number of the slave
+sudo launchctl load -w /Library/LaunchDaemons/com.saltstack.salt.minion.plist
+install xcode 5.1.1 from developer.apple.com
+sudo xcodebuild -license (and agree)
+set screen resolution to 1280x960 or else reftests will fail randomly
+Create a standard user named 'Tom Servo', give him the same password as admin below, and log in. LEAVE LOGGED IN (else reftests will fail)
+
+```
