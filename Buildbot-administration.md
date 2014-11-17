@@ -103,3 +103,7 @@ credentials need to go into /srv/pillar/
 - buildbot/master/master.cfg should add another type of build, hooked up in all the same ways as e.g., "mac1"
 - salt servo-master state.highstate
 
+# Seekrits
+
+Secret passwords and account information are stored at the following, secured location:
+https://researchmanagers.etherpad.mozilla.org/servo-buildbot
