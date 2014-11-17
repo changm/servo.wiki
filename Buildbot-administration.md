@@ -10,9 +10,11 @@ It runs as a cron job.
 
 The queue of jobs can be seen at: http://build.servo.org/bors/bors.html
 
-## Build slaves
+## Builders
 
 Their status can be viewed at: http://build.servo.org/buildslaves
+
+Buildbot log files can be found on the individual machines at: /home/servo/buildbot/(master|slave)/twistd.log
 
 If you need access, create a PR against https://github.com/servo/saltfs/, including your account and SSH pubkey in the common.sls file. To access the machines, log in as `root` on Linux or `Administrator` on OSX; there are no individual accounts on slaves. If you need to test something (e.g., a reftest failure) make sure to `su - servo` to simulate the space.
 
