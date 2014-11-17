@@ -61,3 +61,30 @@ set screen resolution to 1280x960 or else reftests will fail randomly
 Create a standard user named 'Tom Servo', give him the same password as admin below, and log in. LEAVE LOGGED IN (else reftests will fail)
 
 ```
+
+## Enabling a build slave for the first time
+
+On master use `salt-key -L` to list pending minon keys. Then use `salt-key -a KEY` to accept new minion keys.
+
+Verify by logging in to the master and doing `salt '*' test.ping`. Should see results from all minons.
+
+## File configuration notes on servo-master
+
+```
+file_roots:
+  base:
+    - /srv/salt
+    
+pillar_roots:
+  base:
+    - /srv/pillar
+```
+
+credentials need to go into /srv/pillar/
+
+# Adding another build flavor
+
+- bors/bors.cfg needs to know about the build flavor (its string name from master.cfg below)
+- buildbot/master/master.cfg should add another type of build, hooked up in all the same ways as e.g., "mac1"
+- salt servo-master state.highstate
+
