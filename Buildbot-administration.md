@@ -8,7 +8,7 @@ Bors is the service that watches our PRs for approvals and shephards them into t
 
 It runs as a cron job.
 
-## Buildbot master
+The queue of jobs can be seen at: http://build.servo.org/bors/bors.html
 
 ## Build slaves
 
