@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Meeting-2014-11-17]] (Portland; Android; CEF; logo; libgreen; review tool problems)
 * [[Meeting-2014-11-10]] (Portland; work week action items; CSS feature tracking; CSSOM supported properties)
 * [[Workweek-script-crate]]
 * [[Workweek-alt-js]]
