@@ -5,7 +5,7 @@ Here are some videos, presentations, and other media that various contributors h
 ## About Servo
 
 * [Introduction to Servo](https://air.mozilla.org/an-introduction-to-servo/), 2014-11-04. A brownbag presentation at the Mozilla office by Lars Bergstrom.
-* [Bay Area Rust Meetup](https://air.mozilla.org/bay-area-rust-meetup-november-2014/), 2014-11-06.  Includes five presentations, including:
+* [Bay Area Rust Meetup](https://air.mozilla.org/bay-area-rust-meetup-november-2014/), 2014-11-06.  Includes five presentations:
   * Matt Brubeck - Let's build a browser engine! ([slides](http://limpet.net/mbrubeck/robinson-talk/), [more info](http://limpet.net/mbrubeck/2014/08/08/toy-layout-engine-1.html))
   * Keegan McAllister - The html5ever parser and Rust metaprogramming ([slides](http://kmcallister.github.io/talks/rust/2014-rust-macros/slides.html))
   * Patrick Walton - Parallelizing the browser from the ground up
