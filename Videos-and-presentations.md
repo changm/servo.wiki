@@ -6,14 +6,14 @@ Here are some videos, presentations, and other media that various contributors h
 
 * [Introduction to Servo](https://air.mozilla.org/an-introduction-to-servo/), 2014-11-04. A brownbag presentation at the Mozilla office by Lars Bergstrom.
 * [Bay Area Rust Meetup](https://air.mozilla.org/bay-area-rust-meetup-november-2014/), 2014-11-06.  Includes five presentations, including:
-** Matt Brubeck - Let's build a browser engine! ([slides](http://limpet.net/mbrubeck/robinson-talk/), [more info](http://limpet.net/mbrubeck/2014/08/08/toy-layout-engine-1.html))
-** Keegan McAllister - The html5ever parser and Rust metaprogramming ([slides](http://kmcallister.github.io/talks/rust/2014-rust-macros/slides.html))
-** Patrick Walton - Parallelizing the browser from the ground up
-** Eric Atkinson - Research on incremental layout
-** Josh Matthews - So you want to be a Servo wizard...
+  * Matt Brubeck - Let's build a browser engine! ([slides](http://limpet.net/mbrubeck/robinson-talk/), [more info](http://limpet.net/mbrubeck/2014/08/08/toy-layout-engine-1.html))
+  * Keegan McAllister - The html5ever parser and Rust metaprogramming ([slides](http://kmcallister.github.io/talks/rust/2014-rust-macros/slides.html))
+  * Patrick Walton - Parallelizing the browser from the ground up
+  * Eric Atkinson - Research on incremental layout
+  * Josh Matthews - So you want to be a Servo wizard...
 * [Servo: Parallelizing the Browser](http://www.joshmatthews.net/fosdemservo) - Josh Matthews' overview talk at FOSDEM 2014
-* [Introduction to Servo Project](https://vreplay.mozilla.com/replay/showRecordDetails.html?recId=439), 2013-05-28. This was an internal conference that was recorded.
 * LinuxCon US 2014 ([slides](http://www.lars.com/presentations/LinuxConUS2014.pdf))
+* [Introduction to Servo Project](https://vreplay.mozilla.com/replay/showRecordDetails.html?recId=439), 2013-05-28. This was an internal conference that was recorded.
 * [Architecting Servo: Pipelines and Parallelism](https://air.mozilla.org/2013-intern-kuehn/), 2013 This presentation by Tim Kuehn (Mozilla intern summer 2013) talks about his architecture for pipelines and how they changed to support iframes and more parallelism
 * [Servo: Designing and Implementing a Parallel Browser](http://www.infoq.com/presentations/servo-parallel-browser), 2013 - Jack Moffitt's talk from Strange Loop
 * [Servo: Parallelizing the Browser](http://www.joshmatthews.net/tpeservo/mozilla.html) - Josh Matthews' overview talk at Mozilla Taipei (fall 2013)
