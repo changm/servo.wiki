@@ -1,6 +1,6 @@
 # Governance
 
-Like most Research projects, we are not large enough to follow the full [Mozilla Module Owner](https://wiki.mozilla.org/Modules) guidelines. For questions of a similar scope about the project, please contact @larsbergstrom and @metajack; whomever is around will be happy to answer your question or take action, as required.
+Like most Research projects, we are not large enough to follow the full [Mozilla Module Owner](https://wiki.mozilla.org/Modules) guidelines. For questions about the project, please contact @larsbergstrom and @metajack; whomever is around will be happy to answer your question or take action, as required.
 
 # Commit access
 
