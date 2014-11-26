@@ -37,10 +37,9 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
 
 ## Q1 2015
 
-   * Get embedding story into shape
    * Explore using Servo as a UI toolkit
-   * Android Wikipedia browser (using CEF, glutin) (mbrubeck)
-   * Incrementalize everything
+   * Android browser and APK
+   * OSX and Linux/Wayland platform daily builds
    * Get the browser "safe enough" to use for basic browsing scenarios
 
 ## Q2 2015
