@@ -10,20 +10,6 @@ In 2015, we have two high-level goals for Servo:
 
 This roadmap outlines our 2014/2015 planning and highlights both the rough goals for each quarter as well as some of the biggest feature items we hope work with our partners and the community to deliver in those quarters. It does not go into too many details, infrastructure work, product plans, etc.
 
-## Q3 2014 goal: feature growth & architecture tests
-   * Vertical text
-   * Browser shell
-   * CSS - many features, per CSS tests
-   * Dev tools
-   * DOM - many features, per web platform tests
-   * TLS/SSL
-   * Pointer/touch
-   * Support for xvfb for headless
-   * Change to EFL or SDL from GLFW & GLUT
-   * DOM workers
-   * JS Interpreter
-   * "wikipedia works"?
-
 ## Q4 2014 goal: dogfoodable
 
    * Pagination
