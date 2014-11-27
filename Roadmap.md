@@ -28,6 +28,7 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
    * OSX and Linux/Wayland platform daily builds
    * Get the browser "safe enough" to use for basic browsing scenarios
    * Identify and begin building a Rust component inside of Firefox
+   * Begin reporting and tracking Servo's Web Platform conformance, performance, and power over time
 
 ## Q2 2015
 
