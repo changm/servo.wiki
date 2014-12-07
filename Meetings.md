@@ -5,7 +5,12 @@ We have a Servo project meeting every Monday.  In odd [ISO-numbered](http://en.w
 Contributors outside the core Servo team generally don't join the video call, but can follow along as we write minutes in Etherpad.  The Etherpad link will be sent to the IRC channel and the minutes will appear here afterward.
 
 ## Meetings
-
+* [[Mozlandia-JS]]
+* [[Mozlandia-Rust-In-Gecko]]
+* [[Mozlandia-B2S]]
+* [[Mozlandia-WPT]]
+* [[Mozlandia-Automation]]
+* [[Mozlandia-gfx]]
 * [[Meeting-2014-11-24]] (Portland; Easy bugs; Rust upgrade; Servo demo)
 * [[Meeting-2014-11-17]] (Portland; Android; CEF; logo; libgreen; review tool problems)
 * [[Meeting-2014-11-10]] (Portland; work week action items; CSS feature tracking; CSSOM supported properties)
