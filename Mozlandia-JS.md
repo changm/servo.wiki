@@ -36,7 +36,7 @@
 - terrence: Which ones?
 - jdm: auto_id_vector. It registers itself as a collection. Tough because it's so easy to move them.
 - terrence: need binary compatibility with the vector class. Not sure how to do that? C API to vector?
-- john: CAn build your own versions and then trace them.
+- john: Can build your own versions and then trace them.
 - sfink: Need APIs that accept our versions. And unsafe versions.
 - jdm: Lots of things that can't be passed through a C API.
 - sfink: That's a reasonable general strategy.
