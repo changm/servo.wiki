@@ -41,7 +41,7 @@ Can build servo inside of the B2G system or vice-versa. Probably prefer building
 # Use CEF?
 
 - Gonk needs more than EGL or GLES2 b/c of h/w compositing. Use dedicated hardware for compositing layers. NEeds special knowldege about underlying buffers (gralloc buffers can be mapped directly).
-- MAy need CEF APIs for that?
+- May need CEF APIs for that?
 - Current b2g bypasses all that and hooks in directly.
 - Could Gonk go "full Rust" instead of using C/C++ CEF? On B2S there's no windowing, so maybe CEF is overkill. Need CEF to boot Servo, or could just call libservo directly vs. libembedding.
 
