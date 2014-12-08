@@ -238,6 +238,7 @@
 - waldo: No.
 - terrence: Still trying to figure things out on the spec side where there are two event loops (browser & SM).
 - jdm: So, no promises in 2015.
+[ed. note, this refers to Promises in SpiderMonkey, separate from Firefox and reusable by Servo, and nothing related to code that runs inside of Firefox]
 
 # NSPR
 
