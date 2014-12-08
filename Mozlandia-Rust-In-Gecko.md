@@ -11,14 +11,14 @@
 - ted: Then just need build to know how to build them?
 - glandium: Yes.
 - gps: Anything it pulls in? libllvm?
-- brson: SElf-contained. 
+- brson: Self-contained. 
 - glandium: jemalloc?
 - acrichto: When you compile rust, you can enable or disable it. I suspected you'd want to disable it.
 - ted: Can you use ours?
 - brson: Yes.
 - gps: Anything special on windows?
 - brson: We use mingw right now.
-- gps: Visual STudio? Is it a goal?
+- gps: Visual Studio? Is it a goal?
 - brson: Ambition...
 - ted: We build with Visual Studio on Windows. Not negotiable. Does clang-cl solve this?
 - ehsan: Yes.
