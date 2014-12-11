@@ -15,7 +15,7 @@
 * [[General implementation and design notes]] - Key research and important topics for learning about browser implementation
 * [IRC](http://chat.mibbit.com/?server=irc.mozilla.org&channel=%23servo) - #servo on irc.mozilla.org ([Logs](http://logs.glob.uno/?c=mozilla%23servo))
 * [Bors's queue](http://build.servo.org/bors/bors.html)
-* [Buildbot status](http://servo-buildbot.pub.build.mozilla.org), [[Buildbot administration]]
+* [Buildbot waterfall](http://build.servo.org/waterfall), [[Buildbot administration]]
 * [[Priority of CSS Properties]]
 * [[DOM documentation]]
 * [[Compositor Layer Design]]
