@@ -139,8 +139,8 @@
 - jgraham: We must be doing something like this for B2G. There's some company building a cloud of flames. 
 - ted: If it's just perf testing semi-regularly, we have stuff where we can do that. AutoPhone, etc.
 - jack: We have people working on Android stuff so we get some feedback...
-- ted: IDTicker.
-- b: On Android, it's a video capture & perf analysis harness. instead of an abstract number, it captures the device doing things, so it can do analysis. It'll say you're done when the page is visually complete. Can also do checkerboarding tests to see how long it takes until it pans. We run it with FF, but it should work with other stuff.
+- ted: Eideticker.
+- wlach: On Android, it's a video capture & perf analysis harness. instead of an abstract number, it captures the device doing things, so it can do analysis. It'll say you're done when the page is visually complete. Can also do checkerboarding tests to see how long it takes until it pans. We run it with FF, but it should work with other stuff.
 - ted: On Android / B2G, you can automate via that.
 
 # Perf on layout
@@ -161,7 +161,7 @@
 - joel: Networking? Or dynamic content?
 - jack: We use SM, so most of the benchmarks are not interesting to us. We have page load profiling, but nothing on scrolling, etc.
 - c: Talk to ollie. No solution yet, but we need to fix it, too.
-- b: Chromium Webpage Replay Project?
+- wlach: Chromium Webpage Replay Project?
 - joel: We looked into it a lot. Theoretically, you can load a live webpage and the replay will suck it down (the session) and replay it. bz and I spent two months trying to make it work, and couldn't make it.
 - jgraham: They're not necessarily deterministic.
 - ted: Ad banners.
