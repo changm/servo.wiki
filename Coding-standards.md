@@ -1,4 +1,8 @@
-We follow the [Rust coding conventions](http://aturon.github.io/). Additional Servo-specific conventions follow.
+We follow the [Rust guidelines](http://aturon.github.io/). Additional Servo-specific conventions follow.
+
+## Glob imports
+
+Glob imports are additionally allowed in generated code, since the generator would be much more complex if it had to keep track of this.
 
 ## Platform specific code
 
