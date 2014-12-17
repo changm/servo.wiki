@@ -1,4 +1,4 @@
-We follow the [Rust coding conventions](https://github.com/mozilla/rust/wiki/Note-style-guide). Additional Servo-specific conventions follow.
+We follow the [Rust coding conventions](http://aturon.github.io/). Additional Servo-specific conventions follow.
 
 ## Platform specific code
 
