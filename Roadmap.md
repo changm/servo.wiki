@@ -36,13 +36,21 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
    * Add high impact platform features
    * Add a Rust component to Gecko
 
-## Potential future work
+## Critical 2015 work
 
-   * canvas
-   * web animations
-   * CSSOM
+### Layout
+ * fragmentation
+ * flexbox
+ * variables
+ * transforms
+ * transitions
+ * animations
+ * tables: the rest of colspan, rowspan, percantage heights, and web-compat bugs
+ * will-change
+
+### Other
+
    * Visualization support
-   * Flexbox
    * multiprocess
    * multimedia
    * sandboxing
@@ -51,4 +59,3 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
    * bookmarks
    * history
    * cookies
-   * Experiment with chrome (i.e., reuse Android chrome)
