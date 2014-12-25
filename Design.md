@@ -71,7 +71,7 @@ The pipeline consists of four main tasks:
 [script]: https://github.com/mozilla/servo/blob/master/components/script/script_task.rs
 [layout]: https://github.com/servo/servo/blob/master/components/layout/layout_task.rs
 [flow tree]: https://github.com/servo/servo/blob/master/components/layout/flow.rs
-[renderer]: https://github.com/servo/servo/blob/master/components/gfx/render_task.rs
+[renderer]: https://github.com/servo/servo/blob/master/components/gfx/paint_task.rs
 [display list]: https://github.com/servo/servo/blob/master/components/gfx/display_list/mod.rs
 [compositor]: https://github.com/servo/servo/blob/master/components/compositing/compositor.rs
 
