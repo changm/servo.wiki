@@ -29,7 +29,7 @@
 - brson: There are components in the Rust toolchain that require mingw.
 - glandium: If the rust compiler is self-contained, that's great.
 
-# Deplying to build machines
+# Deploying to build machines
 
 - build: Use Tooltool. It's a JSON file with SHA hashes for tool packages. You provide a tar file of that tool, it gets stuck in a approved location, and the build machines pull it down as part of the build.
 - gps: tooltool is not enabled on all builders. Just Mac...
@@ -43,7 +43,7 @@
 - nfroyd: Yes.
 - gps: Is tooltool public next year?
 - ehsan: Almost.
-- ted: In terms of non-releng, we have bootstrap scripts in the tree. Can apt-get, brew install makes it great. Windows is more of a hassle, so we just have a monolithich mozilla build package, but if you have to update it, that's hard.
+- ted: In terms of non-releng, we have bootstrap scripts in the tree. Can apt-get, brew install makes it great. Windows is more of a hassle, so we just have a monolithic mozilla build package, but if you have to update it, that's hard.
 
 # Distro support
 
@@ -75,7 +75,7 @@
 - brson: It would help us to prioritize our 2015 planning if we know what your requirements are.
 - larsberg: We won't see it much now because we will replace small libraries first.
 - Q: We're pushing to change the Android / Java-side build,w hich has the same problems that Rust has (your crate is our jar). We're also pushing to an external build system that looks more like cargo - move to gradle and get out of the business of building Android things. WE ahve the same concerns. We'll just invoke it instead of javac. Putting that money into Cargo long-term would be good. That's what's happened with our Android builds. I'd push strongly for that.
-- nbp: I totally disagree with langauge pacakage managers, especially ones that fetch packages while buildling.
+- nbp: I totally disagree with language package managers, especially ones that fetch packages while building.
 - ted: It's different if Cargo is going online - that's a no-go. 
 - nalexander: Agreed; that's one of my biggest concerns about gradle.
 - jack: There's no magic in Cargo; it just calls rustc under the hood anyway. Could also have cargo emit the depinfo, if we want to try that instead.
