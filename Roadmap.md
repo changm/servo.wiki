@@ -1,34 +1,21 @@
-There are two overarching goals for Servo in 2014:
-
-* _Demonstrate better performance than other engines._ Servo aims to have significantly better latency and throughput than existing engines.
-* _Implement the entire Servo architecture._ In order to be convincing, we need to render most web pages faithfully with all of our major architectural pieces implemented.
-
 In 2015, we have two high-level goals for Servo:
 
 * Release an alpha-quality browser that uses Servo as its rendering engine
 * Land a Servo component that is authored in Rust into Gecko
 
-This roadmap outlines our 2014/2015 planning and highlights both the rough goals for each quarter as well as some of the biggest feature items we hope work with our partners and the community to deliver in those quarters. It does not go into too many details, infrastructure work, product plans, etc.
-
-## Q4 2014 goal: dogfoodable
-
-   * Pagination
-   * Forms
-   * Content editable
-   * Caching
-   * New graphics pipeline
-   * High quality mobile
-   * Nightlies
-   * Per-tile display lists (#3852)
+This roadmap outlines our 2015 planning and highlights both the rough goals for each quarter as well as some of the biggest feature items we hope work with our partners and the community to deliver in those quarters. It does not go into too many details, infrastructure work, product plans, etc.
 
 ## Q1 2015
 
-   * Explore using Servo as a UI toolkit
+   * Extensive CSS property coverage (> 70%)
    * Android browser and APK
-   * OSX and Linux/Wayland platform daily builds
+   * OSX and Linux platform daily builds of "miniservo"
    * Get the browser "safe enough" to use for basic browsing scenarios
    * Identify and begin building a Rust component inside of Firefox
    * Begin reporting and tracking Servo's Web Platform conformance, performance, and power usage over time
+   * Initial fragmentation
+   * Initial flexbox
+   * Upgrade SpiderMonkey
 
 ## Q2 2015
 
@@ -50,6 +37,7 @@ This roadmap outlines our 2014/2015 planning and highlights both the rough goals
 
 ### Other
 
+   * Explore using Servo as a UI toolkit
    * Visualization support
    * multiprocess
    * multimedia
