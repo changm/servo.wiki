@@ -13,9 +13,10 @@ This roadmap outlines our 2015 planning and highlights both the rough goals for 
    * Get the browser "safe enough" to use for basic browsing scenarios
    * Identify and begin building a Rust component inside of Firefox
    * Begin reporting and tracking Servo's Web Platform conformance, performance, and power usage over time
-   * Initial fragmentation
+   * Initial fragmentation (multicol)
    * Initial flexbox
    * Upgrade SpiderMonkey
+   * Zero-copy HTML & CSS parsing
 
 ## Q2 2015
 
@@ -26,8 +27,6 @@ This roadmap outlines our 2015 planning and highlights both the rough goals for 
 ## Critical 2015 work
 
 ### Layout
- * fragmentation
- * flexbox
  * variables
  * transforms
  * transitions
