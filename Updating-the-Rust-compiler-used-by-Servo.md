@@ -32,9 +32,11 @@ OSX:
 
 Once a build has been uploaded, the SHA of the head commit from our Rust fork needs to be entered into the file src/compiler/rust-snapshot-hash/. A subsequent run of the configure script will pull down the new compiler from our S3 bucket and use that instead of the old one.
 
-# Updating submodules
+All of our updates are done against a branch named `rustup_DATE`, which should be created using the date when we started performing the Rust upgrade.
 
-Servo's submodules fall into two categories:
+# Updating dependencies
+
+Servo's dependencies fall into two categories:
 
 1. Libraries maintained by the servo team. For these projects, the main development "trunk" is the `master` branch in the `servo/<project>` repo, and this is also the branch used in Servo builds.
 
@@ -42,10 +44,18 @@ Servo's submodules fall into two categories:
 
 When upgrading Servo to a new version of Rust, use the following steps to update each submodule:
 
-1. Merge any changes from the upstream repo (if there is one) into the `servo` repo's `servo` branch&mdash;except for changes that require a newer version of Rust than the one Servo is upgrading to.
+1. Make a local clone of the project that you want to change.
 
-2. For each submodule that needs further patches to work with the new Rust version, create a new branch named `rustup_<date>` in the `servo` fork of the submodule.  For example, `rustup_20140508`.
+2. Update Servo's Cargo overrides to use that clone instead by editing the `.cargo/config` file to have an entry in `paths` pointing at the local clone (see http://doc.crates.io/config.html for an example).
 
-3. Push any required changes to the `rustup_*` branch.  When ready, submit a pull request to the upstream repo for any changes that apply to upstream (if there is one).  Then submit a pull request to the `servo` repo to merge the same changes, plus any Servo-specific changes.  (If there is no separate upstream, just submit a single pull request to the `master` branch in the `servo` repo.)
+3. Merge any changes from the upstream repo (if there is one) into the `servo` repo's `servo` branch&mdash;except for changes that require a newer version of Rust than the one Servo is upgrading to.
 
-4. After the changes are reviewed and merged, update the Rust upgrade branch in the `servo` repo to point to the new head of the `servo` or `master` branch in the `servo/<project>` repo.
+4. Create a new branch named `rustup_<date>` in the `servo` fork of the submodule.  For example, `rustup_20140508`.
+
+5. Push any required changes to the `rustup_*` branch.  When ready, submit a pull request to the upstream repo for any changes that apply to upstream (if there is one).  Then submit a pull request to the `servo` repo to merge the same changes, plus any Servo-specific changes.  (If there is no separate upstream, just submit a single pull request to the `master` branch in the `servo` repo.)
+
+6. If you do not have push access to that repo, submit a pull request against a `rustup_*` branch in that repo.
+
+7. After the changes are reviewed and merged, remove the `.cargo/config` `paths` entry and then use `cargo update SUBMODULE -p HASH` to update Servo to use the updated dependency.
+
+8. Either push your new changes to Servo's `rustup_DATE` branch or open a PR, if you do not have push access to the Servo repo. Note that we review all Rust upgrade changes at once at the end when it is about to be landed rather than incrementally as the upgrade progresses, in order to bias towards speed of getting the new build up and running.
