@@ -25,8 +25,9 @@ If you need access, create a PR against https://github.com/servo/saltfs/, includ
 - servo-linux1: 66.228.48.56
 - servo-linux2: 173.255.201.95
 - servo-linux-android1: 72.14.176.110
+- servo-head: 96.126.114.185
 
-Linux builders are Linode 8GB machines, with 8GB of RAM and 6 cores. The OSX builders are MacStadium quad core mac minis with 8GB of RAM.
+Linux builders are Linode 8GB machines, with 8GB of RAM and 6 cores. The OSX builders are MacStadium quad core mac minis with 8GB of RAM. The Linux "head" builder is a Linode 4GB machine with 4GB of RAM and 4 cores.
 
 # Setting up a new build slave
 
