@@ -84,6 +84,10 @@ On master use `salt-key -L` to list pending minon keys. Then use `salt-key -a KE
 
 Verify by logging in to the master and doing `salt '*' test.ping`. Should see results from all minons.
 
+After adding it to common.sls, do `salt servo-NEWMACHINE state.highstate` to install of the dependencies.
+
+Finally, add it as appropriate to the buildbot master.cfg file and then run `salt servo-master state.highstate` to restart buildbot. Check the /home/servo/buildbot logs to ensure it started property and can see the new machine.
+
 ## File configuration notes on servo-master
 
 ```
