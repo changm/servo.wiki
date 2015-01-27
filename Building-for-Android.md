@@ -50,25 +50,26 @@ ANDROID_TOOLCHAIN=/path/to/toolchain ANDROID_NDK=/path/to/ndk PATH=$PATH:/path/t
 
 Installing:
 ```
-cd ports/android
-ANDROID_SDK=/path/to/sdk make install
+cd components/servo/target/arm-linux-androideabi
+cp servo servo.apk
+adb install servo.apk
 ```
 
 Running:
 ```
 adb shell
 export SERVO_URL=http://www.mozilla.com/
-am start com.example.ServoAndroid/android.app.NativeActivity
+am start com.example.native_activity/rust.glutin.MainActivity
 ```
 
 Force-stop:
 ```
-adb shell am force-stop com.example.ServoAndroid
+adb shell am force-stop com.example.native_activity
 ```
 
 Uninstall:
 ```
-adb uninstall com.example.ServoAndroid
+adb uninstall com.example.native_activity
 ```
 
 ## Installing and running in the emulator
