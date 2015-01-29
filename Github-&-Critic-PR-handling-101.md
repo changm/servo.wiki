@@ -16,7 +16,7 @@ In these instructions `<mozilla>` is the name of the remote pointing to the remo
 
 (`git push -u <fork> <local_branch>` should work if you want it to be on the same branch on your remote)
 
-4. Create a PR in GitHub (which also creates a Critic link automagically) 
+4. Create a [PR in GitHub](https://help.github.com/articles/using-pull-requests/) (which also creates a Critic link automagically) 
 
 5. Wait for reviewers' feedback - if something needs to be fixed, fix it in a new commit on the same 
 branch, optionally using `--fixup`:
