@@ -1,7 +1,7 @@
 Background: [WebIDL](http://heycam.github.io/webidl/) is a definition language used by web specifications. Our build system parses the files and generates efficient Rust code to link the JavaScript definitions to the core Rust implementations. [There is some documentation](https://developer.mozilla.org/en-US/docs/Mozilla/WebIDL_bindings) of how this process works for Firefox, which does the same for C++ implementations.
 
 * Add the new webidl file to [components/script/dom/webidls](https://github.com/servo/servo/blob/master/components/script/dom/webidls)
-* Create your implementation `lowercasename.rs` in [components/script/dom](https://github.com/servo/servo/blob/master/components/script/dom) - you'll need a `#[jstraceable]` and `#[must_root]` struct containing a Reflector at minimum, as well as implementation of the `Reflectable` trait. Look at [blob.rs](https://github.com/servo/servo/blob/master/components/script/dom/blob.rs) for a nice, minimal reference.
+* Create your implementation `lowercasename.rs` in [components/script/dom](https://github.com/servo/servo/blob/master/components/script/dom) - you'll need a `#[dom_struct]` struct containing a Reflector at minimum, as well as implementation of the `Reflectable` trait. Look at [blob.rs](https://github.com/servo/servo/blob/master/components/script/dom/blob.rs) for a nice, minimal reference.
 * Add your implementation's module to the script crate [lib.rs](https://github.com/servo/servo/blob/master/components/script/lib.rs) to ensure it is compiled.
 * Build, and fix up any compile errors (such as missing methods or incorrect argument types in your new implementation).
 
