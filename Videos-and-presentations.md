@@ -4,6 +4,8 @@ Here are some videos, presentations, and other media that various contributors h
 
 ## About Servo
 
+* [Servo and YOU: A Beginner's Guide to Contributing](http://www.joshmatthews.net/fosdem2015/), 2015-02-01. A talk from FOSDEM 2015 by Josh Matthews.
+* [Servo: Building a Parallel Browser](https://www.youtube.com/watch?v=7q9vIMXSTzc&feature=youtu.be), 2015-01. A talk from LCA2015 by Jack Moffitt.
 * [Introduction to Servo](https://air.mozilla.org/an-introduction-to-servo/), 2014-11-04. A brownbag presentation at the Mozilla office by Lars Bergstrom.
 * [Bay Area Rust Meetup](https://air.mozilla.org/bay-area-rust-meetup-november-2014/), 2014-11-06.  Includes five presentations:
   * Matt Brubeck - Let's build a browser engine! ([slides](http://limpet.net/mbrubeck/robinson-talk/), [more info](http://limpet.net/mbrubeck/2014/08/08/toy-layout-engine-1.html))
