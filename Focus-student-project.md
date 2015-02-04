@@ -1,6 +1,6 @@
 # Improve document focus support
 
-**Background information**: Keyboard focus is an important concept for many web applications. Servo currently supports only the bare minimum required to implement text input in form controls on web pages; this project will greatly improve the usability of sites containing forms for users who use the keyboard in order to quickly navigate through pages.
+**Background information**: [Keyboard focus](https://html.spec.whatwg.org/multipage/interaction.html#focus) is an important concept for many web applications. Servo currently supports only the bare minimum required to implement text input in form controls on web pages; this project will greatly improve the usability of sites containing forms for users who use the keyboard in order to quickly navigate through pages.
 
 **Initial step**: build Servo, uncomment the `focus` and `blur` methods from HTMLElement.webidl, and add the new methods to htmlelement.rs. Using the focus-related methods available in document.rs (and the code in handle_click_event in script_task.rs as a reference), make the new `HTMLElement::Focus` method cause the element to gain focus, and `HTMLElement::Blur` cause the element to lose focus if it currently possesses it. Write a test (in tests/content/) that demonstrates these properties using the `document.activeElement` attribute.
 
