@@ -1,14 +1,12 @@
 # Implement WebSockets
 
-**Background information**: The WebSocket technology in web browsers is relatively new, and addresses the lack of arbitrary TCP/UDP connections from JS in web pages. The protocol to connect to a server is well-specified, as is the protocol to sending and receiving data, but the nature of the data being sent/received is completely up to the web page and server - it's basically another form of TCP on top of TCP. Implementing this protocol and the means by which web pages can use it will help expand Servo's capabilities and expose any latent architectural problems with regards to networking.
+**Background information**: The WebSocket technology in web browsers is relatively new, and addresses the lack of arbitrary TCP/UDP connections from JS in web pages. The protocol to connect to a server is well-specified, as is the protocol to sending and receiving data, but the nature of the data being sent/received is completely up to the web page and server. Implementing the API for web pages to interact with a WebSocket server will allow Servo to run more interesting web apps.
 
-**Initial step**: Build Servo, create a new WebSocket interface (it can be completely empty to start (ie. `interface WebSocket {};`)) and corresponding Rust implementation, and make sure it builds again.
+**Initial step**: Build Servo, make the `script` crate depend on the [rust-websocket](http://cyderize.github.io/rust-websocket/) library (modify its Cargo.toml as described in the documentation), and make a connection with a given server URL in the constructor (using [the example](https://github.com/cyderize/rust-websocket/blob/master/examples/client.rs) as a reference). Implement the `readyState` attribute by uncommenting it from `WebSocket.webidl` and adding the appropriate missing getters. Use the similar implementation in xmlhttprequest.rs as a reference.
 
-* [Create and implement the WebSocket interface](https://github.com/servo/servo/wiki/Adding-a-new-WebIDL-binding); comment out anything that causes a Python error from CodegenRust.py (such as the optional second constructor argument and the `Exposed` annotation), and comment out the `send()` methods that don't take a DOMString argument.
-* Focus on the [constructor](http://www.whatwg.org/specs/web-apps/current-work/multipage/comms.html#dom-websocket) (which returns a new `WebSocket` object) and initiating a basic connection to a server following §4.1 of the [protocol spec](http://tools.ietf.org/html/rfc6455#section-4.1) (create a new HTTP request that include the `Upgrade: websocket` header, using the [resource task](http://mxr.mozilla.org/servo/source/components/net/resource_task.rs#147))
-* Make the `stream` member of the `BufferedResponse` in `rust-http` public to enable writing further data to the original connection socket
-* Implement connection closing per the spec, and implement the `close` method on the API, along with the `onopen` and `onclose` events
-* Implement sending simple short strings that fit within a [single frame](http://tools.ietf.org/html/rfc6455#section-5.2) of the protocol
-* Implement receiving simple data and the `onmessage` event
-* Implement sending fragmented payloads across multiple frames of the protocol
-* Pass [tests](https://github.com/servo/web-platform-tests/tree/servo/websockets)
+* Make the connection occur asynchronously by immediately spawning a new thread which creates the `Client`, makes the request and obtains the response. Send a `Runnable` message to the script task that contains the result of the connection (along with the resulting sender if it was successful).
+* Implement the [feedback for establishing a connection](https://html.spec.whatwg.org/multipage/comms.html#feedback-from-the-protocol) as described by the spec.
+* Implement sending data using the sender obtained in the original async message from the other thread.
+* Implement receiving simple data using the receiver in the other thread. Following the steps in [the spec](https://html.spec.whatwg.org/multipage/comms.html#feedback-from-the-protocol), dispatch an asynchronous event to the script task that invokes the `onmessage` handler.
+* Implement connection closing per [the spec](https://html.spec.whatwg.org/multipage/comms.html#dom-websocket-close).
+* Pass [tests](https://github.com/servo/web-platform-tests/tree/servo/websockets) by adding the websockets test directory to the list in tests/wpt/include.ini and running them using `./mach test tests/wpt/web-platform-tests/websockets`.
