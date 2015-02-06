@@ -63,3 +63,7 @@ let derived: Option<JSRef<HTMLTitleElement>> = HTMLTitleElementCast::to_ref(elem
 ```
 
 Downcasting is a fallible operation, so you need to unwrap the resulting value (and risk failure) or pattern match against `Some`. There is also a `from_unrooted` method, which takes a `Temporary` argument for historical reasons.
+
+### See also
+
+* [JavaScript: Servo's only garbage collector.](https://blog.mozilla.org/research/2014/08/26/javascript-servos-only-garbage-collector/) Blog post with a high-level explanation of Servo's approach to SpiderMonkey GC integration.  (Technical details are outdated now.)
