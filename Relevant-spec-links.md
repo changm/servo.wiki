@@ -26,6 +26,7 @@ The general rules are:
 
 CSS 2 is a special snowflake. Some, but not all, of its chapters are superseded by newer Level 3+ documents. Look at CSS 2 for the feature-set to prioritize, but at the new specs (which are often more detailed and precise) for implementation. Consider the stability of the spec before implementing new features.
 
+* [Section 1.4.2.1. CSS property definitions, Value](http://dev.w3.org/csswg/css2/about.html#value-defs) → [CSS Values and Units, Chapter 2. Value Definition Syntax](http://dev.w3.org/csswg/css-values/#value-defs)
 * [Chapter 4. Syntax and basic data types](http://dev.w3.org/csswg/css2/syndata.html) → [CSS Syntax](http://dev.w3.org/csswg/css-syntax/) and [CSS Values and Units](http://dev.w3.org/csswg/css-values/)
 * [Chapter 5. Selectors](http://dev.w3.org/csswg/css2/selector.html) → [Selectors](http://dev.w3.org/csswg/selectors4/) and [Selectors Level 3, Chapter 7. Pseudo-elements](http://dev.w3.org/csswg/selectors3/#pseudo-elements)
 * [Chapter 6. Assigning property values, Cascading, and Inheritance](http://dev.w3.org/csswg/css2/cascade.html) → [CSS Cascade](http://dev.w3.org/csswg/css-cascade/)
