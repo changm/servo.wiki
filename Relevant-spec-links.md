@@ -34,6 +34,8 @@ CSS 2 is a special snowflake. Some, but not all, of its chapters are superseded
 * [Chapter 10. Visual formatting model details](http://dev.w3.org/csswg/css2/visudet.html)
   * *Preferred (minimum) width*, *shrink-to-fit* → [CSS Intrinsic & Extrinsic Sizing](http://dev.w3.org/csswg/css-sizing/)
   * Sizing of replaced elements → [CSS Image Values and Replaced Content, Chapter 5. Sizing Images and Objects in CSS](http://dev.w3.org/csswg/css-images-3/#sizing)
+* [Chapter 11. Visual effects](http://dev.w3.org/csswg/css2/visufx.html)
+  * [Section 11.1.1. Overflow: the 'overflow' property](http://dev.w3.org/csswg/css2/visufx.html#overflow) → [CSS Overflow](http://dev.w3.org/csswg/css-overflow/)
 * [Chapter 12. Generated content, automatic numbering, and lists](http://dev.w3.org/csswg/css2/generate.html)
   * 12.4 *Automatic counters and numbering* and 12.5. *Lists* → [CSS Lists and Counters](http://dev.w3.org/csswg/css-lists/)
   * Values of `list-style-type` → [CSS Counter Styles](http://dev.w3.org/csswg/css-counter-styles/)
