@@ -1,11 +1,19 @@
 # Expand the developer tools implementation
 
-**Background information**: Firefox supports *[remote developer tools](https://developer.mozilla.org/en-US/docs/Tools/Remote_Debugging)* - ie. communicating with an arbitrary server that implements a protocol for exposing information about web content. Servo implements a very basic developer tools server that currently supports executing JS remotely and investigating the DOM tree in the document inspector. We want to expand these capabilities by allowing remote modification of the DOM tree, better JS console integration (exposing historical and real-time exceptions), and enabling server->client messages that are not responses to client->server messages.
+**Background information**: Firefox supports *[remote developer tools](https://developer.mozilla.org/en-US/docs/Tools/Remote_Debugging)* - ie. communicating with an arbitrary server that implements a protocol for exposing information about web content. Servo implements a very basic developer tools server that currently supports executing JS remotely and investigating the DOM tree in the document inspector. We want to expand these capabilities by completing previous work that enables remote logging from web content, and add new capabilities to log HTTP requests and responses to allow for easier debugging of network-related problems in Servo.
 
-**Initial step**: Build Servo, run it on a webpage with the `--devtools` argument, connect to it from a recent version of Firefox (see [docs](https://developer.mozilla.org/en-US/docs/Tools/Remote_Debugging/Thunderbird) about configuring Firefox for this), and experiment with the document inspector and web consoles. 
+**Initial step**: Build Servo, run it on a webpage with the `--devtools 6000` argument, connect to it from a recent version of Firefox (see [docs](https://developer.mozilla.org/en-US/docs/Tools/Remote_Debugging/Thunderbird) about configuring Firefox for this), and experiment with the document inspector and web consoles. Note how executing the expression `console.log("foo")` does not cause any message to show up in the FF web console - by opening the FF Browser Console and looking at the output (and reading FF's [source code](http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/Console.jsm#526), we know to make the following changes to the `ConsoleMsg` struct in `components/devtools/libs.rs`:
+* rename `logLevel` to `level` and make it a String
+* rename `timestamp` to `timeStamp`
+* add an `arguments` vector of Strings
+* remove the `message` field and add the value to the `arguments` vector
+* add `filename`, `lineNumber`, and `columnNumber` fields
+Then add corresponding filename, lineNumber, and columnNumber fields to the `LogMessage` enum and send fake values that can be adjusted later. The "foo" message from earlier should now appear in the web console! 
+* add an `arguments` vector
 
-* Implement the [`modifyAttributes`](http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/inspector.js#632) client->server message that updates the attribute names and values for a DOM node (add a handler in the devtools inspector actor; make it send a message to the script task; have the script task handle it appropriately)
-* Make the `getCachedMessages` message synchronously fetch (nonexistent) cached messages from the script task
-* Implement the `consoleAPICall` message from server->client when a JS error is reported from the script task. When a message arrives with a pipeline ID, find the tab actor in the hashtable, get the console actor, and have it send a message to the client with the error details.
-* HTTP logging
-* CORS errors
+* add an HTTRequest variant to the DevtoolsControlMsg enum in devtools_traits/lib.rs, containing fields for the target url, the method, headers, and the request body.
+* add an HTTPResponse variant to the DevtoolsControlMsg enum containing fields for the response headers, status, and body.
+* make the HTTP loader's load function take an optional Sender<DevtoolsControlMsg>. Use the cookies_chan argument as a model. Send HTTPRequest and HTTPResponse messages using this sender at the appropriate times.
+* create a NetworkEventActor actor in the devtools crate that stores the request and response information transmitted in the new messages. Add a String field to HTTPRequest and HTTPResponse which contains a unique ID that joins them - see Node::summarize for an example of creating this. Assoiciate the unique IDs with the corresponding NetworkEventActor names via a hashtable.
+* send the networkEvent message when the HTTPRequest and HTTPResponse messages are received. Use the Firefox devtools code (onNetworkEvent) as a [reference](http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/webconsole.js#1283).
+* implement the getRequestHeaders, getRequestCookies, getRequestPostData, getReponseHeaders, getReponseCookies, and getResponseContent messages for NetworkEventActor
