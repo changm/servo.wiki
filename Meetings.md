@@ -5,6 +5,7 @@ We have a Servo project meeting every Monday.  In odd [ISO-numbered](http://en.w
 Contributors outside the core Servo team generally don't join the video call, but can follow along as we write minutes in Etherpad.  The Etherpad link will be sent to the IRC channel and the minutes will appear here afterward.
 
 ## Meetings
+* [[Meeting-2015-02-09]] (hiring; rust upgrade; unused imports/variables; deps and tracking master; reviewing; windows support; new async DOM apis)
 * [[Meeting-2015-01-26]] (CI for dependencies; 1.0 upgrade status; next upgrade notes)
 * [[Meeting-2015-01-12]] (CSS parser changes; Rust upgrade postmortem; 1.0 alpha upgrade)
 * [[Meeting-2015-01-05]] (CSS feature support; accessibility; cookie review; rust upgrade; linking problems for harfbuzz/libpng; reviews; innerHTML) 
