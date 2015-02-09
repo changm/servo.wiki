@@ -62,7 +62,8 @@ is the same as
 For new tests, you can add new pairs of files, or ideally a single new file that uses an existing one as reference.  If you're adding a regression test for a bug, make sure the test fails on the buggy code if you can.
 
 ## Assign a Temporary Hostfile for Testing
-  In some tests (e.g. wpt tests), you need to use a hostfile to translate testing domain names to real IPs. For example, translating `wpt1.testserver.com` to `127.0.0.1`. But you may not have the permission to change the system hostfile in a shared server. You can assign a temporary hostfile using the `HOST_FILE` environment variable.
+  In some tests (e.g. wpt tests), you need to use a hostfile to translate testing domain names to real IPs. For example, translating `wpt1.testserver.com` to `127.0.0.1`. But you may not have the permission to change the system hostfile in a shared server. Instead, you can assign a temporary hostfile using the `HOST_FILE` environment variable.
+
 First, create a hostfile, say `/tmp/hostfile.txt`, in the following format `ip<single space>hostname<new line>`. For example:
 ~~~
 127.0.0.1 wpt1.testserver.com
