@@ -4,6 +4,7 @@
 
 **Initial step**: Build Servo, then email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list introducing your group. Make the `script` crate depend on the [rust-websocket](http://cyderize.github.io/rust-websocket/) library (modify its Cargo.toml as described in the documentation), and make a connection with a given server URL in the constructor (using [the example](https://github.com/cyderize/rust-websocket/blob/master/examples/client.rs) as a reference). Implement the `readyState` attribute by uncommenting it from `WebSocket.webidl` and adding the appropriate missing getters. Use the similar implementation in `components/script/dom/xmlhttprequest.rs` as a reference.
 
+**Subsequent steps**:
 * Make the connection occur asynchronously by immediately spawning a new thread which creates the `Client`, makes the request and obtains the response. Send a `Runnable` message to the script task that contains the result of the connection (along with the resulting sender if it was successful).
 * Implement the [feedback for establishing a connection](https://html.spec.whatwg.org/multipage/comms.html#feedback-from-the-protocol) as described by the spec.
 * Implement sending data using the sender obtained in the original async message from the other thread.
