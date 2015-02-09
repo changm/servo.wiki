@@ -11,7 +11,7 @@
 
 Now add corresponding filename, lineNumber, and columnNumber fields to the `LogMessage` enum and send fake values that can be adjusted later. The "foo" message from earlier should now appear in the web console!
 
-
+**Subsequent steps**:
 * Add an `HTTRequest` variant to the `DevtoolsControlMsg` enum in `devtools_traits/lib.rs`, containing fields for the target url, the method, headers, and the request body. Use the types that are present in the `LoadData` struct in `components/net/resource_task.rs`.
 * Add an `HTTPResponse` variant to the `DevtoolsControlMsg` enum containing fields for the response headers, status, and body. Use the same types that are present in the `Metadata` struct in `components/net/resource_task.rs`.
 * Make the HTTP loader's load function take an optional `Sender<DevtoolsControlMsg>`. Use the `cookies_chan` argument as a model. Send `HTTPRequest` and `HTTPResponse` messages using this sender at the appropriate times.
