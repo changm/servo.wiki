@@ -4,3 +4,5 @@ For any project, if you are encountering general language-related problems (e.g.
 
 * [Improve document focus support](https://github.com/servo/servo/wiki/Focus-student-project)
 * [Implement the WebSocket API](https://github.com/servo/servo/wiki/WebSocket-student-project) and demonstrate a page communicating with a WebSocket server - [HTML spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/comms.html#network)
+* [Extend the developer tools support](https://github.com/servo/servo/wiki/More-developer-tools-student-project)
+* [Implement a WebDriver server](https://github.com/servo/servo/wiki/Webdriver-student-project) for better automated testing
