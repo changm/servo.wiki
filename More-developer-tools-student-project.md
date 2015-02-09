@@ -8,7 +8,9 @@
 * add an `arguments` vector of Strings
 * remove the `message` field and add the value to the `arguments` vector
 * add `filename`, `lineNumber`, and `columnNumber` fields
-Then add corresponding filename, lineNumber, and columnNumber fields to the `LogMessage` enum and send fake values that can be adjusted later. The "foo" message from earlier should now appear in the web console! 
+Then add corresponding filename, lineNumber, and columnNumber fields to the `LogMessage` enum and send fake values that can be adjusted later. The "foo" message from earlier should now appear in the web console!
+
+
 * add an `arguments` vector
 
 * add an HTTRequest variant to the DevtoolsControlMsg enum in devtools_traits/lib.rs, containing fields for the target url, the method, headers, and the request body.
