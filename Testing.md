@@ -60,3 +60,16 @@ is the same as
 `!=` assertions are also supported.
 
 For new tests, you can add new pairs of files, or ideally a single new file that uses an existing one as reference.  If you're adding a regression test for a bug, make sure the test fails on the buggy code if you can.
+
+## Assign a Temporary Hostfile for Testing
+  In some tests (e.g. wpt tests), you need to use a hostfile to translate testing domain names to real IPs. For example, translating `wpt1.testserver.com` to `127.0.0.1`. But you may not have the permission to change the system hostfile in a shared server. You can assign a temporary hostfile using the `HOST_FILE` environment variable.
+First, create a hostfile, say `/tmp/hostfile.txt`, in the following format `ip<single space>hostname<new line>`. For example:
+~~~
+127.0.0.1 wpt1.testserver.com
+127.0.0.1 wpt2.testserver.com
+~~~
+Then, set the `HOST_FILE` environment variable as the absolute path to the hostfile.
+~~~bash
+export HOST_FILE=/tmp/hostfile.txt
+~~~
+Now, if you open http://wpt1.testserver.com in servo, you will go to http://127.0.0.1 directly.
