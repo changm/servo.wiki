@@ -8,14 +8,13 @@
 * add an `arguments` vector of Strings
 * remove the `message` field and add the value to the `arguments` vector
 * add `filename`, `lineNumber`, and `columnNumber` fields
-Then add corresponding filename, lineNumber, and columnNumber fields to the `LogMessage` enum and send fake values that can be adjusted later. The "foo" message from earlier should now appear in the web console!
+
+Now add corresponding filename, lineNumber, and columnNumber fields to the `LogMessage` enum and send fake values that can be adjusted later. The "foo" message from earlier should now appear in the web console!
 
 
-* add an `arguments` vector
-
-* add an HTTRequest variant to the DevtoolsControlMsg enum in devtools_traits/lib.rs, containing fields for the target url, the method, headers, and the request body.
-* add an HTTPResponse variant to the DevtoolsControlMsg enum containing fields for the response headers, status, and body.
-* make the HTTP loader's load function take an optional Sender<DevtoolsControlMsg>. Use the cookies_chan argument as a model. Send HTTPRequest and HTTPResponse messages using this sender at the appropriate times.
-* create a NetworkEventActor actor in the devtools crate that stores the request and response information transmitted in the new messages. Add a String field to HTTPRequest and HTTPResponse which contains a unique ID that joins them - see Node::summarize for an example of creating this. Assoiciate the unique IDs with the corresponding NetworkEventActor names via a hashtable.
-* send the networkEvent message when the HTTPRequest and HTTPResponse messages are received. Use the Firefox devtools code (onNetworkEvent) as a [reference](http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/webconsole.js#1283).
-* implement the getRequestHeaders, getRequestCookies, getRequestPostData, getReponseHeaders, getReponseCookies, and getResponseContent messages for NetworkEventActor
+* Add an `HTTRequest` variant to the `DevtoolsControlMsg` enum in `devtools_traits/lib.rs`, containing fields for the target url, the method, headers, and the request body. Use the types that are present in the `LoadData` struct in `components/net/resource_task.rs`.
+* Add an `HTTPResponse` variant to the `DevtoolsControlMsg` enum containing fields for the response headers, status, and body. Use the same types that are present in the `Metadata` struct in `components/net/resource_task.rs`.
+* Make the HTTP loader's load function take an optional `Sender<DevtoolsControlMsg>`. Use the `cookies_chan` argument as a model. Send `HTTPRequest` and `HTTPResponse` messages using this sender at the appropriate times.
+* Create a `NetworkEventActor` actor in the devtools crate that stores the request and response information transmitted in the new messages. Add a String field to `HTTPRequest` and `HTTPResponse` which contains a unique ID that joins them - see `Node::summarize` for an example of creating this. Associate the unique IDs with the corresponding `NetworkEventActor` names via a hashtable.
+* Send the `networkEvent` message when the HTTPRequest and HTTPResponse messages are received. Use the Firefox devtools code (onNetworkEvent) as a [reference](http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/webconsole.js#1283).
+* Implement the `getRequestHeaders`, `getRequestCookies`, `getRequestPostData`, `getReponseHeaders`, `getReponseCookies`, and `getResponseContent` messages for `NetworkEventActor`
