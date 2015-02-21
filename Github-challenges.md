@@ -28,7 +28,7 @@ If we use an external tool like [Critic](https://critic.hoppipolla.co.uk/), whic
 
 ## Search
 
-* The wiki is not searched by the search box at the top of the page, plus it's blocked from robot indexing, meaning you have to look manually through each page in the wiki for what you want.
+* The wiki is not searched by the search box at the top of the page, meaning you have to look manually through each page in the wiki for what you want or use `site:github.com/org/project` on external search engine queries.
 
 ## Attachments
 
