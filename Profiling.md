@@ -8,7 +8,7 @@ Then, run Servo on the desired size with profiling enabled:
  ./mach run --release -p 5 https://www.cnn.com/
 ```
 
-Once the page has loaded, hit ESC (or close the app) to exit. Profiling output will be provided, broken down by area of the browser and URL. For example, if you would like to profile loading Hacker News, you might get output of the form:
+Once the page has loaded, hit ESC (or close the app) to exit. Profiling output will be provided, broken down by area of the browser and URL. For example, if you would like to profile loading Hacker News, you might get output of the form below:
 ```
 [larsberg@lbergstrom servo]$ ./mach run --release -p 5 http://news.ycombinator.com/
 _category_                          _incremental?_ _iframe?_             _url_                  _mean (ms)_   _median (ms)_      _min (ms)_      _max (ms)_       _events_ 
@@ -26,6 +26,8 @@ Layout                                  yes          no      https://news.ycombi
 + Display List Construction             no           no      https://news.ycombinator.com/           3.4058          3.4058          3.4058          3.4058               1
 + Display List Construction             yes          no      https://news.ycombinator.com/           2.6722          2.6523          2.6374          2.7268               3
 ```
+
+In this example, when loading the page we performed one full layout and three incremental layout passes, for a total of (29.8497 + 11.0412 * 3) = 62.9733ms.
 
 ## Comparing Servo Layout to Gecko
 
