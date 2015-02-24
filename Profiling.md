@@ -27,4 +27,12 @@ Layout                                  yes          no      https://news.ycombi
 + Display List Construction             yes          no      https://news.ycombinator.com/           2.6722          2.6523          2.6374          2.7268               3
 ```
 
+## Comparing Servo Layout to Gecko
+
+There are no direct performance counters for the layout code in Gecko. Instead, use a sampling profiler (e.g., Instruments.app on OSX or perf on Linux) and sum the time spent in the `Reflow*` methods.
+
+## Comparing Servo Layout to Chrome
+
+There are no direct performance counters for the layout code in Chrome. Instead, use a sampling profiler (e.g., Instruments.app on OSX or perf on Linux) and sum the time spent in the `layout*` methods.
+
 
