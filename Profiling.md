@@ -3,7 +3,7 @@ First, ensure that you are building Servo in release (optimized) mode:
  ./mach build --release
 ```
 
-Then, run Servo on the desired size with profiling enabled:
+Then, run Servo on the desired site (URLs and local file paths are both supported) with profiling enabled:
 ```
  ./mach run --release -p 5 https://www.cnn.com/
 ```
