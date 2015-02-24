@@ -1,6 +1,7 @@
 * [[Design]] - notes about Servo's design
 * [[Meetings]] - notes, minutes, etc.  
 * [[Roadmap]] - work in progress and milestones
+* [[Profiling]] - tips on profiling Servo
 * [[Research]] - open questions
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
 * [Contributing](https://github.com/mozilla/servo/blob/master/CONTRIBUTING.md)
