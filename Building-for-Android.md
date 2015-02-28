@@ -3,38 +3,34 @@ We can create share object binaries for Android with in-tree Rust compiler.
 
 ## Set up toolchain
 
-At first,
-We need some android development tools like NDK, SDK and toolchain for cross-compile.
-Android NDK can be downloaded from http://developer.android.com/tools/sdk/ndk/index.html .
-Android SDK can be downloaded from http://developer.android.com/sdk/index.html .
-Install NDK and SDK refer to guideline on the website.
+First, we need some android development tools like the NDK, SDK, and toolchain, for cross-compiling.  
+The Android NDK can be downloaded from http://developer.android.com/tools/sdk/ndk/index.html.  
+The Android SDK can be downloaded from http://developer.android.com/sdk/index.html.  
+To install the NDK and SDK, refer to the guidelines on the website.
 
 First, create an Android toolchain from the NDK.
-Example command to setup standalone Android tool chain:
-```sh   
-'ndk root'/build/tools/make-standalone-toolchain.sh --platform="android-18" --install-dir='dir to install' --ndk-dir='ndk dir' --toolchain=arm-linux-androideabi-4.8 --arch=arm
-
-```
+Example command to setup standalone Android tool chain:  
+`'ndk root'/build/tools/make-standalone-toolchain.sh --platform="android-18" --install-dir='dir to install' --ndk-dir='ndk dir' --toolchain=arm-linux-androideabi-4.8 --arch=arm`
 
 Set the following environment variables while building.  (You may want to export them from a configuration file like `.bashrc`.)
 ```sh
-ANDROID_SDK=/path/to/sdk
-ANDROID_NDK=/path/to/ndk
-ANDROID_TOOLCHAIN=/path/to/toolchain
-PATH=$PATH:$ANDROID_TOOLCHAIN/bin # add the toolchain to your $PATH
+ANDROID_SDK="/path/to/sdk"
+ANDROID_NDK="/path/to/ndk"
+ANDROID_TOOLCHAIN="/path/to/toolchain"
+PATH="$PATH:$ANDROID_TOOLCHAIN/bin" # add the toolchain to your $PATH
 ```
 
-Install the Debian packages below.
+If you're on Debian (not Ubuntu), you may need to install the packages below.
 ```sh
 sudo apt-get install curl ia32-libs
 ```
 
-On Ubuntu you may need to do:
+If you're on Ubuntu, you may need to do:
 ```
 sudo apt-get install curl libc6:i386
 ```
 
-Or the OSX packages:
+If you're on OSX, install these packages:
 ```
 brew install nspr
 ```
@@ -43,7 +39,14 @@ brew install nspr
 ```sh
 git clone https://github.com/mozilla/servo.git
 cd servo
-ANDROID_TOOLCHAIN=/path/to/toolchain ANDROID_NDK=/path/to/ndk PATH=$PATH:/path/to/toolchain/bin ./mach build --android
+
+# make sure these env vars are set:
+export ANDROID_TOOLCHAIN="/path/to/toolchain"
+export ANDROID_NDK="/path/to/ndk"
+export PATH="$PATH:/path/to/toolchain/bin"
+
+# because you need those env vars for this command:
+./mach build --android
 ```
 
 ## Installing and running on-device
@@ -74,9 +77,9 @@ adb uninstall com.example.native_activity
 
 ## Installing and running in the emulator
 
-To set up the emulator, use the `android` tool installed with the SDK. Create a default Nexus7 device with an SDCard of size greater than 100MB. After creating it, open the filw ~/.android/avd/nexus7.avd/config.ini and change the `hw.dPad` and `hw.mainKeys` configuration files to `yes`.
+To set up the emulator, use the `android` tool installed with the SDK. Create a default Nexus7 device with an SDCard of size greater than 100MB. After creating it, open the file ~/.android/avd/nexus7.avd/config.ini and change the `hw.dPad` and `hw.mainKeys` configuration files to `yes`.
 
-Installing (note that we install using -s to install to the SDCard, as there is insufficient space in default device images on the main disk):
+Installation - note that we install using -s to install to the SDCard, as there is insufficient space in default device images on the main disk:
 ```
 cd ports/android
 adb install -s ServoAndroid-debug.apk
@@ -112,13 +115,14 @@ First, you will need to enable debugging in the project files by adding `android
 
 ```
 cd ports/android
-~/android-ndk-r9c/ndk-gdb --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb  --launch=android.app.NativeActivity --verbose
+~/android-ndk-r9c/ndk-gdb \
+    --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb \
+    --launch=android.app.NativeActivity \
+    --verbose
 ```
 
-To get symbols resolved, you may need to provide additional library paths:
-```
-set solib-search-path /Users/larsberg/servo-arm/src/platform/android/servo-android-glue/obj/local/armeabi/:/Users/larsberg/servo-arm/src/platform/android/servo-android-glue/libs/armeabi
-```
+To get symbols resolved, you may need to provide additional library paths:  
+`set solib-search-path /Users/larsberg/servo-arm/src/platform/android/servo-android-glue/obj/local/armeabi/:/Users/larsberg/servo-arm/src/platform/android/servo-android-glue/libs/armeabi`
 
 ## PandaBoard
 
@@ -127,11 +131,11 @@ http://releases.linaro.org/12.10/android/leb-panda
 
 
 ## Important Notices.
-- We uses freeglut of android version for window system.
-In this case, the application can be executed with android native application, not java app.
-The android freeglut has android_main internally and starts program from there so that we should link freeglut functions with rust-freeglut ffi functions to prevent program crash.
+- (This is outdated. We use glutin now.) We use freeglut's android version for the window system.
+Because of this, the application can be executed as an android native application, without using java to launch it.
+Android freeglut has android_main internally, and the program starts from there, so we should link freeglut functions with rust-freeglut ffi functions to prevent program crash.
 
-- Different to Linux or Mac, on Android, Servo's program entry is in the library, not executable. So we could not execute program with command line arguments. We had hacked the program entry for android. You can set environment argument with 'SERVO_URL' before program beginning to specify URLs to load. example:
+- Different from Linux or Mac, on Android, Servo's program entry is in the library, not executable. So we can't execute the program with command line arguments. To approximate command line arguments, we have a hack for program entry on android: You can set the environment variable 'SERVO_URL' before running the program to specify URLs to load. For example:
 ```sh
 export SERVO_URL=http://github.com/mozilla/servo
 ```
