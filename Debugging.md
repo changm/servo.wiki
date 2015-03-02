@@ -1,3 +1,11 @@
+### Debugging with gdb
+Just run servo with 'debug' option:
+
+    ./mach run --debug
+Now you can set breakpoints etc. To run browser specify URL, e.g.: 
+
+    r http://en.wikipedia.org
+
 ### Debugging task failure
 
 Task failure (e.g. `fail!`) results in a call to the C function `rust_fail`.  I wrote a [small script](https://gist.github.com/kmcallister/7047619) to automate the process of putting a breakpoint on this function to get a backtrace.  Use it like
