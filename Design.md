@@ -16,7 +16,6 @@ Servo is explicitly not aiming to create a full Web browser (except for demonstr
 Concurrency is the separation of tasks to provide interleaved execution. Parallelism is the simultaneous execution of multiple pieces of work in order to increase speed. Some ideas along these lines that we are exploring or plan to:
 
 * _Task-based architecture_. Major components in the system should be factored into actors with isolated heaps, with clear boundaries for failure and recovery. This will also encourage loose coupling throughout the system, enabling us to replace components for the purposes of experimentation and research. Implemented.
-* _Copy-on-write DOM_. In Servo, the DOM is a versioned data structure that is shared between the content (JavaScript) task and the layout task, allowing layout to run even while scripts are reading and writing DOM nodes. Partially implemented.
 * _Concurrent rendering_. Both rendering and compositing are separate threads, decoupled from layout in order to maintain responsiveness. The compositor thread manages its memory manually to avoid garbage collection pauses. Implemented.
 * _Tiled rendering_. We divide the screen into a grid of tiles and render each one in parallel. Tiling is needed for mobile performance regardless of its benefits for parallelism. Partially implemented.
 * _Layered rendering_. We divide the display list into subtrees whose contents can be retained on the GPU and render them in parallel. Partially implemented.
