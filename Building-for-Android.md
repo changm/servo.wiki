@@ -64,12 +64,12 @@ Running:
 ```
 adb shell
 export SERVO_URL=http://www.mozilla.com/
-am start com.example.native_activity/rust.glutin.MainActivity
+am start com.example.native_activity/android.app.NativeActivity
 ```
 
 Force-stop:
 ```
-adb shell am force-stop com.example.native_activity
+adb shell am force-stop com.example.native_activity/android.app.NativeActivity
 ```
 
 Uninstall:
