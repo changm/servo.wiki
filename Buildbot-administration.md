@@ -108,6 +108,33 @@ credentials need to go into /srv/pillar/
 - buildbot/master/master.cfg should add another type of build, hooked up in all the same ways as e.g., "mac1"
 - salt servo-master state.highstate
 
+# Making changes in general
+
+It's sometimes easiest to iterate on changes directly on servo-master.servo.org. I log into the machine and do:
+```
+cd /srv/salt
+git fetch origin
+git merge --ff-only origin/master
+```
+
+Then, if bors is not running anything, I will update the machines by doing:
+```
+salt servo-master state.highstate
+```
+
+ALWAYS verify that the services are working by looking at the tail of the logs at:
+```
+/home/servo/bors/bors.log 
+/home/servo/buildbot/master/twistd.log
+```
+
+If you make local edits to that tree, you can just do:
+```
+git commit -am
+git push origin master
+```
+And enter your credentials.
+
 # Seekrits
 
 Secret passwords and account information are stored at the following, secured location:
