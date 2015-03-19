@@ -40,8 +40,11 @@ Enable some or all of the following command line flags when debugging layout:
 
 * -y 1 Disable parallel layout.
 * -t 1 Disable parallel painting.
-* -Z bubble-widths Makes the bubble widths pass run separately, which can make it simpler to see what is going on.
 * -i Forces non-incremental layout. This can be useful to test if a layout bug is related to incremental layout.
+* -Z bubble-widths Makes the bubble widths pass run separately, which can make it simpler to see what is going on.
+* -Z dump-flow-tree Will dump the flow tree.
+* -Z dump-display-list Dumps the display list (with geometric information).
+* -Z relayout-event Prints information when there is a reflow event. 
 
 ## High level overview of the layout code:
 
