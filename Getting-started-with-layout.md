@@ -22,7 +22,8 @@ There are a number of ways to help out with the layout code:
 Creating minimal test cases can be time consuming, but following these steps generally works:
 
 * Find a page that displays correctly in Firefox but has layout bugs in Servo.
-* Save the page locally in Firefox, and confirm the locally saved version still displays fine in FF but not Servo.
+* Use the File: "Save Page As..." menu command in Firefox to save the page locally. Select the "Web page, complete" option in the Save dialog so images and stylesheets are included.  *(Firefox Nightly users: this will only work in a non-e10s window.)*
+* Confirm the locally saved version still displays fine in FF but not Servo.
 * Open the FF developer tools, and go to the Inspector tab.
 * Delete some nodes, re-save the web page and confirm that it is still working in FF but not Servo.
 * If you break the page in FF, you can ctrl-z to undo your element changes.
