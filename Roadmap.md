@@ -31,7 +31,7 @@ This roadmap outlines our 2015 planning and highlights both the rough goals for 
  * transforms
  * transitions
  * animations
- * tables: the rest of colspan, rowspan, percantage heights, and web-compat bugs
+ * tables: the rest of colspan, rowspan, percentage heights, and web-compat bugs
  * will-change
 
 ### Other
