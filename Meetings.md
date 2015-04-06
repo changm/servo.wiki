@@ -5,6 +5,7 @@ We have a Servo project meeting every Monday.  In odd [ISO-numbered](http://en.w
 Contributors outside the core Servo team generally don't join the video call, but can follow along as we write minutes in Etherpad.  The Etherpad link will be sent to the IRC channel and the minutes will appear here afterward.
 
 ## Meetings
+* [[Meeting-2015-04-06]] (homu; WebGL student project feedback; CSSWG reftests; PR queue; extracting dependencies)
 * [[Meeting-2015-03-30]] (PR queue; Q2 projects; servo-shell by default?; Q1 cleanup)
 * [[Meeting-2015-03-16]] (Android nightlies; Q2 focus; testing strategies; usability; layout direction; Rust upgrade blocked)
 * [[Meeting-2015-03-02]] (Good first layout issues; memory leaks; recruiting)
