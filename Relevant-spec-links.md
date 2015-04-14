@@ -3,6 +3,13 @@ The general rules are:
 1. Prefer WHATWG specifications over W3C ones
 2. If you have to use a W3C spec, always use the Editor's Draft
 
+## WHATWG
+
+* Use HTTPS
+* If you're linking to 'multipage', don't include the page in the URL since the page is not stable. e.g.:
+ * `https://html.spec.whatwg.org/multipage/#root-element` instead of
+ * `https://html.spec.whatwg.org/multipage/infrastructure.html#root-element`
+
 ## Spec links
 
 * HTML living standard: http://www.whatwg.org/specs/web-apps/current-work/multipage/
