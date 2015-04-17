@@ -1,16 +1,27 @@
-The general rules are:
+# Source
 
-1. Prefer WHATWG specifications over W3C ones
-2. If you have to use a W3C spec, always use the Editor's Draft
+* Prefer WHATWG specifications over W3C ones
 
 ## WHATWG
 
 * Use HTTPS
-* If you're linking to 'multipage', don't include the page in the URL since the page is not stable. e.g.:
+
+## W3C
+
+* Always use the Editor's Draft
+
+# Multipages
+
+If you're linking to 'multipage', don't include the page in the URL since the page is not stable. e.g.:
+
+* WHATWG
  * `https://html.spec.whatwg.org/multipage/#root-element` instead of
  * `https://html.spec.whatwg.org/multipage/infrastructure.html#root-element`
+* W3C
+ * `http://www.w3.org/html/wg/drafts/html/master/#introduction-16` instead of
+ * `http://www.w3.org/html/wg/drafts/html/master/rendering.html#introduction-16`
 
-## Spec links
+# Spec links
 
 * HTML living standard: http://www.whatwg.org/specs/web-apps/current-work/multipage/
 * DOM living standard: http://dom.spec.whatwg.org/
@@ -29,7 +40,7 @@ The general rules are:
   * HTML Imports: http://w3c.github.io/webcomponents/spec/imports/
   * Custom Elements: http://w3c.github.io/webcomponents/spec/custom/
 
-## CSS 2
+# CSS 2
 
 CSS 2 is a special snowflake. Some, but not all, of its chapters are superseded by newer Level 3+ documents. Look at CSS 2 for the feature-set to prioritize, but at the new specs (which are often more detailed and precise) for implementation. Consider the stability of the spec before implementing new features.
 
