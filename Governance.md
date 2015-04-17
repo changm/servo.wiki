@@ -1,6 +1,6 @@
 # Governance
 
-Like most Research projects, we are not large enough to follow the full [Mozilla Module Owner](https://wiki.mozilla.org/Modules) guidelines. For questions about the project, please contact @larsbergstrom and @metajack; whomever is around will be happy to answer your question or take action, as required.
+The Servo project follows the [Mozilla Module Owner](https://wiki.mozilla.org/Modules) guidelines. Module owners are @larsbergstrom and @metajack; peers are @pcwalton.
 
 # Commit access
 
