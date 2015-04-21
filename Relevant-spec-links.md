@@ -36,7 +36,7 @@ If you're linking to 'multipage', don't include the page in the URL since the pa
   * CSS 2: http://dev.w3.org/csswg/css2/
 * [WebComponents](https://w3c.github.io/webcomponents/explainer/)
   * Shadow DOM: https://w3c.github.io/webcomponents/spec/shadow/
-  * HTML Templates: https://dvcs.w3.org/hg/webcomponents/raw-file/tip/spec/templates/index.html
+  * HTML Templates: https://html.spec.whatwg.org/multipage/#the-template-element
   * HTML Imports: https://w3c.github.io/webcomponents/spec/imports/
   * Custom Elements: https://w3c.github.io/webcomponents/spec/custom/
 
