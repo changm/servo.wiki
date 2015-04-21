@@ -7,24 +7,20 @@ This roadmap outlines our 2015 planning and highlights both the rough goals for 
 
 Longer-term, we plan to incrementally replace components in Gecko with ones written in Rust and shared with Servo. We are still evaluating plans to ship Servo as a standalone product, and are focusing on the mobile and embedded spaces rather than a full desktop browser experience in the next two years.
 
-## Q1 2015
+## Q2 2015
+   * Increase Servo quality - pass more feature tests; improve performance; work on more sites; SMup
+   * Improve Servo demoability - browser.html-style UI; visibly distinguishing example apps; Android
+   * Make a Rust component work inside of Gecko
 
-   * Extensive CSS property coverage (> 70%)
-   * Android browser and APK
-   * OSX and Linux platform daily builds of "miniservo"
-   * Get the browser "safe enough" to use for basic browsing scenarios
+### Detailed items
+
    * Identify and begin building a Rust component inside of Firefox
+   * Performance tuning
    * Begin reporting and tracking Servo's Web Platform conformance, performance, and power usage over time
    * Initial fragmentation (multicol)
    * Initial flexbox
    * Upgrade SpiderMonkey
    * Zero-copy HTML & CSS parsing
-
-## Q2 2015
-
-   * Create dynamic test suite
-   * Add high impact platform features
-   * Add a Rust component to Gecko
 
 ## Critical 2015 work
 
