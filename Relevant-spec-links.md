@@ -23,22 +23,22 @@ If you're linking to 'multipage', don't include the page in the URL since the pa
 
 # Spec links
 
-* HTML living standard: http://www.whatwg.org/specs/web-apps/current-work/multipage/
-* DOM living standard: http://dom.spec.whatwg.org/
+* HTML living standard: https://html.spec.whatwg.org/multipage/
+* DOM living standard: https://dom.spec.whatwg.org/
 * DOM Level 3 Events: https://dvcs.w3.org/hg/dom3events/raw-file/tip/html/DOM3-Events.html
-* Quirks mode: http://quirks.spec.whatwg.org/
-* URL: http://url.spec.whatwg.org/
-* Encoding: http://encoding.spec.whatwg.org/
-* MIME sniffing: http://mimesniff.spec.whatwg.org/
+* Quirks mode: https://quirks.spec.whatwg.org/
+* URL: https://url.spec.whatwg.org/
+* Encoding: https://encoding.spec.whatwg.org/
+* MIME sniffing: https://mimesniff.spec.whatwg.org/
 * CSS editor’s drafts: http://dev.w3.org/csswg/
   * Status of each spec: http://www.w3.org/Style/CSS/current-work
   * CSSOM: http://dev.w3.org/csswg/cssom/
   * CSS 2: http://dev.w3.org/csswg/css2/
-* [WebComponents](http://w3c.github.io/webcomponents/explainer/)
-  * Shadow DOM: http://w3c.github.io/webcomponents/spec/shadow/
+* [WebComponents](https://w3c.github.io/webcomponents/explainer/)
+  * Shadow DOM: https://w3c.github.io/webcomponents/spec/shadow/
   * HTML Templates: https://dvcs.w3.org/hg/webcomponents/raw-file/tip/spec/templates/index.html
-  * HTML Imports: http://w3c.github.io/webcomponents/spec/imports/
-  * Custom Elements: http://w3c.github.io/webcomponents/spec/custom/
+  * HTML Imports: https://w3c.github.io/webcomponents/spec/imports/
+  * Custom Elements: https://w3c.github.io/webcomponents/spec/custom/
 
 # CSS 2
 
