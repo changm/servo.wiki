@@ -18,3 +18,83 @@ Now add corresponding filename, lineNumber, and columnNumber fields to the `LogM
 * Create a `NetworkEventActor` actor in the devtools crate that stores the request and response information transmitted in the new messages. Add a String field to `HTTPRequest` and `HTTPResponse` which contains a unique ID that joins them - see `Node::summarize` for an example of creating this. Associate the unique IDs with the corresponding `NetworkEventActor` names via a hashtable.
 * Send the `networkEvent` message when the HTTPRequest and HTTPResponse messages are received. Use the Firefox devtools code (onNetworkEvent) as a [reference](http://mxr.mozilla.org/mozilla-central/source/toolkit/devtools/server/actors/webconsole.js#1283).
 * Implement the `getRequestHeaders`, `getRequestCookies`, `getRequestPostData`, `getReponseHeaders`, `getReponseCookies`, and `getResponseContent` messages for `NetworkEventActor`
+
+---
+
+**Other useful information**
+Live packet dumps captured from a Firefox session. This is ideally what the messages that Servo's server sends to Firefox should resemble:
+```
+{
+  "from": "server1.conn0.consoleActor2",
+  "type": "networkEvent",
+  "eventActor": {
+    "actor": "server1.conn0.netEvent45",
+    "startedDateTime": "2015-04-22T20:47:08.545Z",
+    "url": "https://aus4.mozilla.org/update/3/Firefox/40.0a1/20150421152828/Darwin_x86_64-gcc3/en-US/default/Darwin%2013.4.0/default/default/update.xml?force=1",
+    "method": "GET",
+    "isXHR": true,
+    "private": false
+  }
+}
+
+{
+  "from": "server1.conn0.netEvent45",
+  "type": "networkEventUpdate",
+  "updateType": "requestCookies",
+  "cookies": 4
+}
+
+{
+  "from": "server1.conn0.netEvent45",
+  "type": "networkEventUpdate",
+  "updateType": "responseStart",
+  "response": {
+    "httpVersion": "HTTP/1.1",
+    "remoteAddress": "63.245.217.43",
+    "remotePort": 443,
+    "status": "200",
+    "statusText": "OK",
+    "headersSize": 337,
+    "discardResponseBody": true
+  }
+}
+
+{
+  "from": "server1.conn0.netEvent45",
+  "type": "networkEventUpdate",
+  "updateType": "securityInfo",
+  "state": "secure"
+}
+
+{
+  "from": "server1.conn0.netEvent45",
+  "type": "networkEventUpdate",
+  "updateType": "responseHeaders",
+  "headers": 9,
+  "headersSize": 337
+}
+
+{
+  "from": "server1.conn0.netEvent45",
+  "type": "networkEventUpdate",
+  "updateType": "responseCookies",
+  "cookies": 0
+}
+
+{
+  "from": "server1.conn0.netEvent45",
+  "type": "networkEventUpdate",
+  "updateType": "eventTimings",
+  "totalTime": 798
+}
+
+{
+  "from": "server1.conn0.netEvent45",
+  "type": "networkEventUpdate",
+  "updateType": "responseContent",
+  "mimeType": "text/xml; charset=utf-8",
+  "contentSize": 0,
+  "transferredSize": 42,
+  "discardResponseBody": true
+}
+```
