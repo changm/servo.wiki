@@ -39,6 +39,7 @@ If you're linking to 'multipage', don't include the page in the URL since the pa
   * HTML Templates: https://html.spec.whatwg.org/multipage/#the-template-element
   * HTML Imports: https://w3c.github.io/webcomponents/spec/imports/
   * Custom Elements: https://w3c.github.io/webcomponents/spec/custom/
+* SVG: https://svgwg.org/svg2-draft/
 
 # CSS 2
 
