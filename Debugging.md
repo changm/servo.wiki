@@ -1,10 +1,18 @@
 ### Debugging with gdb
+
 Just run servo with 'debug' option:
 
     ./mach run --debug
 Now you can set breakpoints etc. To run browser specify URL, e.g.: 
 
     r http://en.wikipedia.org
+
+## Debugging with rr
+
+There are also mach commands for running Servo under [rr](http://rr-project.org/):
+
+   ./mach rr-record
+   ./mach rr-replay
 
 ### Debugging task failure
 
