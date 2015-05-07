@@ -11,8 +11,8 @@ Now you can set breakpoints etc. To run browser specify URL, e.g.:
 
 There are also mach commands for running Servo under [rr](http://rr-project.org/):
 
-   ./mach rr-record
-   ./mach rr-replay
+    ./mach rr-record
+    ./mach rr-replay
 
 ### Debugging task failure
 
