@@ -24,17 +24,17 @@ PATH="$PATH:$ANDROID_TOOLCHAIN/bin" # add the toolchain to your $PATH
 
 If you're on Debian (not Ubuntu), you may need to install the packages below.
 ```sh
-sudo apt-get install curl ia32-libs
+sudo apt-get install curl ia32-libs ant
 ```
 
 If you're on Ubuntu, you may need to do:
 ```
-sudo apt-get install curl libc6:i386
+sudo apt-get install curl libc6:i386 ant
 ```
 
 If you're on OSX, install these packages:
 ```
-brew install nspr
+brew install nspr ant
 ```
 
 ## Build Servo
