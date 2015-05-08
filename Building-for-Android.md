@@ -8,7 +8,7 @@ First, we need some android development tools like the NDK, SDK, and toolchain, 
 - The Android NDK can be downloaded from http://developer.android.com/tools/sdk/ndk/index.html.  
 - The Android SDK can be downloaded from http://developer.android.com/sdk/index.html.  
 
-To install the NDK and SDK, refer to the guidelines on the website.
+To install the NDK and SDK, refer to the guidelines on the website. When you install the SDK, run the UI tool at `tools/android` and update the SDK in order to install a full set of Android libraries. You may use the Android-18 platform. From the commandline, you may also do `tools/android - update sdk --no-ui`.
 
 First, create an Android toolchain from the NDK.
 Example command to setup standalone Android tool chain:  
