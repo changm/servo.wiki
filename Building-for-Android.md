@@ -64,12 +64,12 @@ Running:
 ```
 adb shell
 export SERVO_URL=http://www.mozilla.com/
-am start com.example.native_activity/android.app.NativeActivity
+am start com.example.native_activity/rust.glutin.MainActivity
 ```
 
 Force-stop:
 ```
-adb shell am force-stop com.example.native_activity/android.app.NativeActivity
+adb shell am force-stop com.example.native_activity/rust.glutin.MainActivity
 ```
 
 Uninstall:
@@ -91,7 +91,7 @@ Running:
 ```
 adb shell
 export SERVO_URL=http://www.mozilla.com/
-am start com.example.ServoAndroid/android.app.NativeActivity
+am start com.example.ServoAndroid/rust.glutin.MainActivity
 ```
 
 Force-stop:
@@ -119,7 +119,7 @@ First, you will need to enable debugging in the project files by adding `android
 cd ports/android
 ~/android-ndk-r9c/ndk-gdb \
     --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb \
-    --launch=android.app.NativeActivity \
+    --launch=rust.glutin.MainActivity \
     --verbose
 ```
 
