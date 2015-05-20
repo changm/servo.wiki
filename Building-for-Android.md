@@ -55,6 +55,7 @@ export PATH="$PATH:/path/to/toolchain/bin"
 
 Installing:
 ```
+adb push resources /sdcard/servo
 cd components/servo/target/arm-linux-androideabi
 cp servo servo.apk
 adb install servo.apk
