@@ -3,7 +3,6 @@ Servo has a test suite which runs on every reviewed pull request, via [bors-serv
 You can run the test suite yourself through these `./mach` commands:
 
 * `./mach test`: Runs all the Servo tests. 
-* `./mach test-content`: Loads the pages from `src/test/html/content/` inside headless Servo instances.  These contain JavaScript to exercise various parts of our DOM implementation and its JavaScript bindings.
 * `./mach test-ref`: Renders pages from `src/test/ref/` to image files using CPU and then GPU rendering.  These come in pairs which use different HTML/CSS that should render identically.  The test harness will compare the image files to make sure they match.
 * `./mach test-ref --kind cpu`: The same as `./mach test-ref`, but only using the CPU.
 * `./mach test-ref --kind gpu`: The same as `./mach test-ref`, but only using the GPU.
