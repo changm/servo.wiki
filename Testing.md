@@ -8,6 +8,7 @@ You can run the test suite yourself through these `./mach` commands:
 * `./mach test-ref --kind gpu`: The same as `./mach test-ref`, but only using the GPU.
 * `./mach test-unit`: Runs unit tests (functions tagged with `#[test]`) inside Servo and its dependencies.  May also run ref or content tests depending on your platform.
 * `./mach test-wpt`: Runs the [web platform tests](https://github.com/w3c/web-platform-tests) on Servo. [More information](https://github.com/mozilla/servo/wiki/Running-Web-Platform-Tests-on-Servo)
+* `./mach test-css` Runs a subset of the [CSS WG tests](http://www.w3.org/Style/CSS/Test/) (mostly reftests) on Servo. Uses the same harnesses as the web-platform-tests and the further information there still applies.
 
 ## Reftests
 
