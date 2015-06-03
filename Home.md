@@ -10,6 +10,7 @@
 * [[Testing]]
 * [[Tools]]
 * [[Building for Android]]
+* [[Building on ARM desktop Linux]]
 * [[Coding standards]]
 * [[Relevant-spec-links]] - List of the web specifications to use as references while implementing servo
 * [[Videos and presentations]] - About servo and some general background on browser implementation
