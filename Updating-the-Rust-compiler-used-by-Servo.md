@@ -25,7 +25,7 @@ OSX:
 
 1. Upload the binary produced to the s3 bucket:
     ```
-    s3cmd put dist/rust-* s3://servo-rust/0935beba717bf6d3b54ad1b2eace359dea5dfca0/
+    s3cmd put dist/rust* s3://servo-rust/0935beba717bf6d3b54ad1b2eace359dea5dfca0/
     ```
 
 # Updating the Rust compiler version used in Servo
