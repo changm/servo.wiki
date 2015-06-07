@@ -34,6 +34,20 @@ Once a build has been uploaded, the SHA of the head commit from our Rust fork ne
 
 All of our updates are done against a branch named `rustup_DATE`, which should be created using the date when we started performing the Rust upgrade.
 
+# Creating a good Linux host
+
+Since rustc takes a dynamic dependency on GLIBC on Linux, you need to be careful with the host version of GLIBC when generating these binaries. I recommend the following steps:
+
+1. Install Ubuntu 12.04 LTS. This version has a GLIBC 2.15, which is old enough for even the most out-of-date of our Linux developers.
+
+2. Install gcc-4.7 and g++-4.7. You will also need to `sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.7 60 --slave /usr/bin/g++ g++ /usr/bin/g++-4.7` to make 4.7 the default instead of 4.6.3.
+
+3. Install the Rust depedendencies listed at: https://github.com/rust-lang/rust/.
+
+4. Install the Android NDK (link available at https://github.com/servo/servo/wiki/Building-for-Android; note that the SDK is NOT required!).
+
+At this point, you should have a machine that has the proper basic system dependencies to build a snapshot.
+
 # Updating dependencies
 
 Servo's dependencies fall into two categories:
