@@ -2,7 +2,7 @@
 
 The Servo project follows the [Mozilla Module Owner](https://wiki.mozilla.org/Modules) guidelines. Module owners are @larsbergstrom and @metajack; peers are @pcwalton and @jdm.
 
-# Commit access
+# Reviewer access
 
 After demonstrated competence not only at writing code for a component of Servo, but also at reviewing code within that component, we will consider granting review / merge privileges to new members. If you would like to consider having these permissions, please bring it up with @larsbergstrom and @metajack, and they will verify with the current unofficial component owner before granting review / merge privilege.
 
