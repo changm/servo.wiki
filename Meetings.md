@@ -5,6 +5,7 @@ We have a Servo project meeting every Monday.  In odd [ISO-numbered](http://en.w
 Contributors outside the core Servo team generally don't join the video call, but can follow along as we write minutes in Etherpad.  The Etherpad link will be sent to the IRC channel and the minutes will appear here afterward.
 
 ## Meetings
+* [[Meeting-2015-06-08]] (Friend of the Tree; Whistler training; rust-geom; Cargo; graphics APIs)
 * [[Meeting-2015-06-01]] (Critic; SpiderMonkey upgrade; Rust upgrade; Devops; Reviewable perf; Interns)
 * [[Meeting-2015-05-18]] (Glutin, embedding, Whistler, RTL status)
 * [[Meeting-2015-05-11]] (Animations/Transitions; PR handling; Whistler; rust-in-gecko; image libraries; Rust upgrade)
