@@ -2,7 +2,7 @@
 
 Just run servo with 'debug' option:
 
-    ./mach run --debug
+    ./mach run --dev --debug
 Now you can set breakpoints etc. To run browser specify URL, e.g.: 
 
     r http://en.wikipedia.org
