@@ -9,7 +9,6 @@ Contributors outside the core Servo team generally don't join the video call, bu
 * [[Whistler-Houdini1]]
 * [[Whistler-Houdini2]]
 * [[Whistler-FFOS]]
-* [[Whistler-E10S]]
 * [[Whistler-Necko]]
 * [[Whistler-GFX]]
 * [[Whistler-Bugzilla]]
