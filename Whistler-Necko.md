@@ -57,7 +57,7 @@
 - jason: A C library?
 - pcwalton: Nope! Fully Rust; named "hyper", driven by seanmonstar (from FF accounts). It's used by most of the Rust community. It's maturing. No http/2 support yet; https through openssl. Does not have pipelining yet.
 - daniel: Yes, skip that.
-- pcwalton: Needs pooling badly. We're trying to add support for it in Servo (it just landed in Serov). Uses threadpool-based network design. Uses hyper under the hood.
+- pcwalton: Needs pooling badly. We're trying to add support for it in Servo (it just landed in Servo). Uses threadpool-based network design. Uses hyper under the hood.
 - jason: Caching layer?
 - pcwalton: Not for anything other than images.
 - jack: If so, just the most minimal thing right now.
