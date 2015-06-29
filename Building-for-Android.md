@@ -12,7 +12,7 @@ To install the NDK and SDK, refer to the guidelines on the website. When you ins
 
 First, create an Android toolchain from the NDK.
 Example command to setup standalone Android tool chain:  
-`'ndk root'/build/tools/make-standalone-toolchain.sh --platform="android-18" --toolchain=arm-linux-androideabi-4.8 --install-dir='dir to install' --ndk-dir='ndk dir' --toolchain=arm-linux-androideabi-4.8 --arch=arm`
+`'ndk root'/build/tools/make-standalone-toolchain.sh --platform="android-18" --toolchain=arm-linux-androideabi-4.8 --install-dir='dir to install' --ndk-dir='ndk dir' --arch=arm`
 
 Set the following environment variables while building.  (You may want to export them from a configuration file like `.bashrc`.)
 ```sh
