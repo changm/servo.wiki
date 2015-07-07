@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Meeting-2015-07-06]] (Reviewable; benchmarking DOM/layout interaction; Rust/Servo training materials)
 * [[Whistler-Houdini1]]
 * [[Whistler-Houdini2]]
 * [[Whistler-FFOS]]
