@@ -76,7 +76,8 @@ sudo launchctl load -w /Library/LaunchDaemons/com.saltstack.salt.minion.plist
 install xcode 5.1.1 from developer.apple.com
 sudo xcodebuild -license (and agree)
 set screen resolution to 1280x960 or else reftests will fail randomly
-Create a standard user named 'Tom Servo', give him the same password as admin below, and log in. LEAVE LOGGED IN (else reftests will fail)
+Create a standard user named 'Tom Servo', give him the same password as admin below, and log in. 
+Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
 
 ```
 
