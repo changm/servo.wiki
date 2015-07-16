@@ -81,6 +81,16 @@ Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
 
 ```
 
+## OSX maxfiles
+
+The default OSX `maxfiles` setting is too small for our web platform tests runs and needs to be increased, as below. This may need to be re-performed after OS upgrades (even dot-releases), as Apple tends to reset all the things.
+
+```
+echo 'kern.maxfiles=20480' | sudo tee -a /etc/sysctl.conf
+echo -e 'limit maxfiles 8192 20480\nlimit maxproc 1000 2000' | sudo tee -a /etc/launchd.conf
+echo 'ulimit -n 4096' | sudo tee -a /etc/profile
+```
+
 ## Enabling a build slave for the first time
 
 On master use `salt-key -L` to list pending minon keys. Then use `salt-key -a KEY` to accept new minion keys.
