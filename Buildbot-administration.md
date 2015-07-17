@@ -86,7 +86,7 @@ Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
 The default OSX `maxfiles` setting is too small for our web platform tests runs and needs to be increased, as below. This may need to be re-performed after OS upgrades (even dot-releases), as Apple tends to reset all the things.
 
 ```
-echo 'kern.maxfiles=20480' | sudo tee -a /etc/sysctl.conf
+echo 'kern.maxfiles=60000\nkern.maxfilesperproc=20000\nkern.ipc.somaxconn=2048' | sudo tee -a /etc/sysctl.conf
 echo -e 'limit maxfiles 8192 20480\nlimit maxproc 1000 2000' | sudo tee -a /etc/launchd.conf
 echo 'ulimit -n 10240' | sudo tee -a /etc/profile
 ```
