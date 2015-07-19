@@ -56,7 +56,7 @@ export PATH="$PATH:/path/to/toolchain/bin"
 Installing:
 ```
 adb push resources /sdcard/servo
-cd components/servo/target/arm-linux-androideabi
+cd target/arm-linux-androideabi
 cp servo servo.apk
 adb install servo.apk
 ```
@@ -85,7 +85,7 @@ To set up the emulator, use the `android` tool installed with the SDK. Create a 
 Installation - note that we install using -s to install to the SDCard, as there is insufficient space in default device images on the main disk:
 ```
 adb push resources /sdcard/servo
-cd components/servo/target/arm-linux-androideabi
+cd target/arm-linux-androideabi
 cp servo servo.apk
 adb install -s servo.apk
 ```
@@ -119,7 +119,7 @@ adb logcat
 First, you will need to enable debugging in the project files by adding `android:debuggable="true"` to the `application` tag in AndroidManifest.xml and changing the calls to `ndk-build` in Makefile to pass `NDK_DEBUG=1`.
 
 ```
-cd components/servo/target/arm-linux-androideabi
+cd target/arm-linux-androideabi
 ~/android-ndk-r9c/ndk-gdb \
     --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb \
     --launch=rust.glutin.MainActivity \
