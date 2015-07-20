@@ -52,7 +52,6 @@ CSS 2 is a special snowflake. Some, but not all, of its chapters are superseded
 * [Chapter 7. Media types](http://dev.w3.org/csswg/css2/media.html) → [Media Queries](http://dev.w3.org/csswg/mediaqueries/) and [CSS Conditional Rules](http://dev.w3.org/csswg/css-conditional/)
 * [Chapter 10. Visual formatting model details](http://dev.w3.org/csswg/css2/visudet.html)
   * *Preferred (minimum) width*, *shrink-to-fit* → [CSS Intrinsic & Extrinsic Sizing](http://dev.w3.org/csswg/css-sizing/)
-  * Sizing of replaced elements → [CSS Image Values and Replaced Content, Chapter 5. Sizing Images and Objects in CSS](http://dev.w3.org/csswg/css-images-3/#sizing)
 * [Chapter 11. Visual effects](http://dev.w3.org/csswg/css2/visufx.html)
   * [Section 11.1.1. Overflow: the 'overflow' property](http://dev.w3.org/csswg/css2/visufx.html#overflow) → [CSS Overflow](http://dev.w3.org/csswg/css-overflow/)
   * [Section 11.1.2. Clipping: the 'clip' property](http://dev.w3.org/csswg/css2/visufx.html#clipping) → [CSS Masking, Appendix A. The deprecated clip property](http://dev.w3.org/fxtf/css-masking-1/#clip-property)
