@@ -56,7 +56,7 @@ CSS 2 is a special snowflake. Some, but not all, of its chapters are superseded
   * [Section 11.1.1. Overflow: the 'overflow' property](http://dev.w3.org/csswg/css2/visufx.html#overflow) → [CSS Overflow](http://dev.w3.org/csswg/css-overflow/)
   * [Section 11.1.2. Clipping: the 'clip' property](http://dev.w3.org/csswg/css2/visufx.html#clipping) → [CSS Masking, Appendix A. The deprecated clip property](http://dev.w3.org/fxtf/css-masking-1/#clip-property)
 * [Chapter 12. Generated content, automatic numbering, and lists](http://dev.w3.org/csswg/css2/generate.html)
-  * 12.4 *Automatic counters and numbering* and 12.5. *Lists* → [CSS Lists and Counters](http://dev.w3.org/csswg/css-lists/)
+  * 12.4 *Automatic counters and numbering* and 12.5. *Lists* → [CSS Lists and Counters](http://dev.w3.org/csswg/css-lists/) (but don’t use [Section 7. Positioning Markers](https://drafts.csswg.org/css-lists/#positioning-markers) yet)
   * Values of `list-style-type` → [CSS Counter Styles](http://dev.w3.org/csswg/css-counter-styles/)
 * [Chapter 13. Paged Media](http://dev.w3.org/csswg/css2/page.html) → [CSS Paged Media](http://dev.w3.org/csswg/css-page/) and [CSS Fragmentation](http://dev.w3.org/csswg/css-break/)
 * [Chapter 14. Colors and Backgrounds](http://dev.w3.org/csswg/css2/colors.html) → [CSS Color](http://dev.w3.org/csswg/css-color/) and [CSS Backgrounds and Borders](http://dev.w3.org/csswg/css-backgrounds/)
