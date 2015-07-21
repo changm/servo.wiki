@@ -81,6 +81,21 @@ Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
 
 ```
 
+## OSX OpenSSL
+
+We currently dynamically link against OpenSSL, which is amazingly old on OSX. To update it, do:
+```
+brew update
+brew install openssl
+brew link --force openssl
+```
+If `openssl version` still reports a very old version (i.e., one that isn't the same as homebrew just installed), you will need to override a final symlink:
+```
+sudo rm /usr/bin/openssl
+sudo ln -s /usr/local/Cellar/openssl/VERSION/bin/openssl /usr/bin/openssl
+```
+
+
 ## OSX maxfiles
 
 The default OSX `maxfiles` setting is too small for our web platform tests runs and needs to be increased, as below. This may need to be re-performed after OS upgrades (even dot-releases), as Apple tends to reset all the things.
