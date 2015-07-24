@@ -24,15 +24,13 @@ Script task:
 
 ### Miscellaneous, useful projects
 
-* [EASY] Make devtools server port configurable (turn --devtools boolean arg into one that takes a string)
-* [Report live JS errors/console messages to remote console](https://github.com/servo/servo/wiki/Developer-tools-student-project)
-* [Report cached JS errors/console messages to remote console](https://github.com/servo/servo/wiki/Developer-tools-student-project)
 * Report live CSS errors to remote console
 * [Report cached CSS errors to remote console](https://github.com/servo/servo/wiki/Devtools-CSS-errors)
 * Create new, exciting tools outside of the standard set - [simple power monitor example](https://gist.github.com/jdm/873de0d028f5acf9bcc5)
 
 # Useful links
 
+https://developer.mozilla.org/en-US/docs/Tools/Web_Console/remoting
 https://wiki.mozilla.org/Remote_Debugging_Protocol_Stream_Transport
 https://wiki.mozilla.org/Remote_Debugging_Protocol
 
