@@ -8,6 +8,7 @@
 * [[Github & Critic PR handling 101]]
 * [[Debugging]]
 * [[Testing]]
+* [[Devtools]] - using Firefox's Devtools to troubleshoot pages in Servo
 * [[Tools]]
 * [[Building for Android]]
 * [[Building on ARM desktop Linux]]
