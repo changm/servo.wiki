@@ -73,3 +73,7 @@ When upgrading Servo to a new version of Rust, use the following steps to update
 7. After the changes are reviewed and merged, remove the `.cargo/config` `paths` entry and then use `cargo update SUBMODULE -p HASH` to update Servo to use the updated dependency.
 
 8. Either push your new changes to Servo's `rustup_DATE` branch or open a PR, if you do not have push access to the Servo repo. Note that we review all Rust upgrade changes at once at the end when it is about to be landed rather than incrementally as the upgrade progresses, in order to bias towards speed of getting the new build up and running.
+
+# Testing
+
+To test whether a snapshot was built correctly, copy it into the local `servo` directory and attempt to build Servo.
