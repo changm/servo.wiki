@@ -25,6 +25,7 @@
 * [[Incremental flow tree construction]]
 * [[Layout Overview]]
 * [[Student projects]]
+* [[Tag label names and definitions]]
 
 Random notes
 
