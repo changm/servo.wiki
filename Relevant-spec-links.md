@@ -1,3 +1,5 @@
+**Note:** The spec list at https://platform.html5.org/ attempts to provide links to all relevant specs using the guidelines documented on this page; cases where it currently doesn’t merit a [pull request](https://github.com/whatwg/platform.html5.org/pulls) or [issue report](https://github.com/whatwg/platform.html5.org/issues).
+
 # Source
 
 * Prefer WHATWG specifications over W3C ones
