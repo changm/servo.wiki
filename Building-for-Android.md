@@ -5,8 +5,8 @@ We can create share object binaries for Android with in-tree Rust compiler.
 
 First, we need some android development tools like the NDK, SDK, and toolchain, for cross-compiling:
 
-- The Android NDK can be downloaded from http://developer.android.com/tools/sdk/ndk/index.html.  
-- The Android SDK can be downloaded from http://developer.android.com/sdk/index.html.  
+- The Android NDK can be downloaded from http://developer.android.com/ndk/downloads/index.html
+- The Android SDK can be downloaded from http://developer.android.com/sdk/index.html
 
 To install the NDK and SDK, refer to the guidelines on the website. When you install the SDK, run the UI tool at `tools/android` and update the SDK in order to install a full set of Android libraries. You may use the Android-18 platform. From the commandline, you may also do `tools/android - update sdk --no-ui`.
 
