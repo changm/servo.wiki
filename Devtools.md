@@ -4,7 +4,7 @@ Servo can connect to [Firefox's Developer Tools](https://developer.mozilla.org/e
 
 You can use the `--devtools` option to have Servo open a Devtools port for you. For example:
 
-    ./mach run --devtools 6000 --release http://localhost:8000
+    ./mach run --devtools 6000 --release http://mozilla.org
 
 ## Connecting via WebIDE
 
