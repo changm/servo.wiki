@@ -4,7 +4,7 @@ The Rust compiler is prebuilt for Servo, targeting our main host platforms (OSX 
 
 To create a new cached Rust compiler:
 
-1. Fetch the latest upstream changes
+1. Fetch the latest upstream changes from a checkout of `git@github.com:rust-lang/rust.git`
     ```
     git fetch upstream
     ```
@@ -14,7 +14,7 @@ To create a new cached Rust compiler:
     git checkout 0935beba717bf6d3b54ad1b2eace359dea5dfca0
     ```
 
-1. Build with cross-compilation enabled. Linux (MUST have GLIBC version 2.17 installed locally!):
+1. Build with cross-compilation enabled. Linux (MUST have GLIBC version 2.17 installed locally!). Include the path to an Android NDK obtained following the directions on https://github.com/servo/servo/wiki/Building-for-Android. 
     ```
     ./configure --host=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu --target=arm-linux-androideabi --disable-llvm-assertions --android-cross-path=/home/larsberg/ndk-standalone && make clean ; make -j4 rustc-stage2 && make dist
     ```
