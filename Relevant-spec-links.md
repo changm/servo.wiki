@@ -27,7 +27,7 @@ If you're linking to 'multipage', don't include the page in the URL since the pa
 
 * HTML living standard: https://html.spec.whatwg.org/multipage/
 * DOM living standard: https://dom.spec.whatwg.org/
-* DOM Level 3 Events: https://dvcs.w3.org/hg/dom3events/raw-file/tip/html/DOM3-Events.html
+* UI Events (formerly DOM Level 3 Events): https://w3c.github.io/uievents/
 * Quirks mode: https://quirks.spec.whatwg.org/
 * URL: https://url.spec.whatwg.org/
 * Encoding: https://encoding.spec.whatwg.org/
