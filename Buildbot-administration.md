@@ -22,6 +22,7 @@ If you need access, create a PR against https://github.com/servo/saltfs/, includ
 - servo-mac1: 208.52.161.130
 - servo-mac2: 208.52.161.128
 - servo-mac3 63.135.170.19
+- servo-macpro1: 208.52.170.250
 - servo-master: 96.126.125.232
 - servo-linux1: 66.228.48.56
 - servo-linux2: 173.255.201.95
