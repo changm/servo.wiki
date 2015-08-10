@@ -8,11 +8,16 @@ There are a number of ways to help out with the layout code:
 2. Fix existing bugs.
 
     Search the github issues list for layout bugs, and find some that also have the E-easy tag applied:
-    * Block layout bugs https://github.com/servo/servo/labels/A-layout%2Fblock
-    * Float layout bugs https://github.com/servo/servo/labels/A-layout%2Ffloats
-    * Inline layout bugs https://github.com/servo/servo/labels/A-layout%2Finline
-    * Text layout bugs https://github.com/servo/servo/labels/A-layout%2Ftext
-    * Tree builder layout bugs https://github.com/servo/servo/labels/A-layout%2Ftree-builder
+    * Block layout bugs
+     * https://github.com/servo/servo/labels/A-layout%2Fblock
+    * Float layout bugs
+     * https://github.com/servo/servo/labels/A-layout%2Ffloats
+    * Inline layout bugs
+     * https://github.com/servo/servo/labels/A-layout%2Finline
+    * Text layout bugs
+     * https://github.com/servo/servo/labels/A-layout%2Ftext
+    * Tree builder layout bugs
+     * https://github.com/servo/servo/labels/A-layout%2Ftree-builder
 3. Add a new feature.
 
     Most of the remaining layout features are large in scope, so it's difficult to start out with a brand new feature. If there is a particular layout feature you want to implement, it's best to discuss in IRC first.
