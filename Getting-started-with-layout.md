@@ -43,30 +43,30 @@ For an example of a minimal repro test - see https://github.com/servo/servo/issu
 
 Enable some or all of the following command line flags when debugging layout:
 
-* -y 1 Disable parallel layout.
-* -t 1 Disable parallel painting.
-* -i Forces non-incremental layout. This can be useful to test if a layout bug is related to incremental layout.
-* -Z bubble-widths Makes the bubble widths pass run separately, which can make it simpler to see what is going on.
-* -Z dump-flow-tree Will dump the flow tree.
-* -Z dump-display-list Dumps the display list (with geometric information).
-* -Z relayout-event Prints information when there is a reflow event. 
+* `-y 1` Disable parallel layout.
+* `-t 1` Disable parallel painting.
+* `-i` Forces non-incremental layout. This can be useful to test if a layout bug is related to incremental layout.
+* `-Z bubble-widths` Makes the bubble widths pass run separately, which can make it simpler to see what is going on.
+* `-Z dump-flow-tree` Will dump the flow tree.
+* `-Z dump-display-list` Dumps the display list (with geometric information).
+* `-Z relayout-event` Prints information when there is a reflow event. 
 
 ## High level overview of the layout code:
 
 The  layout code is responsible for using the input DOM nodes + CSS styles to build the Flow Tree, which is then used to build the Display List. The resulting display list is handed off to the paint tasks to do the  actual drawing.
 
-* Look for the 'handle_reflow' function in layout_task.rs - this is the entry point to doing a layout reflow.
-* Enable the node.dump() call near the start of the function to print to the console what the incoming DOM tree looks like.
-* Set the '-Z dump-flow-tree' command line option to print the resulting flow tree.
+* Look for the `handle_reflow` function in layout_task.rs - this is the entry point to doing a layout reflow.
+* Enable the `node.dump()` call near the start of the function to print to the console what the incoming DOM tree looks like.
+* Set the `-Z dump-flow-tree` command line option to print the resulting flow tree.
 
 Major parts of handle_reflow:
 
-* traverse_dom_preorder - Traverse the DOM and do CSS selector matching + build the flow tree.
-* solve_constraints - Perform layout to determine where every box is on the page. This does several flow tree traversals.
+* `traverse_dom_preorder` - Traverse the DOM and do CSS selector matching + build the flow tree.
+* `solve_constraints` - Perform layout to determine where every box is on the page. This does several flow tree traversals.
     + BubbleISizes (bottom-up) — computes intrinsic inline-sizes (minimum and preferred) from children. See http://dbaron.org/css/intrinsic/
     + AssignISizes (top-down) — computes actual inline-sizes from parent inline-sizes.
     + AssignBSizesAndStoreOverflow (bottom-up) — computes actual block-sizes (for example, by performing word wrapping) and sends 
-* build_display_list_for_reflow (top-down and bottom-up) - Build a display list consisting of a tree stacking contexts containing drawing commands. This data structure is then sent to the paint tasks.
+* `build_display_list_for_reflow` (top-down and bottom-up) - Build a display list consisting of a tree stacking contexts containing drawing commands. This data structure is then sent to the paint tasks.
     + Computation of stacking-context-relative positions (top-down)—computes the exact position of every item on the page.
     + Display list building (bottom-up)—builds drawing commands for every fragment on the page.
 
