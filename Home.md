@@ -17,7 +17,7 @@
 * [[Videos and presentations]] - About servo and some general background on browser implementation
 * [[General implementation and design notes]] - Key research and important topics for learning about browser implementation
 * [IRC](http://chat.mibbit.com/?server=irc.mozilla.org&channel=%23servo) - #servo on irc.mozilla.org ([Logs](http://logs.glob.uno/?c=mozilla%23servo))
-* [Bors's queue](http://build.servo.org/bors/bors.html)
+* [Bors's queue](http://build.servo.org/homu/queue/servo)
 * [Buildbot waterfall](http://build.servo.org/waterfall), [[Buildbot administration]]
 * [[Priority of CSS Properties]]
 * [[DOM documentation]]
