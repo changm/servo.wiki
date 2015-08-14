@@ -16,11 +16,11 @@ To create a new cached Rust compiler:
 
 1. Build with cross-compilation enabled. Linux (MUST have GLIBC version 2.17 installed locally!). Include the path to an Android NDK obtained following the directions on https://github.com/servo/servo/wiki/Building-for-Android. 
     ```
-    ./configure --host=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu --target=arm-linux-androideabi --disable-llvm-assertions --android-cross-path=/home/larsberg/ndk-standalone && make clean ; make -j4 rustc-stage2 && make dist
+    ./configure --host=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu --target=arm-linux-androideabi --arm-linux-androideabi-ndk=/home/larsberg/ndk-standalone && make clean ; make -j4 rustc-stage2 && make dist
     ```
 OSX:
     ```
-    ./configure --host=x86_64-apple-darwin,i686-apple-darwin --target=arm-linux-androideabi --disable-llvm-assertions --android-cross-path=/Users/larsberg/ndk-standalone/ && make clean ; make -j4 rustc-stage2 && make dist
+    ./configure --host=x86_64-apple-darwin,i686-apple-darwin --target=arm-linux-androideabi --arm-linux-androideabi-ndk=/Users/larsberg/ndk-standalone/ && make clean ; make -j4 rustc-stage2 && make dist
     ```
 
 1. Upload the binary produced to the s3 bucket:
