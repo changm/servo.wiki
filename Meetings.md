@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Meeting-2015-08-17]] (UA string updates; Android; profiling on ARM)
 * [[Meeting-2015-08-10]] (retrying PRs; UA string; e10s; WebAudio preliminaries; demos; IndexedDB preliminaries)
 * [[Meeting-2015-07-27]] (critic, e10s, hyper, builders)
 * [[Meeting-2015-07-13]] (ms2ger, surrogates, panics, IPC)
