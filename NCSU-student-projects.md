@@ -5,6 +5,4 @@ For any project, if you are encountering general language-related problems (e.g.
 For Servo-specific questions (where code is located; system architecture; questions about the projects; etc.) the #servo IRC channel and the [dev-servo mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo) are excellent places to seek more help. When in doubt, you can always email the [project coordinator](mailto:josh@joshmatthews.net). Please read our guide to [contributing](https://github.com/servo/servo/blob/master/CONTRIBUTING.md) for best practices in using Git and making pull requests to the project.
 
 * [Improve document focus support](https://github.com/servo/servo/wiki/Focus-student-project)
-* [Implement the WebSocket API](https://github.com/servo/servo/wiki/WebSocket-student-project) and demonstrate a page communicating with a WebSocket server - [HTML spec](http://www.whatwg.org/specs/web-apps/current-work/multipage/comms.html#network)
-* [Extend the developer tools support](https://github.com/servo/servo/wiki/More-developer-tools-student-project)
-* [Implement a WebDriver server](https://github.com/servo/servo/wiki/Webdriver-student-project) for better automated testing
+* [unicode-bidi](http://logs.glob.uno/?c=mozilla%23servo#c259117)
