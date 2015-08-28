@@ -1,1 +1,0 @@
-Its an element that helps you to explore you files
