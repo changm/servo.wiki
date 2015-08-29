@@ -4,9 +4,9 @@ We use SaltStack to configure our build master and the slaves. The sources are a
 
 ## Bors
 
-Bors is the service that watches our PRs for approvals and shephards them into the buildbot queue. Its sources are at: https://github.com/servo/bors
+Bors is the service that watches our PRs for approvals and shepherds them into the buildbot queue. Its sources are at: https://github.com/barosl/homu
 
-It runs as a cron job.
+It runs.
 
 The queue of jobs can be seen at: http://build.servo.org/bors/bors.html
 
@@ -133,7 +133,7 @@ credentials need to go into /srv/pillar/
 
 # Adding another build flavor
 
-- bors/bors.cfg needs to know about the build flavor (its string name from master.cfg below)
+- <del>bors/bors.cfg needs to know about the build flavor (its string name from master.cfg below)</del><ins>homu???</ins>
 - buildbot/master/master.cfg should add another type of build, hooked up in all the same ways as e.g., "mac1"
 - salt servo-master state.highstate
 
@@ -146,14 +146,14 @@ git fetch origin
 git merge --ff-only origin/master
 ```
 
-Then, if bors is not running anything, I will update the machines by doing:
+Then, if homu is not running anything, I will update the machines by doing:
 ```
 salt servo-master state.highstate
 ```
 
 ALWAYS verify that the services are working by looking at the tail of the logs at:
 ```
-/home/servo/bors/bors.log 
+/var/log/upstart/homu.log
 /home/servo/buildbot/master/twistd.log
 ```
 
