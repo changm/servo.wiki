@@ -7,3 +7,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [Improve document focus support](https://github.com/servo/servo/wiki/Focus-student-project)
 * [unicode-bidi](http://logs.glob.uno/?c=mozilla%23servo#c259117)
 * [integrate xml5ever](https://github.com/servo/servo/issues/6539)
+* [form validation](https://html.spec.whatwg.org/multipage/forms.html#constraint-validation)
