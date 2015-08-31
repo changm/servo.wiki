@@ -4,5 +4,6 @@ General infrastructure issues are filed under the [A-Infrastructure](https://git
 
 General information about the project's infrastructure goes in this wiki and should be linked from this list:
 
-* [Adding a repo to Homu](https://github.com/servo/servo/wiki/Adding-a-repo-to-Homu)
-* [updating the Rust compiler used by Servo](https://github.com/servo/servo/wiki/Updating-the-Rust-compiler-used-by-Servo)
+* [[Adding a repo to Homu]]
+* [[Updating the Rust compiler used by Servo]]
+* [[Buildbot administration]] - has list of IPs
