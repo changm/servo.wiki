@@ -26,6 +26,7 @@
 * [[Layout Overview]]
 * [[Student projects]]
 * [[Tag label names and definitions]]
+* [[Infrastructure]]
 
 Random notes
 
