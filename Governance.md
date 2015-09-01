@@ -17,6 +17,11 @@ While review priviledge is global to Servo and all its associated projects, it i
 * Layout - simonsapin
 * DevOps - edunham, jack, larsberg
 * Graphics - gw, mrobinson, pcwalton
+* Android/embedded - gw, larsberg, mbrubeck
+
+## Dependencies
+
+* Html5ever - nox, simonsapin
 
 # All reviewers
 
