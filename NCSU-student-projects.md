@@ -5,6 +5,6 @@ For any project, if you are encountering general language-related problems (e.g.
 For Servo-specific questions (where code is located; system architecture; questions about the projects; etc.) the [#servo IRC channel](https://wiki.mozilla.org/IRC) and the [dev-servo mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo) are excellent places to seek more help. When in doubt, you can always email the [project coordinator](mailto:josh@joshmatthews.net). Please read our guide to [contributing](https://github.com/servo/servo/blob/master/CONTRIBUTING.md) for best practices in using Git and making pull requests to the project.
 
 * [Improve document focus support](https://github.com/servo/servo/wiki/Focus-student-project)
-* [unicode-bidi](http://logs.glob.uno/?c=mozilla%23servo#c259117)
+* [Add conformance tests to unicode-bidi and fix conformance bugs](https://github.com/servo/unicode-bidi/issues/) (issues 1, 2, 3, and 8)
 * [integrate xml5ever](https://github.com/servo/servo/issues/6539)
 * [form validation](https://html.spec.whatwg.org/multipage/forms.html#constraint-validation)
