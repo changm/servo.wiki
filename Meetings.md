@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Meeting-2015-08-31]] (NCSU projects; Reviewing html5ever PRs; 32bit snapshots; PR backlog; Twitter)
 * [[Meeting-2015-08-24]] (Experimental features in tests; Gecko use counters; SSL library possibilities)
 * [[Meeting-2015-08-17]] (UA string updates; Android; profiling on ARM)
 * [[Meeting-2015-08-10]] (retrying PRs; UA string; e10s; WebAudio preliminaries; demos; IndexedDB preliminaries)
