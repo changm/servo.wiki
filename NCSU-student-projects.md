@@ -8,3 +8,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [Add conformance tests to unicode-bidi and fix conformance bugs](https://github.com/servo/unicode-bidi/issues/) (issues 1, 2, 3, and 8)
 * [integrate xml5ever](https://github.com/servo/servo/issues/6539)
 * [form validation](https://html.spec.whatwg.org/multipage/forms.html#constraint-validation)
+* [gles2 support for non-android](https://github.com/servo/servo/issues/7484)
