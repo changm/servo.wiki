@@ -9,3 +9,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [integrate xml5ever](https://github.com/servo/servo/issues/6539)
 * [form validation](https://html.spec.whatwg.org/multipage/forms.html#constraint-validation)
 * [gles2 support for non-android](https://github.com/servo/servo/issues/7484)
+* report CSS errors to the devtools, both stored and live
