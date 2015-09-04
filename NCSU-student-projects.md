@@ -11,3 +11,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [gles2 support for non-android](https://github.com/servo/servo/issues/7484)
 * report CSS errors to the devtools, both stored and live
 * improve HTTP monitoring devtool support
+* make image loading more conforming, implement basics of responsive images
