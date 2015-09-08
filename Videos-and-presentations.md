@@ -5,6 +5,7 @@ Here are some videos, presentations, and other media that various contributors h
 ## About Servo
 
 * Servo Training at Mozilla Whistler Workweek 2015 by Lars Bergstrom. [(slides)](https://drive.google.com/file/d/0B9-EBhw4XiWEOWFfc0NiUkk5Tjg/view?usp=sharing)
+* Servo at LinuxCon Japan 2015 [(slides)[(https://drive.google.com/file/d/0B9-EBhw4XiWEZlpQYk9xXzJRUW8/view?usp=sharing)
 * [Servo and YOU: A Beginner's Guide to Contributing](http://www.joshmatthews.net/fosdem2015/), 2015-02-01. Slides from a FOSDEM 2015 talk by Josh Matthews. [(video)](http://video.fosdem.org/2015/devroom-mozilla/servo_and_you.mp4)
 * [Servo: Building a Parallel Browser](https://www.youtube.com/watch?v=7q9vIMXSTzc&feature=youtu.be), 2015-01. A talk from LCA2015 by Jack Moffitt.
 * [Introduction to Servo](https://air.mozilla.org/an-introduction-to-servo/), 2014-11-04. A brownbag presentation at the Mozilla office by Lars Bergstrom.
