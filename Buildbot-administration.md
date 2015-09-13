@@ -168,3 +168,11 @@ And enter your credentials.
 
 Secret passwords and account information are stored at the following, secured location:
 https://researchmanagers.etherpad.mozilla.org/servo-buildbot
+
+# Kicking buildbot
+
+For a variety of ailments:
+
+```sh
+service buildbot-master restart
+```
