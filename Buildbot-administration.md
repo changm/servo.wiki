@@ -8,7 +8,7 @@ Bors is the service that watches our PRs for approvals and shepherds them into t
 
 It runs.
 
-The queue of jobs can be seen at: http://build.servo.org/bors/bors.html
+The queue of jobs can be seen at: http://build.servo.org/homu/queue/all
 
 ## Builders
 
