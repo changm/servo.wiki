@@ -7,7 +7,7 @@ For Servo-specific questions (where code is located; system architecture; questi
 Definitely:
 * [report CSS errors to the devtools, both stored and live](https://github.com/servo/servo/wiki/CSS-parse-error-reporting)
 * [improve HTTP monitoring devtool support](https://github.com/servo/servo/wiki/Expand-HTTP-request-response-monitoring)
-* [integrate xml5ever](https://github.com/servo/servo/issues/6539)
+* [integrate XML5 parser](https://github.com/servo/servo/wiki/Integrate-xml5ever)
 * [implement support for missing XMLHttpRequest APIs](https://github.com/servo/servo/wiki/Implement-support-for-missing-XMLHttpRequest-APIs)
 
 Needs refining:
