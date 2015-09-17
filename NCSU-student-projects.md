@@ -7,12 +7,12 @@ For Servo-specific questions (where code is located; system architecture; questi
 Definitely:
 * [report CSS errors to the devtools, both stored and live](https://github.com/servo/servo/wiki/CSS-parse-error-reporting)
 * [improve HTTP monitoring devtool support](https://github.com/servo/servo/wiki/Expand-HTTP-request-response-monitoring)
+* [integrate xml5ever](https://github.com/servo/servo/issues/6539)
+* improve XHR support: add credential support to CORS implementation and implement XHR.withCredentials; implement XHR.responseXML/document responseType; implement XHR.overrideMimeType
 
 Needs refining:
 * [Improve document focus support](https://github.com/servo/servo/wiki/Focus-student-project)
 * [Add conformance tests to unicode-bidi and fix conformance bugs](https://github.com/servo/unicode-bidi/issues/) (issues 1, 2, 3, and 8)
-* [integrate xml5ever](https://github.com/servo/servo/issues/6539)
 * [form validation](https://html.spec.whatwg.org/multipage/forms.html#constraint-validation)
 * [gles2 support for non-android](https://github.com/servo/servo/issues/7484)
 * make image loading more conforming, implement basics of responsive images
-* improve XHR support: add credential support to CORS implementation and implement XHR.withCredentials; implement XHR.responseXML/document responseType; implement XHR.overrideMimeType
