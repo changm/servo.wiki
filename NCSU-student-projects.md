@@ -9,7 +9,7 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [integrate xml5ever](https://github.com/servo/servo/issues/6539)
 * [form validation](https://html.spec.whatwg.org/multipage/forms.html#constraint-validation)
 * [gles2 support for non-android](https://github.com/servo/servo/issues/7484)
-* report CSS errors to the devtools, both stored and live
+* [report CSS errors to the devtools, both stored and live](https://github.com/servo/servo/wiki/CSS-parse-error-reporting)
 * improve HTTP monitoring devtool support
 * make image loading more conforming, implement basics of responsive images
 * improve XHR support: add credential support to CORS implementation and implement XHR.withCredentials; implement XHR.responseXML/document responseType; implement XHR.overrideMimeType
