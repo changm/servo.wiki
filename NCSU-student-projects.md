@@ -8,7 +8,7 @@ Definitely:
 * [report CSS errors to the devtools, both stored and live](https://github.com/servo/servo/wiki/CSS-parse-error-reporting)
 * [improve HTTP monitoring devtool support](https://github.com/servo/servo/wiki/Expand-HTTP-request-response-monitoring)
 * [integrate xml5ever](https://github.com/servo/servo/issues/6539)
-* improve XHR support: add credential support to CORS implementation and implement XHR.withCredentials; implement XHR.responseXML/document responseType; implement XHR.overrideMimeType
+* [implement support for missing XMLHttpRequest APIs](https://github.com/servo/servo/wiki/Implement-support-for-missing-XMLHttpRequest-APIs)
 
 Needs refining:
 * [Improve document focus support](https://github.com/servo/servo/wiki/Focus-student-project)
