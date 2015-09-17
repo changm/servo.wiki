@@ -6,6 +6,21 @@
 * compile Servo and ensure that it runs on `tests/html/about-mozilla.html`
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list introducing your group and your progress
 * find an interesting site that doesn't crash Servo and [attach the developer tools](https://github.com/servo/servo/wiki/Devtools); look for network requests that are logged when navigating, for example.
+* address the TODOs in `http_loader.rs` related to only sending messages if there is a PipelineId present (ie. `LoadData::pipeline_id`), and add a test for the new behaviour to `tests/unit/net/http_loader.rs`
+* refactor duplicate calls to `send_request_to_devtools` to avoid repetition
+* pass values to `send_request_to_devtools` derived from the actual request (eg. `req.headers_mut()`), instead of the original `LoadData`, and add a test for the new behaviour to `tests/unit/net/http_loader.rs`
+* add an `Option<PipelineId>` argument to `load_whole_resource` and pass it to the `LoadData` constructor
+
+**Subsequent steps**:
+* implement the `getRequestHeaders`/`getRequestPostData` message handlers in `components/devtools/actors/network_event.rs` based on the values in the `HttpReqest` struct
+* add support for more flavours of the `networkEventUpdate` message than just `responseStart, by building the `NetworkEventUpdateMsg` from a freeform JSON object instead of a serialized struct declaration 
+* send real values for the fields of `ResponseStartMsg` (requires obtaining those values in `http_loader.rs` and sending them in `send_response_to_devtools`)
+* implement the `getRequestCookies` and `getResponseCookies` message handlers in `components/devtools/actors/network_event.rs` based on the `Cookie`/`Set-Cookie` headers in the `HttpRequest`/`HttpResponse` structs
+* implement the `getResponseContent`/`getResponseHeaders` message handlers based on the data obtained in `add_http_response`
+* implement remaining flavours of `networkEventUpdate` message
+* address the TODO for `event_actor` in `network_event.rs` by providing the missing information as part of the original message transmitted by `send_request_to_devtools`
+
+Combined, all of these changes should improve the accuracy of the information displayed by the Firefox web console when looking at logged information about network requests.
 
 **Other useful information**
 Live packet dumps captured from a Firefox session. This is ideally what the messages that Servo's server sends to Firefox should resemble:
