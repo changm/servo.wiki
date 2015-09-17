@@ -9,10 +9,10 @@ Definitely:
 * [improve HTTP monitoring devtool support](https://github.com/servo/servo/wiki/Expand-HTTP-request-response-monitoring)
 * [integrate XML5 parser](https://github.com/servo/servo/wiki/Integrate-xml5ever)
 * [implement support for missing XMLHttpRequest APIs](https://github.com/servo/servo/wiki/Implement-support-for-missing-XMLHttpRequest-APIs)
+* [Add conformance tests to unicode-bidi and fix conformance bugs](https://github.com/servo/unicode-bidi/issues/) (issues 1, 2, 3, and 8)
 
 Needs refining:
 * [Improve document focus support](https://github.com/servo/servo/wiki/Focus-student-project)
-* [Add conformance tests to unicode-bidi and fix conformance bugs](https://github.com/servo/unicode-bidi/issues/) (issues 1, 2, 3, and 8)
 * [form validation](https://html.spec.whatwg.org/multipage/forms.html#constraint-validation)
 * [gles2 support for non-android](https://github.com/servo/servo/issues/7484)
 * make image loading more conforming, implement basics of responsive images
