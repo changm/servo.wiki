@@ -9,4 +9,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [integrate XML5 parser](https://github.com/servo/servo/wiki/Integrate-xml5ever)
 * [implement support for missing XMLHttpRequest APIs](https://github.com/servo/servo/wiki/Implement-support-for-missing-XMLHttpRequest-APIs)
 * [Add conformance tests to unicode-bidi and fix conformance bugs](https://github.com/servo/servo/wiki/Improve-specification-conformance-of-unicode-bidi-library)
-* [Refactor GLES2 implementation for non-android platforms](https://github.com/servo/servo/issues/7484)
+* [Refactor GLES2 implementation for non-android platforms](https://github.com/servo/servo/wiki/Refactor-GLES2-student-project)
