@@ -11,8 +11,3 @@ Definitely:
 * [implement support for missing XMLHttpRequest APIs](https://github.com/servo/servo/wiki/Implement-support-for-missing-XMLHttpRequest-APIs)
 * [Add conformance tests to unicode-bidi and fix conformance bugs](https://github.com/servo/servo/wiki/Improve-specification-conformance-of-unicode-bidi-library)
 * [Refactor GLES2 implementation for non-android platforms](https://github.com/servo/servo/issues/7484)
-
-Needs refining:
-* [Improve document focus support](https://github.com/servo/servo/wiki/Focus-student-project)
-* [form validation](https://html.spec.whatwg.org/multipage/forms.html#constraint-validation)
-* make image loading more conforming, implement basics of responsive images
