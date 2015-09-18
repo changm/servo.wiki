@@ -5,7 +5,7 @@
 * [[Research]] - open questions
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
 * [Contributing](https://github.com/mozilla/servo/blob/master/CONTRIBUTING.md)
-* [[Github & Critic PR handling 101]]
+* [[Github workflow]]
 * [[Debugging]]
 * [[Testing]]
 * [[Devtools]] - using Firefox's Devtools to troubleshoot pages in Servo
