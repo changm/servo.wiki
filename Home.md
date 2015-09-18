@@ -1,4 +1,5 @@
 * [[Design]] - notes about Servo's design
+* [[Glossary]] - glossary of common Servo terms
 * [[Meetings]] - notes, minutes, etc.  
 * [[Roadmap]] - work in progress and milestones
 * [[Profiling]] - tips on profiling Servo
