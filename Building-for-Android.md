@@ -78,6 +78,12 @@ Uninstall:
 adb uninstall com.example.native_activity
 ```
 
+## Profiling
+
+We are currently using a Nexus 9 for profiling, because it has an NVidia chipset and supports the NVidia System Profiler. First, install the [profiler](https://developer.nvidia.com/tegra-system-profiler).
+
+You will then need to root your Nexus 9. There are a variety of options, but I found the [CF-Auto-Root](http://forum.xda-developers.com/showthread.php?t=1980683) version the easiest. Just follow the instructions on that page (download, do the OEM unlock, `adb reboot bootloader`, `fastboot boot image/CF-Auto-Root-flounder-volantis-nexus9.img`) and you should end up with a rooted device.
+
 ## Installing and running in the emulator
 
 To set up the emulator, use the `android` tool installed with the SDK. Create a default Nexus7 device with an SDCard of size greater than 100MB. After creating it, open the file ~/.android/avd/nexus7.avd/config.ini and change the `hw.dPad` and `hw.mainKeys` configuration files to `yes`.
