@@ -5,3 +5,4 @@ For any project, if you are encountering general language-related problems (e.g.
 For Servo-specific questions (where code is located; system architecture; questions about the projects; etc.) the [#servo IRC channel](https://wiki.mozilla.org/IRC) and the [dev-servo mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo) are excellent places to seek more help. As a last resort, you can always email the [project coordinator](mailto:josh@joshmatthews.net). Please read our guide to [contributing](https://github.com/servo/servo/blob/master/CONTRIBUTING.md) for best practices in using Git and making pull requests to the project.
 
 * [Implement HTML5 form validation](https://github.com/servo/servo/wiki/Form-validation-student-project)
+* [Implement specification-conforming image loads](https://github.com/servo/servo/wiki/Image-load-conformance-student-project/)
