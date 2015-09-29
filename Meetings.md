@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Meeting-2015-09-28]] (Meeting time change; additional TWiS reporting; script crate rebuilds; webrender)
 * [[Meeting-2015-09-21]] (Paris meetup; reviewing submodules; exposing good first bugs; Skia snapshots; github branch protection)
 * [[Meeting-2015-09-14]] (github features; IPC assertions; highfive improvements; Servo snapshot status)
 * [[Meeting-2015-08-31]] (NCSU projects; Reviewing html5ever PRs; 32bit snapshots; PR backlog; Twitter)
