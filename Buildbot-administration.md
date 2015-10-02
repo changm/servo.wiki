@@ -28,6 +28,8 @@ If you need access, create a PR against https://github.com/servo/saltfs/, includ
 
 Linux builders are Linode 8GB machines, with 8GB of RAM and 6 cores. The OSX builders are MacStadium quad core mac minis with 8GB of RAM. The Linux "head" builder is a Linode 4GB machine with 4GB of RAM and 4 cores.
 
+There is also an EC2 machine that is used for the non-cross Linux builds, but it does not have a stable IP.
+
 # Setting up a new build slave
 
 ## Linux
