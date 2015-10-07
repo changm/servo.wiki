@@ -1,6 +1,12 @@
-# Governance
+# Core team
 
-The Servo project roughly follows the [Mozilla Module Owner](https://wiki.mozilla.org/Modules) guidelines at the project level. Module owners are @larsbergstrom and @metajack; peers are @pcwalton and @jdm.
+Servo is governed by a core team, which is ultimately responsible for all decision-making in the project. Specifically, the core team:
+
+    Sets the overall direction and vision for the project;
+    Sets the priorities and release schedule;
+    Makes final decisions.
+
+The core team currently consists of @larsbergstrom, @metajack, and @pcwalton.
 
 # Reviewer priviledges
 
@@ -9,19 +15,19 @@ After demonstrated competence not only at writing code for a component of Servo,
 All those with access are expected to abide by and will be held to Mozilla's Commit Access Requirements:
 https://www.mozilla.org/en-US/about/governance/policies/commit/requirements/
 
-# Review areas
+# Super-reviewers
 
-While review priviledge is global to Servo and all its associated projects, it is expected that significant changes in key areas - particularly that are exposed to web content and could impact web compatibility! - are approved by one of the area owners. Those owners currently are:
+While review priviledge is global to Servo and all its associated projects, it is expected that significant changes in key areas - particularly that are exposed to web content and could impact web compatibility! - are approved by an appropriate super-reviewer. They currently are:
 
-* Content/DOM - jdm, manishearth, ms2ger
-* Layout - simonsapin
-* DevOps - edunham, jack, larsberg
-* Graphics - gw, mrobinson, pcwalton
-* Android/embedded - gw, larsberg, mbrubeck
-
-## Dependencies
-
-* Html5ever - nox, simonsapin
+- gw: graphics, Android
+- jack: devops
+- jdm: content/DOM
+- larsberg: devops, Android, embedded
+- manishearth: content/DOM
+- ms2ger: content/DOM
+- nox: html5ever
+- pcwalton: layout, graphics
+- simonsapin: html5ever, layout
 
 # All reviewers
 
