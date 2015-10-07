@@ -8,7 +8,7 @@ Servo is governed by a core team, which is ultimately responsible for all decisi
 
 The core team currently consists of @larsbergstrom, @metajack, and @pcwalton.
 
-# Reviewer priviledges
+# Reviewer privileges
 
 After demonstrated competence not only at writing code for a component of Servo, but also at reviewing code within that component, we will consider granting review / merge privileges to new members. If you would like to consider having these permissions, please bring it up with @larsbergstrom and @metajack, and they will verify with the current unofficial component owner before granting review / merge privilege.
 
