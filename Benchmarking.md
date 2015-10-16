@@ -1,4 +1,37 @@
 # Dromaeo
-## Running all the tests in headless mode
+
+## Running all the tests
+
+Benchmarking should be done with a release build:
+
+    ./mach build --release
+
+There is a test runner which downloads and runs all the Dromaeo tests in headless mode:
+
+    ./mach test-dromaeo
+
+Once the tests are downloaded locally, you can run them inside servo:
+
+    ./target/release/servo tests/dromaeo/dromaeo/web/index.html
+
 ## Running a single test
+
+Before running individual tests, you need to create the test harness:
+
+    cp tests/dromaeo/dromaeo/web/htmlrunner.js tests/dromaeo/dromaeo/
+
+The default test harness runs test once. If you want to run each test more than once (and you probably do) then edit tests/dromaeo/dromaeo/web/htmlrunner.js, for example:
+
+    var startTest = parent.startTest || function(){};
+    var test = parent.test || function(name, fn){ 
+      console.log(name);
+      for (var i=0; i<1000; i++) { fn(); }
+    };
+    var endTest = parent.endTest || function(){};
+    var prep = parent.prep || function(fn){ fn(); };
+
+You can then run individual test pages, for example:
+
+    ./target/release/servo --exit tests/dromaeo/dromaeo/tests/dom-traverse.html 
+
 ## Core DOM performance
