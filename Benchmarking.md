@@ -51,4 +51,8 @@ Generate a call graph from the log:
     google-pprof --svg --focus=dom target/release/servo-original \
     /tmp/servo-cpu.log > /tmp/servo-cpu.svg
 
+The flag --focus=dom filters the call graph to only show calls involving the dom namespace.
+
+
+
 ## Core DOM performance
