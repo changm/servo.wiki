@@ -53,4 +53,6 @@ Generate a call graph from the log:
 
 The flag --focus=dom filters the call graph to only show calls involving the dom namespace.
 
+<a href="http://i.imgur.com/xXaqB1G.gif"><img src="http://i.imgur.com/xXaqB1G.gif" alt="Dromaeo dom-traverse call graph" width="200px"></a>
+
 ## Core DOM performance
