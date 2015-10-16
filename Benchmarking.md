@@ -48,9 +48,7 @@ Run servo on a test page with the profiling library:
 
 Generate a call graph from the log:
 
-    google-pprof --svg --focus=dom target/release/servo-original /tmp/servo-cpu.log > /tmp/servo-cpu.svg
-
-
-
+    google-pprof --svg --focus=dom target/release/servo-original \
+    /tmp/servo-cpu.log > /tmp/servo-cpu.svg
 
 ## Core DOM performance
