@@ -34,4 +34,23 @@ You can then run individual test pages, for example:
 
     ./target/release/servo --exit tests/dromaeo/dromaeo/tests/dom-traverse.html 
 
+## Profiling with google-perftools
+
+On a Debian-based system, install the google perftools package:
+
+    sudo apt-get install google-perftools
+
+Run servo on a test page with the profiling library:
+
+    LD_PRELOAD=/usr/lib/libprofiler.so.0 \
+    CPUPROFILE=/tmp/servo-cpu.log \
+    target/release/servo --exit tests/dromaeo/dromaeo/tests/dom-traverse.html
+
+Generate a call graph from the log:
+
+    google-pprof --svg --focus=dom target/release/servo-original /tmp/servo-cpu.log > /tmp/servo-cpu.svg
+
+
+
+
 ## Core DOM performance
