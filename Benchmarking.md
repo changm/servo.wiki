@@ -53,6 +53,4 @@ Generate a call graph from the log:
 
 The flag --focus=dom filters the call graph to only show calls involving the dom namespace.
 
-
-
 ## Core DOM performance
