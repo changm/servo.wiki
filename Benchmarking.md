@@ -70,3 +70,15 @@ Speculating about the cases where Firefox is getting significantly better perfor
 
 <a href="http://i.imgur.com/xXaqB1G.gif"><img src="http://i.imgur.com/xXaqB1G.gif" alt="Dromaeo dom-traverse call graph" height="400px"></a>
 
+Looking at the generated x86, you can see vector code mixed in with what should really just be a pointer indirection:
+
+    gdb target/release/servo
+    disassemble 'dom::nodelist::_$LT$impl$GT$::len::hfe60577417cf4a8eGC7' 
+    Dump of assembler code for function _ZN3dom8nodelist13_$LT$impl$GT$3len20hfe60577417cf4a8eGC7E:
+    ...
+    0x0000000000951474 <+228>:	mov    %r15,%rdi
+    0x0000000000951477 <+231>:	callq  0x62b8d0 <_ZN7raw_vec13_$LT$impl$GT$6double6double21h16855681377121452665E>
+    0x000000000095147c <+236>:	mov    0x10(%r15),%rbp
+    0x0000000000951480 <+240>:	jmpq   0x9513e0 <_ZN3dom8nodelist13_$LT$impl$GT$3len20hfe60577417cf4a8eGC7E+80>
+    ...
+    End of assembler dump.
