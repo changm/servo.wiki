@@ -22,7 +22,7 @@ While review priviledge is global to Servo and all its associated projects, it i
 - gw: graphics, Android
 - jack: devops
 - jdm: content/DOM, devtools, net
-- larsberg: devops, Android, embedded
+- larsberg: devops, Android/embedded, embedding
 - manishearth: content/DOM
 - ms2ger: content/DOM
 - nox: html5ever
