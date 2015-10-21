@@ -3,6 +3,8 @@ Based on http://akrabat.com/changing-the-github-irc-hooks-notification-events/:
 Generate an [API token](https://github.com/blog/1509-personal-api-tokens), then use the API to manipulate the IRC hook for your chosen repository:
 ```
 $ curl -u '[user]:[token]' -H 'Accept: application/json' https://api.github.com/repos/servo/servo/hooks
+```
+```json
 [
   {
     "url": "https://api.github.com/repos/servo/servo/hooks/454071",
