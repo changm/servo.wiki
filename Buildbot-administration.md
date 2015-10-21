@@ -165,7 +165,7 @@ And enter your credentials.
 # Seekrits
 
 Secret passwords and account information are stored at the following, secured location:
-https://researchmanagers.etherpad.mozilla.org/servo-buildbot
+https://docs.google.com/document/d/1bJfq47eGfipX0R-S6rwe8InVNM7TspwlBZiPD7pRvDo/edit
 
 # Kicking buildbot
 
