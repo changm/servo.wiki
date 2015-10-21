@@ -9,3 +9,4 @@ General information about the project's infrastructure goes in this wiki and sho
 * [[Buildbot administration]] - has list of IPs
 * Servo's [[Highfive]]
 * Servo's [[Crowbot]]
+* [[Removing push notifications from IRC hooks]]
