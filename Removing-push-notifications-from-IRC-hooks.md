@@ -46,6 +46,8 @@ $ curl -u '[user]:[token]' -H 'Accept: application/json' https://api.github.com/
 ```
 ```
 $ curl -u '[username]:[token]' -H 'Accept: application/json' -H "Content-Type: application/json" -X PATCH https://api.github.com/repos/servo/servo/hooks/454071 -d '{"events":["pull_request","issues"]}'
+```
+```json
 {
   "url": "https://api.github.com/repos/servo/servo/hooks/454071",
   "test_url": "https://api.github.com/repos/servo/servo/hooks/454071/test",
