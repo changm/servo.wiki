@@ -8,3 +8,4 @@ General information about the project's infrastructure goes in this wiki and sho
 * [[Updating the Rust compiler used by Servo]]
 * [[Buildbot administration]] - has list of IPs
 * Servo's [[Highfive]]
+* Servo's [[Crowbot]]
