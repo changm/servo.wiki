@@ -29,7 +29,7 @@ sudo apt-get install curl ia32-libs ant
 
 If you're on Ubuntu, you may need to do:
 ```
-sudo apt-get install curl libc6:i386 ant
+sudo apt-get install curl libc6:i386 ant lib32z1
 ```
 
 If you're on OSX, install these packages:
