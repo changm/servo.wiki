@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Meeting-2015-10-26]] (WebRender; testing; ipc-channel on debug; bors try)
 * [[Meeting-2015-10-19]] (AWFY; DOM feature breakdown; iframe navigation regression)
 * [[Meeting-2015-10-12]] (mozlando, governance, review queue, reftests)
 * [[Meeting-2015-10-05]] (Browser.html; Q4 planning; webrender)
