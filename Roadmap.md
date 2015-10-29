@@ -3,41 +3,28 @@ In 2015, we have two high-level goals for Servo:
 * Release an alpha-quality browser that uses Servo as its rendering engine
 * Land a Servo component that is authored in Rust into Gecko
 
-This roadmap outlines our 2015 planning and highlights both the rough goals for each quarter. It also states some of the biggest feature items we hope to deliver, together with our partners and the community.
+This roadmap outlines our 2015 and 2016 planning, highlighting the goals for the upcoming quarter. It also states some of the biggest feature items we hope to deliver, together with our partners and the community.
 
-Longer-term, we plan to incrementally replace components in Gecko with ones written in Rust and shared with Servo. We are still evaluating plans to ship Servo as a standalone product, and are focusing on the mobile and embedded spaces rather than a full desktop browser experience in the next two years.
+Our long-term plan is to:
 
-## Q3 2015
-   * Continue building towards an alpha release, particularly on mobile/embedded platforms
-   * Increase Servo quality - pass more feature tests; improve performance; work on more sites; reduce autolander cycle time
-   * Finish support for a Rust component in FF Nightly
+ 1. Incrementally replace components in Gecko with ones written in Rust and shared with Servo. 
+ 2. Determine product opportunities for a standalone Servo browser or embeddable library (e.g., for Android).
 
-### Detailed items
+## Q4 2015
+ - Ship an alpha release
+    - Mobile platform APK that "just works"
+    - Downloads for OSX, Linux, Windows(?)
+ - Land Webrender in master
 
-   * Android+ARM Linux build & test support
-   * Performance tuning
-   * Begin reporting and tracking Servo's Web Platform conformance, performance, and power usage over time
-   * Navigation support
-   * CSS variables
-   * GPU rendering & rendering optimizations
-   * Bi-directional layout & script
+See https://public.etherpad-mozilla.org/p/Servo-Q4-2015 for more details.
 
-## Critical 2015 work
+## Proposed 2016 goals
 
-### Layout
-
- * transforms
- * transitions
- * animations
- * tables: the rest of colspan, rowspan, percentage heights, and web-compat bugs
- * will-change
-
-### Other
-
-   * Visualization support
-   * multimedia
-   * addons
-   * prefs
-   * bookmarks
-   * history
-   * cookies
+ * Explore new areas for performance improvements
+ * Create an initial end-to-end browser product that we can start iterating
+ * Fill in remaining placeholder subsystem implementations
+ * Track performance systematically
+ * Continue adding web platform features
+ * Bring Windows port to Tier 1
+ * Webrender: Move from prototype to production
+ * Oxidation: Ship Rust/Servo components in Gecko
