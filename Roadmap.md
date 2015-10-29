@@ -21,10 +21,16 @@ See https://public.etherpad-mozilla.org/p/Servo-Q4-2015 for more details.
 ## Proposed 2016 goals
 
  * Explore new areas for performance improvements
+    * e.g., GPU CSS, SIMD layout, DOM wrapper fusion
  * Create an initial end-to-end browser product that we can start iterating
+    * browser.html frontend
  * Fill in remaining placeholder subsystem implementations
+    * e.g., I/O, caching
  * Track performance systematically
+    * Allow comparisons with Gecko and Blink
+    * Support more standard benchmarks
  * Continue adding web platform features
+    * e.g., media, text input/editing, missing layout & JS features
  * Bring Windows port to Tier 1
  * Webrender: Move from prototype to production
  * Oxidation: Ship Rust/Servo components in Gecko
