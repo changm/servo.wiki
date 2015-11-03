@@ -83,3 +83,47 @@ Looking at the generated x86, you can see vector code mixed in with what should 
     0x0000000000951480 <+240>:	jmpq   0x9513e0 <_ZN3dom8nodelist13_$LT$impl$GT$3len20hfe60577417cf4a8eGC7E+80>
     ...
     End of assembler dump.
+
+## Core JS performance
+
+Comparing Servo's performance with Firefox's on the core JS tests, FF is about 30% faster on some tests:
+
+<a href="http://i.imgur.com/ojXYeWd.png"><img src="http://i.imgur.com/ojXYeWd.png" alt="Dromaeo JS Core results for Firefox" height="400px"></a>
+<a href="http://i.imgur.com/TyRiVOl.png"><img src="http://i.imgur.com/TyRiVOl.png" alt="Dromaeo JS Core results for Servo" height="400px"></a>
+
+These tests are just JS tests, so can be run in the JS shell. In an FF build, the shell is at obj-_architecture_/dist/bin/js, and in a servo build, it's in target/release/build/mozjs_sys-_hash_/out/dist/bin/js. Looking at the call graphs, the main difference is in low-level operations like memchr:
+
+<a href="http://i.imgur.com/PIS9aWP.gif"><img src="http://i.imgur.com/PIS9aWP.gif" alt="Dromaeo JS Core call graph for Firefox's JS shell" height="400px"></a>
+<a href="http://i.imgur.com/AnDNEDS.gif"><img src="http://i.imgur.com/AnDNEDS.gif" alt="Dromaeo JS Core call graph for Servo's JS shell" height="400px"></a>
+
+Looking at the gcc command which generates the js executable, for servo it's in target/release/build/mozjs_sys-_hash_/output
+
+    /home/ajeffrey/gdrive/scratch/servo/target/release/build/mozjs_sys-1a3ebeaec3a7c092/out/_virtualen/bin/python /home/ajeffrey/gdrive/scratch/mozjs/mozjs/config/expandlibs_exec.py --uselist -- \
+    g++ -o js  -Wall -Wsign-compare -Wtype-limits -Wno-invalid-offsetof -Wcast-align \
+    -fno-rtti -fno-exceptions -fno-math-errno -std=gnu++0x -pthread -pipe  -DNDEBUG -DTRIMMED -g \
+    -freorder-blocks -O3 -fomit-frame-pointer  Unified_cpp_js_src_shell0.o   -lpthread  \
+    -Wl,-z,noexecstack -Wl,-z,text -Wl,--build-id -B /home/ajeffrey/gdrive/scratch/servo/target/release/build/mozjs_sys-1a3ebeaec3a7c092/out/build/unix/gold \
+    -Wl,-rpath-link,../../../dist/bin -Wl,-rpath-link,/usr/local/lib ../../../mozglue/build/libmozglue.a ../../../js/src/editline/libeditline.a ../../../js/src/libjs_static.a \
+    -lm -ldl  -lz -lm -ldl 
+
+This uses libjs_static, which is built with:
+
+    /home/ajeffrey/gdrive/scratch/servo/target/release/build/mozjs_sys-1a3ebeaec3a7c092/out/_virtualenv/bin/python /home/ajeffrey/gdrive/scratch/mozjs/mozjs/config/expandlibs_exec.py --extract -- ar crs libjs_static.a \
+    RegExp.o Parser.o ExecutableAllocatorPosix.o jsarray.o jsatom.o jsmath.o jsutil.o pm_linux.o TraceLogging.o TraceLoggingGraph.o TraceLoggingTypes.o \
+    Unified_cpp_js_src0.o Unified_cpp_js_src1.o Unified_cpp_js_src10.o Unified_cpp_js_src11.o Unified_cpp_js_src12.o Unified_cpp_js_src2.o Unified_cpp_js_src3.o Unified_cpp_js_src4.o Unified_cpp_js_src5.o Unified_cpp_js_src6.o Unified_cpp_js_src7.o Unified_cpp_js_src8.o Unified_cpp_js_src9.o \
+    ../../mozglue/build/libmozglue.a ../../config/external/icu/libicu.a ../../config/external/nspr/libnspr.a ../../config/external/zlib/libzlib.a 
+
+The FF build doesn't keep a log, but can be run with the --verbose flag using script to save it's output:
+
+    /home/ajeffrey/tmp/mozilla-central-235004/obj-x86_64-unknown-linux-gnu/_virtualenv/bin/python /home/ajeffrey/tmp/mozilla-central-235004/config/expandlibs_exec.py --extract -- ar crs libjs_static.a \
+    RegExp.o CTypes.o Library.o Parser.o ExecutableAllocatorPosix.o jsarray.o jsatom.o jsmath.o jsutil.o pm_linux.o TraceLogging.o TraceLoggingGraph.o TraceLoggingTypes.o \
+    Unified_cpp_js_src0.o Unified_cpp_js_src1.o Unified_cpp_js_src10.o Unified_cpp_js_src11.o Unified_cpp_js_src12.o Unified_cpp_js_src2.o Unified_cpp_js_src3.o Unified_cpp_js_src4.o Unified_cpp_js_src5.o Unified_cpp_js_src6.o Unified_cpp_js_src7.o Unified_cpp_js_src8.o Unified_cpp_js_src9.o \
+    ../../config/external/ffi/libffi.a ../../config/external/icu/libicu.a ../../config/external/libmemory.a ../../config/external/nspr/libnspr.a ../../config/external/zlib/libzlib.a
+
+The important difference is that the FF build uses libmemory, and the servo build doesn't. Libmemory is the shim SpiderMonkey uses to jemalloc, and indeed using strings on the binaries shows that the FF build has lots of je_malloc symbols, but the servo build has none.
+
+Enabling jemalloc for stand-alone js is discussed in https://bugzilla.mozilla.org/show_bug.cgi?id=1134039, and ported to servo in https://github.com/servo/mozjs/pull/61. This change, together with enabling native regexps (https://github.com/servo/rust-mozjs/pull/210) gets the servo performance on a par with FF:
+
+<a href="http://i.imgur.com/iXNJf9e.png"><img src="http://i.imgur.com/iXNJf9e.png" alt="Dromaeo JS Core results for modified Servo" height="400px"></a>
+
+One remaining issue is whether or not to disable the gczeal option in Servo (https://github.com/servo/mozjs/pull/60). Zealous GC is a useful debugging tool, but seems to give about a 5% hit in performance when run on allocation-heavy tests.
