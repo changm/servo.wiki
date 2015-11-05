@@ -1,5 +1,3 @@
-These are preliminary cross-build instructions of Servo for Android.
-We can create share object binaries for Android with in-tree Rust compiler.
 
 ## Set up toolchain
 
