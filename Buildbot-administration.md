@@ -2,21 +2,21 @@
 
 We use SaltStack to configure our build master and the slaves. The sources are at: https://github.com/servo/saltfs/
 
-## Bors
+## Homu (previously Bors)
 
-Bors is the service that watches our PRs for approvals and shepherds them into the buildbot queue. Its sources are at: https://github.com/barosl/homu
+Homu is the service that watches our PRs for approvals and shepherds them into the buildbot queue. Its sources are at: https://github.com/barosl/homu
 
 It runs.
 
 The queue of jobs can be seen at: http://build.servo.org/homu/queue/all
 
-## Builders
+## Buildbot Builders
 
 Their status can be viewed at: http://build.servo.org/buildslaves
 
 Buildbot log files can be found on the individual machines at: /home/servo/buildbot/(master|slave)/twistd.log
 
-If you need access, create a PR against https://github.com/servo/saltfs/, including your account and SSH pubkey in the common.sls file. To access the machines, log in as `root` on Linux or `Administrator` on OSX; there are no individual accounts on slaves. If you need to test something (e.g., a reftest failure) make sure to `su - servo` to simulate the space.
+If you need access, create a PR against https://github.com/servo/saltfs/, including your account in the common/map.jinja file and SSH pubkey in the common/ssh folder. To access the machines, log in as `root` on Linux or `Administrator` on OSX; there are no individual accounts on slaves. If you need to test something (e.g., a reftest failure) make sure to `su - servo` to simulate the space.
 
 ### IP addresses
 - servo-mac1: 208.52.161.130
