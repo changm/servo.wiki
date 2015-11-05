@@ -47,8 +47,9 @@ export ANDROID_TOOLCHAIN="/path/to/toolchain"
 export ANDROID_NDK="/path/to/ndk"
 export PATH="$PATH:/path/to/toolchain/bin"
 
-# because you need those env vars for this command:
+# because you need those env vars for these commands:
 ./mach build --android
+./mach package -d
 ```
 
 ## Installing and running on-device
@@ -56,8 +57,7 @@ export PATH="$PATH:/path/to/toolchain/bin"
 Installing:
 ```
 adb push resources /sdcard/servo
-cd target/arm-linux-androideabi
-cp servo servo.apk
+cd target/arm-linux-androideabi/debug
 adb install servo.apk
 ```
 
@@ -65,17 +65,17 @@ Running:
 ```
 adb shell
 export SERVO_URL=http://www.mozilla.com/
-am start com.example.native_activity/rust.glutin.MainActivity
+am start com.mozilla.servo/com.mozilla.servo.MainActivity
 ```
 
 Force-stop:
 ```
-adb shell am force-stop com.example.native_activity/rust.glutin.MainActivity
+adb shell am force-stop com.mozilla.servo/com.mozilla.servo.MainActivity
 ```
 
 Uninstall:
 ```
-adb uninstall com.example.native_activity
+adb uninstall com.mozilla.servo
 ```
 
 ## Profiling
@@ -93,8 +93,7 @@ To set up the emulator, use the `android` tool installed with the SDK. Create a 
 Installation - note that we install using -s to install to the SDCard, as there is insufficient space in default device images on the main disk:
 ```
 adb push resources /sdcard/servo
-cd target/arm-linux-androideabi
-cp servo servo.apk
+cd target/arm-linux-androideabi/debug
 adb install -s servo.apk
 ```
 
@@ -102,17 +101,17 @@ Running:
 ```
 adb shell
 export SERVO_URL=http://www.mozilla.com/
-am start com.example.ServoAndroid/rust.glutin.MainActivity
+am start com.mozilla.servo/com.mozilla.servo.MainActivity
 ```
 
 Force-stop:
 ```
-adb shell am force-stop com.example.ServoAndroid
+adb shell am force-stop com.mozilla.servo
 ```
 
 Uninstall:
 ```
-adb uninstall com.example.ServoAndroid
+adb uninstall com.mozilla.servo
 ```
 
 ## Viewing RUST_LOG output
@@ -124,18 +123,18 @@ adb logcat
 
 ## Debugging on-device
 
-First, you will need to enable debugging in the project files by adding `android:debuggable="true"` to the `application` tag in AndroidManifest.xml and changing the calls to `ndk-build` in Makefile to pass `NDK_DEBUG=1`.
+First, you will need to enable debugging in the project files by adding `android:debuggable="true"` to the `application` tag in AndroidManifest.xml.
 
 ```
-cd target/arm-linux-androideabi
+cd target/arm-linux-androideabi/debug
 ~/android-ndk-r9c/ndk-gdb \
     --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb \
-    --launch=rust.glutin.MainActivity \
+    --launch=com.mozilla.servo \
     --verbose
 ```
 
 To get symbols resolved, you may need to provide additional library paths:  
-`set solib-search-path /Users/larsberg/servo-arm/src/platform/android/servo-android-glue/obj/local/armeabi/:/Users/larsberg/servo-arm/src/platform/android/servo-android-glue/libs/armeabi`
+`set solib-search-path /Users/larsberg/servo/support/android/apk/obj/local/armeabi/:/Users/larsberg/servo/support/android/apk/libs/armeabi`
 
 ## PandaBoard
 
