@@ -135,32 +135,58 @@ credentials need to go into /srv/pillar/
 - buildbot/master/master.cfg should add another type of build, hooked up in all the same ways as e.g., "mac1"
 - salt servo-master state.highstate
 
-# Making changes in general
+# Making changes
+## Recommended
+The best way to make changes is to try them out locally, shepard them through the review and pull request process, then apply them in production.
 
-It's sometimes easiest to iterate on changes directly on servo-master.servo.org. I log into the machine and do:
-```
-cd /srv/salt
-git fetch origin
-git merge --ff-only origin/master
-```
+Clone the [servo/saltfs](https://github.com/servo/saltfs/) repo locally and create a new branch:
 
-Then, if homu is not running anything, I will update the machines by doing:
-```
-salt servo-master state.highstate
+```console
+$ git clone git@github.com:servo/saltfs.git servo-saltfs
+$ cd servo-saltfs
+$ git checkout -b new-feature
 ```
 
-ALWAYS verify that the services are working by looking at the tail of the logs at:
-```
-/var/log/upstart/homu.log
-/home/servo/buildbot/master/twistd.log
+Make changes as needed, and test them using [Vagrant](https://vagrantup.com). A Vagrantfile is included in the [servo/saltfs](https://github.com/servo/saltfs/) repo. Each node type has a corresponding Vagrant target, and Vagrant will run the Salt states when provisioning. Run `vagrant up` (or you can specify just one target, e.g. `vagrant up servo-master`), and wait for the highstate to run. You can login to the VM with e.g. `vagrant ssh servo-master` if you need to debug.
+
+:dash: [vagrant-cachier](http://fgrehm.viewdocs.io/vagrant-cachier/) is recommended to make running highstates faster by caching downloaded packages. The Vagrantfile will automatically take advantage of it: run ```vagrant plugin install vagrant-cachier``` to install it.
+
+:warning: Vagrant's Salt provisioner is currently broken, awaiting two pull requests: [#1](https://github.com/mitchellh/vagrant/pull/6473), [#2](https://github.com/mitchellh/vagrant/pull/6474). You can apply these patches to your local Vagrant installation if you wish until they get accepted and released upstream.
+
+Once you're happy, `git commit` your changes, `git push` them up to a fork of the saltfs repo on Github, and [open a pull request](https://github.com/servo/saltfs/compare).
+
+## Discouraged
+
+It's sometimes easiest to iterate on changes directly on servo-master.servo.org. If you make local edits to the state tree (`/srv/salt/`), make sure you push them upstream:
+```console
+# git commit -am 'Integrated new cowsay feature'
+# git push origin master
 ```
 
-If you make local edits to that tree, you can just do:
+## Applying changes
+
+Log into the machine and do:
+```console
+# cd /srv/salt
+# git fetch origin
+# git merge --ff-only origin/master
 ```
-git commit -am
-git push origin master
+
+Always verify the changes to be applied with
+```console
+# salt servo-master state.highstate test=True
 ```
-And enter your credentials.
+
+Then, if homu is not running anything, update all the machines with:
+```console
+# salt servo-master state.highstate
+```
+
+Afterwards, always verify that the services are working by tailing the homu and buildbot logs:
+```console
+# less +F /var/log/upstart/homu.log
+# less +F /home/servo/buildbot/master/twistd.log
+```
 
 # Seekrits
 
@@ -171,6 +197,6 @@ https://docs.google.com/document/d/1bJfq47eGfipX0R-S6rwe8InVNM7TspwlBZiPD7pRvDo/
 
 For a variety of ailments:
 
-```sh
-service buildbot-master restart
+```console
+# service buildbot-master restart
 ```
