@@ -32,6 +32,8 @@ There is also an EC2 machine that is used for the non-cross Linux builds, but it
 
 # Setting up a new build slave
 
+:warning: These instructions for installing Salt are temporarily out of date; check back in a few days for the correct ones. (They need to be synced up with recent updates in the saltfs repo.)
+
 ## Linux
 
 ```
