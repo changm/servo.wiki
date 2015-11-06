@@ -5,6 +5,7 @@ We have a Servo project meeting every Monday.  In odd [ISO-numbered](http://en.w
 Contributors outside the core Servo team generally don't join the video call, but can follow along as we write minutes in Etherpad.  The Etherpad link will be sent to the IRC channel and the minutes will appear here afterward.
 
 ## Meetings
+* [[Oxidation-2015-11-05]] (linux distro support; version of rust; cargo features; final push)
 * [[Meeting-2015-11-02]] (review carry-over; test coverage; 2016 roadmap; rebase/autosquash; PR queue; debug logging; CSSWG reftests)
 * [[Meeting-2015-10-26]] (WebRender; testing; ipc-channel on debug; bors try)
 * [[Meeting-2015-10-19]] (AWFY; DOM feature breakdown; iframe navigation regression)
