@@ -1,6 +1,10 @@
 # Notes
 Oxidation spreadsheet: https://docs.google.com/spreadsheets/d/1HYoEo5Vx9XuFWFh_1zGWtT-pvebNqspY-PqbUzh3y7Q/edit#gid=0
 
+# Attending
+
+- larsberg, edunham, glandium, rillian, acrichto, vgosu, brson
+
 # Linux distro suppport
 We have a thread (https://internals.rust-lang.org/t/perfecting-rust-packaging/2623) and some status info
  (http://www.edunham.net/2015/07/07/rust_packaging_status_across_distros.html). What do we need for when a Rust component is on by default?
