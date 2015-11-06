@@ -1,53 +1,61 @@
-# Interned strings
-How do I represent interned strings?
-* Gecko has nsIAtom, can't pass directly
-* WebKit has a subclass of String called InternedString
-  - not clear how comparison works.
-* bz likes the idea of having interned strings be a subclass of normal strings
-* Want comparison between a regular string and an interned string to not require interning the regular string first.
-* This can be done by just following the pointers and comparing the contents.
-* In the JS engine JSAtom is just a subclass of JSString.
+# String representations
 
-# Mutability
+## Rust
 
-Should our strings be mutable?
-* Gecko has mutable strings and this is bad for performance
-* Shows up in microbenchmarks
-* Immutable strings and string builders
+Rust libraries use UTF-8-encoded byte arrays (https://doc.rust-lang.org/std/string/struct.String.html).
 
-# Interned strings again
+## Servo
 
-How about sharing?
-* CSS parser and DOM code
+Servo has two representations for strings:
 
-What are interned?
-* Tag names on DOM nodes
-* Attribute names on DOM nodes
-* Attribute values (XUL only?)
-* IDs on nodes
-* Classes
-* Tag selectors
-* Class selectors
-* ID selectors
-* During selector matching, we do not need to intern anything
-* We must prevent the layout task from taking strong references to interned strings. If layout needs to hold onto the string, it must copy it. This is usually not in performance-critical code, so this is OK.
-* 3 kinds of strings:
-  - HeapString
-  - StaticInternedString
-  - RefCountedInternedString
-* Nice thing about interned strings: Precomputed hash codes. This is used for the Bloom filter.
+* Servo strings (which are wrapped as a DOMString new type)
+* Atoms, which are interned strings in a global string pool (https://github.com/servo/string-cache)
 
-# Cost of creating string objects
+Conversion from atoms to strings is O(1). Conversion from strings to atoms is O(n). Equality comparison on atoms is O(1), on strings is O(n).
 
-* Constructors and especially destructors are expensive
-* No static typing
-* JS string comes in, want to create a Gecko DependentString, constructor was expensive because it had to check whether it was a DependentString
-* Would be nice to avoid hacks like that
-* 3 cases that Gecko has: ref counted versus owned versus dependent string versus null-terminated versus stack buffer
-* Stay as simple as possible, don't add new string types unless they're really necessary!
+Common atoms are pre-cached, (https://github.com/servo/string-cache/blob/master/shared/static_atom_list.rs).
 
-# Encodings: utf-8 strings versus 16-bit code units
+## SpiderMonkey
 
-* We use 16-bit code units in Gecko but utf-8 strings in Servo
-* Gecko (and WK) uses an ASCII encoding for text runs
-* Could do something DOM-specific to avoid 16-bit code units -> utf-8 conversions in pure DOM->JS microbenchmarky calls (this is not possible, as the value space of 16-bit code units and utf-8 are incompatible)
+SpiderMonkey has quite a collection of string representations (https://blog.mozilla.org/ejpbruel/2012/02/06/how-strings-are-implemented-in-spidermonkey-2/) aimed at reducing memory usage on most we pages (https://blog.mozilla.org/javascript/2014/07/21/slimmer-and-faster-javascript-strings-in-firefox/).
+
+A summary (ignoring some of the types) is that a string is either:
+
+* A rope, representing the concatenation of its left and right child (which are themselves strings). This has O(1) concatenation, at the cost of O(log(n)) random access (if the rope is kept balanced, and O(n) if not).
+
+* A dependent string, representing a substring of its child (which is a flat string). This has O(1) substring.
+
+* A flat string is either
+
+  * Interned or not. Interned strings are similar to Servo atoms (but allocated in the SM string pool)
+
+  * Inlined or not. Inlined string are stored in the data value itself rather than on the heap
+
+  * Latin-1 or UTF-16
+
+SM on 64-bit architectures uses 3 words for a JSString, which consists of:
+
+* 32 bit string length
+
+* 32 bits of flags
+
+* 128 bits of data: either a pointer, or 15 Latin-1 characters plus a null terminator, or 7 UCS-2 characters plus a null terminator
+
+In Firefox, SM uses a one-place cache when converting from a JSString to Gecko's flat string representation, so the most recent round-trip can be short-circuited.
+
+Just to make things trickier, JavaScript allows invalid UTF-16 sequences in JSStrings, essentially treating strings as u16 arrays. An arbitrary JSString converted to UTF-8 and back may have different content.
+
+# String conversions
+
+JSStrings are converted to and from DOMStrings when they are stored in the DOM.
+
+DOMStrings are converted to and from atoms when they are used in atomic contexts, for example node ids and element names.
+
+DOMStrings are converted to and from Servo Strings when they are used by layout (currently this is a no-op, since DOMString is just a wrapper around String).
+
+Strategies for avoiding some of these conversions:
+
+a) Caching, for example Gecko caches the most recent JSString-to-DOMString conversion. There is the usual memory-vs-time trade-off here.
+
+b) Sharing representations, for example Servo currently shares a representation between String and DOMString.
+
