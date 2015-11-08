@@ -34,7 +34,7 @@ There also are two EC2 machines (`linux1`, `linux2`) that are used for the Linux
 
 # Setting up a new build slave
 
-:warning: These instructions for installing Salt are temporarily out of date; check back in a few days for the correct ones. (They need to be synced up with recent updates in the saltfs repo.)
+:warning: These instructions for installing Salt are out of date; check back in a few days for the correct ones. (They need to be synced up with recent updates in the saltfs repo, and in particular currently install a version of Salt on OS X that is broken.)
 
 ## Linux
 
