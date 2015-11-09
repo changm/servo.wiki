@@ -34,21 +34,24 @@ There also are two EC2 machines (`linux1`, `linux2`) that are used for the Linux
 
 # Setting up a new build slave
 
-:warning: These instructions for installing Salt are out of date; check back in a few days for the correct ones. (They need to be synced up with recent updates in the saltfs repo, and in particular currently install a version of Salt on OS X that is broken.)
-
 ## Linux
 
+:warning: Setting up a master requires additional steps, these instructions only set up a minion.
+
+Install the Salt minion:
+```console
+# curl https://raw.githubusercontent.com/servo/saltfs/master/.travis/install_salt | sh -s linux
 ```
-add-apt-repository -y ppa:saltstack/salt
-apt-get update
-if on master machine: apt-get install salt-master
-apt-get install salt-minion
-echo '96.126.125.232 salt' >> /etc/hosts
-edit /etc/salt/minon_id to have the name of the machine (e.g., servo-linux1)
-service salt-minion restart
+Configure and start the Salt minion:
+```console
+# echo '96.126.125.232 salt' >> /etc/hosts
+# printf 'servo-linux1' > /etc/salt/minion_id # replace servo-linux1 with the hostname of the machine
+# service salt-minion restart
 ```
 
 ## OSX
+
+:warning: These instructions for installing Salt are out of date; check back in a few days for the correct ones. (They need to be synced up with recent updates in the saltfs repo, and in particular currently install a version of Salt on OS X that is broken.)
 
 ```
 install brew: 
