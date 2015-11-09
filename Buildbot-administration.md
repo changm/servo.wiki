@@ -51,7 +51,7 @@ Configure and start the Salt minion:
 
 ## OSX
 
-:warning: These instructions for installing Salt are out of date; check back in a few days for the correct ones. (They need to be synced up with recent updates in the saltfs repo, and in particular currently install a version of Salt on OS X that is broken.)
+:warning: These instructions for installing Salt are out of date. (They need to be synced up with recent updates in the saltfs repo, and in particular currently install a version of Salt on OS X that is broken.)
 
 ```
 install brew: 
@@ -84,7 +84,6 @@ sudo xcodebuild -license (and agree)
 set screen resolution to 1280x960 or else reftests will fail randomly
 Create a standard user named 'Tom Servo', give him the same password as admin below, and log in. 
 Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
-
 ```
 
 ## OSX OpenSSL
