@@ -1,52 +1,10 @@
-The Rust compiler is prebuilt for Servo, targeting our main host platforms (OSX and Linux), each targeting both the native host platform and Android.
-
-# Prebuilding a Rust compiler
-
-To create a new cached Rust compiler:
-
-1. Fetch the latest upstream changes from a checkout of `git@github.com:rust-lang/rust.git`
-    ```
-    git fetch upstream
-    ```
-
-1. Create a branch with the hash of the Rust commit you are interested in:
-    ```
-    git checkout 0935beba717bf6d3b54ad1b2eace359dea5dfca0
-    ```
-
-1. Build with cross-compilation enabled. Linux (MUST have GLIBC version 2.17 installed locally!). Include the path to an Android NDK obtained following the directions on https://github.com/servo/servo/wiki/Building-for-Android. 
-    ```
-    ./configure --host=x86_64-unknown-linux-gnu,i686-unknown-linux-gnu --target=arm-linux-androideabi --arm-linux-androideabi-ndk=/home/larsberg/ndk-standalone --release-channel=nightly && make clean ; make -j4 rustc-stage2 && make dist
-    ```
-OSX:
-    ```
-    ./configure --host=x86_64-apple-darwin,i686-apple-darwin --target=arm-linux-androideabi --arm-linux-androideabi-ndk=/Users/larsberg/ndk-standalone/ --release-channel=nightly && make clean ; make -j4 rustc-stage2 && make dist
-    ```
-
-1. Upload the binary produced to the s3 bucket:
-    ```
-    s3cmd put dist/rust* s3://servo-rust/0935beba717bf6d3b54ad1b2eace359dea5dfca0/
-    ```
+We use the Rust nightly compilers built by the official Rust team.
 
 # Updating the Rust compiler version used in Servo
 
-Once a build has been uploaded, the SHA of the head commit from our Rust fork needs to be entered into the file src/compiler/rust-snapshot-hash/. A subsequent run of the configure script will pull down the new compiler from our S3 bucket and use that instead of the old one.
+The file `rust-snapshot-hash` contains the date of the nightly build that we will use in Servo. Once the Rust infrastructure has uploaded a build to a URL (e.g., https://static.rust-lang.org/dist/2015-11-09/index.html), enter that date into the hash file and `mach` will begin using the new binaries.
 
 All of our updates are done against a branch named `rustup_DATE`, which should be created using the date when we started performing the Rust upgrade.
-
-# Creating a good Linux host
-
-Since rustc takes a dynamic dependency on GLIBC on Linux, you need to be careful with the host version of GLIBC when generating these binaries. I recommend the following steps:
-
-1. Install Ubuntu 12.04 LTS. This version has a GLIBC 2.15, which is old enough for even the most out-of-date of our Linux developers.
-
-2. Install gcc-4.7 and g++-4.7. You will also need to `sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.7 60 --slave /usr/bin/g++ g++ /usr/bin/g++-4.7` to make 4.7 the default instead of 4.6.3.
-
-3. Install the Rust depedendencies listed at: https://github.com/rust-lang/rust/.
-
-4. Install the Android NDK (link available at https://github.com/servo/servo/wiki/Building-for-Android; note that the SDK is NOT required!).
-
-At this point, you should have a machine that has the proper basic system dependencies to build a snapshot.
 
 # Updating dependencies
 
