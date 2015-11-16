@@ -1,4 +1,4 @@
-https://github.com/highfive lives at https://github.com/jdm/highfive and is hosted by Josh Matthews (jdm on GitHub/IRC) at [joshmatthews.net](www.joshmatthews.net/highfive/). 
+https://github.com/highfive lives at https://github.com/jdm/highfive and is hosted by Josh Matthews (jdm on GitHub/IRC) at [joshmatthews.net](http://www.joshmatthews.net/highfive/). 
 
 The Highfive github account's credentials are stored in jdm's head. 
 
