@@ -12,7 +12,8 @@ TODO: most of this needs to be filled out
 | *C TAGS*                 |                                                   |
 | &nbsp;                                                                       |
 | *EFFORT TAGS*            |                                                   |
-| &nbsp;                                                                       |
+| E-easy                   | Effort: easy, good first bug                      |
+| E-less easy              | Effort: less easy, may require mentor             |
 | *IMPACT TAGS*            |                                                   |
 | &nbsp;                                                                       |
 | *PLATFORM TAGS*          |                                                   |
