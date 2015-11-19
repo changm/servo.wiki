@@ -1,4 +1,4 @@
-Servo has a test suite which runs on every reviewed pull request, via [bors-servo](https://github.com/bors-servo) and the [buildbot](http://servo-buildbot.pub.build.mozilla.org/). It uses Mozilla's Mach system to run the tests.
+Servo has a test suite which runs on every reviewed pull request, via [bors-servo](https://github.com/bors-servo) and the [buildbot](http://build.servo.org/). It uses Mozilla's Mach system to run the tests.
 
 You can run the test suite yourself through these `./mach` commands:
 
