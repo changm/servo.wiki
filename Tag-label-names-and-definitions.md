@@ -2,6 +2,8 @@ Adopted from [the rust wiki](https://github.com/rust-lang/rust-wiki-backup/blob/
 
 TODO: most of this needs to be filled out
 
+We currently have 103 tags, listed at https://github.com/servo/servo/labels
+
 | *TAGS LABELS*            |               Meaning                             |
 |:-------------------------|:--------------------------------------------------|
 | *AREA TAGS*              |                                                   |
