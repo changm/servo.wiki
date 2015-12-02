@@ -2,7 +2,7 @@ Servo's infrastructure is managed with SaltStack. Issues directly related to to 
 
 General infrastructure issues are filed under the [A-Infrastructure](https://github.com/servo/servo/issues?q=is%3Aopen+is%3Aissue+label%3AA-infrastructure) tag in the main Servo issue tracker.
 
-Servo's DNS is managed through CloudFlare. 
+Servo's DNS and SSL are managed through CloudFlare. Credentials for logging into CloudFlare are in the doc with all the other secrets. DNS entries are accessed by clicking the blue square labeled "DNS" in the row of blue squares near the top of the page.
 
 General information about the project's infrastructure goes in this wiki and should be linked from this list:
 
