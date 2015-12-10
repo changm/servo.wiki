@@ -6,6 +6,8 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Mozlando-Devtools-Servo]] Conversation with the Devtools team about Servo support
+* [[Mozlando-Oxidation]] Conversation with Gecko, Rust, and Servo teams about Rust code in Gecko
 * [[Mozlando-SM-Servo]] Conversation with the SpiderMonkey and Servo teams at the Orlando workweek
 * [[Meeting-2015-11-30]] (Mozlando topics; NCSU; crate squatting issues; PR queue)
 * [[Meeting-2015-11-16]] (Intermittents; mailing lists vs. discourse; libc; E-Easy issues)
