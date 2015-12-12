@@ -14,7 +14,7 @@
 
 # How do we implement the protocol?
 
-- jryans: fitzgen is leaning towards having servo use the gecko servo code and just implement engine API. Challenge is no priviledged JS in Servo right now...
+- jryans: fitzgen is leaning towards having servo use the gecko server code and just implement engine API. Challenge is no privileged JS in Servo right now...
 - larsberg: don't we need it for browser.html?
 - jdm: No, more that we can't inject JS code into the same running context as unpriviledge context w/o horrible security problems.
 - jryans: That's probably a good long-term strategy.
