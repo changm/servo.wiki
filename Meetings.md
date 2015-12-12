@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Mozlando-Servo-MagicDOM]] Meeting on the Magic DOM work with the SM team and Servo
 * [[Mozlando-Servo-SMStrings]] Meeting on JS string representations and Servo
 * [[Mozlando-Servo-Bluetooth]] Meeting with Connected Devices team on Web Bluetooth
 * [[Mozlando-Devtools-Servo]] Conversation with the Devtools team about Servo support
