@@ -1,8 +1,10 @@
-# Overview
+## Overview
 
-- https://gist.github.com/michaelwu/beec9e0a31d906da3d98
+ * https://gist.github.com/michaelwu/beec9e0a31d906da3d98
 
-* Basic idea is to take advantage of reserved slots in JS objects.
+## Outline of the basic idea
+
+    * Basic idea is to take advantage of reserved slots in JS objects.
 	* Is 16 slots enough for your purposes?
 		* It might not be.
 		* We can change it; just curious.
@@ -48,14 +50,17 @@
 			* bz: Can make a slot intrinsic that knows how to operate on x-rays
 			* mwu: But everything is an x-ray?
 			* bz: No, x-ray is only for going from more-privileged to less-privileged code.
-* Memory consumption
+
+## Memory consumption
 	* bz: Are you targeting 32-bit as well as 64-bit?
 		* Yes
 	* Besides pointers, can also play games with size of integer, boolean, etc.
 	* If you can make do with fewer slots, that's good.
-* When doing self-hosted stuff, can you have a DOM interface that has some self-hosted methods and some native?
+
+## Self-hosted code
+
+    * When doing self-hosted stuff, can you have a DOM interface that has some self-hosted methods and some native?
 	* I have an attribute to mark things self-hosted, can be per-method or whole-interface.
-* -
 	* When the JS runtime is created, self-hosted code is compiled into a separate compartment and then shared
 	* In all the actual content compartments you get lazy functions that are empty shells for the JS function
 		* on first invocation they get cloned over from the self-hosted compartment. Then they operate as normal JS functions.
@@ -66,7 +71,9 @@
 		* mwu: Yes, that's all generated.
 		* jdm: In the transpiled language, you use field names to access the data in the slots?
 		* mwu: Yes.
-* jdm: Any heuristics for determining when self-hosted is better than native?
+
+## jdm: Any heuristics for determining when self-hosted is better than native?
+
 	* mwu: If it doesn't have to interact in a difficult manner. Depends on how many other APIs we manage to implement in JS.
 	* Calls from JS to JS get a huge speedup.
 	* ajeffrey: Compile to both native rust and self-hosted from the same source code?
@@ -77,12 +84,16 @@
 			* till: Yes, will not make sense to self-host everything
 			* mwu: Usually obvious from what the data structures are. If you can store it all in slots, implement as self-hosted JS.
 	* mwu: Often is obvious based on whether the data structures you need fit in the slots.
-* jdm: Is magic DOM all-or-nothing? That is, for things mainly accessed in layout don't live in slots; others do?
+
+## jdm: Is magic DOM all-or-nothing? That is, for things mainly accessed in layout don't live in slots; others do?
+
 	* mwu: Yes. I put things that don't make sense in a reserved slot into the heap as an extra slot. I have objects that are heap-only like that.
 	* jdm: Introducing an extra conversion from a private field every time. I would like to know how we can eliminate those where it's a bottleneck.
 	* mwu: Reference is immutable; I'm hoping that LLVM's alias analysis will figure out how to get the address of the heap-allocated object once and so avoid paying the penalties more than once.
 	* mwu: Everything *does* have to be magic DOM, but you can have ones that have a single slot that points at the reflector.
-* till: What are the GC implications?
+
+## till: What are the GC implications?
+
 	* People are worried. Need finalization off main thread - so should be using background object types. Otherwise you visit every object in the heap in the foreground object twice.
 	* mwu: If we don't need finalization, we can kill the finalizer. Most DOM node objects can have it eliminated. There are a few, like some input fields.
 	* Might be able to teach classes about how to free specific offsets from the JS engine (via the host's allocator)
@@ -100,11 +111,15 @@
 	* Sounds like you're not using zones, since everything in a different security context is already in a different thread and runtime. Could get rid of teh compartmental GCs, since you just want to clean everything. Don't know that it makes much sense to have a separate heap there. Something else is moving back to pinned values & allocating doubles on the heap again... would help with 32-bit size problems.
 	* bz: Should talk with Oleg about which things that the cycle collector collects well that now the GC will have to handle. THen, figure out how many of those are in real web pages, and you'll get a sense for how much more work you're putting on the GC. Certainly, the HTML spec with a half million DOM nodes is one such case. Possibly andrew (mccr8) too.
 	* If there are any GC problems, they're things that we need to fix for Gecko because they're related to our lists, too. Just bigger in Servo.
-* bz: You have something set up for rooting/tracing now, right?
+
+## bz: You have something set up for rooting/tracing now, right?
+
 	* mwu: I think it works.
 	* bz: Hard case is creating an image, sets a load listener, and now the network fetch needs to keep the DOM node alive.
 	* jdm: We use persistent rooting for that.
-* larsberg: Have we answered questions about whether we actually want to do magic DOM or not?
+
+## larsberg: Have we answered questions about whether we actually want to do magic DOM or not?
+
 	* ms2ger: I'm worried about making heap allocations every time we touch a string, etc. from Rust... is touching strings from JS instead that much more important?
 	* mwu: We have to fix it anyway for reading strings.
 	* bz: How much of a problem is this string conversion problem? Or are you just running up against fundamental lower bounds?
@@ -112,7 +127,9 @@
 	* bz: Figure out what you're doing different from Gecko...
 	* ajeffrey: UCS2 vs. UTF8
 	* bz: You need to think long and hard about that.
-* bz: style system, when are tags interned and where?
+
+## bz: style system, when are tags interned and where?
+
 	* pcwalton: They're in the Rust string cache
 	* bz: Have a DOM object. Is that the same as the magic DOM object here? The one selector matching runs against?
 	* pcwalton: Yes. They are fields on an object.
@@ -122,15 +139,21 @@
 	* mwu: It's not. All still native. Lots of optimization possible if we move to JS atoms instead of our own.
 	* pcwalton: Yes. Would hate to atomize during selector matching.
 	* till: Might be able to reduce copying by communicating the string representation between SM and Rust to avoid a conversion to export...
-* So, how do we feel?
+
+## larsberg: So, how do we feel ?
+
 	* jdm: I like the transpiled language!
 	* ms2ger: I don't :-) So many new languages. JS, Rust, not-Rust/self-hosted...
 	* mwu: This will definitely give us the absolutely fastest bindings.
 	* ms2ger: It's also nice having compiled binaries. Now we have to delay startup times until JIT completes.
 	* till: Instead of JS source code could store the JS bytecode. Could certainly do for self-hosted SM code and should regardless of this conversation. After about 10 iterations, everything is super-fast.
-* bz: Is it possible to set this up to compile either to magic DOM or today-code?
+
+## bz: Is it possible to set this up to compile either to magic DOM or today-code?
+
 	* mwu: For struct side, yes. Provides some benefits to both today and tomorrow. Object layout can be switched. Not sure about the implementations.
 	* nmatsakis: I think it will work! We can look at the examples together.
-* Next steps
+
+## Next steps
+
 	* Test this on a worst-case (tree traversal, lots of Rust code touching DOM objects, etc.).
 	* Contact Nikola for how to turn on alias analysis for references to reserved slots in DOM objects.
