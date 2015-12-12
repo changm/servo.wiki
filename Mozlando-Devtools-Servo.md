@@ -129,6 +129,9 @@
 - ajeffrey: Repl will still be JS?
 - jryans: Yes.
 
+- fitzgen: yes, odin monkey folks are going to implement the existing Debugger API for wasm, should require very minimal changes on devtools protocol server side
+- fitzgen: FYI source maps are totally insufficient for C++, way too big (gigabytes), need something new, not part of v1 wasm debugging. Will initially be debugging the (wip/semi-?)standardized text representation of wasm
+
 # Next steps
 
 - separate JSRuntime and bare-bones UI stuff (servo - jdm)
