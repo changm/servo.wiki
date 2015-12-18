@@ -70,7 +70,7 @@ Then run this command to install the Servo package on your device.  Replace `--r
 To start Servo, tap the "Servo" icon in your launcher screen, or run this :
 
 ```
-./mach run https://www.mozilla.org/
+./mach run --android https://www.mozilla.org/
 ```
 
 Force-stop:
@@ -104,7 +104,7 @@ adb install -s servo.apk
 
 Running:
 ```
-./mach run https://www.mozilla.org/
+./mach run --android https://www.mozilla.org/
 ```
 
 Force-stop:
