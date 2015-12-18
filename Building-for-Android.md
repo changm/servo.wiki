@@ -36,34 +36,41 @@ brew install nspr ant
 ```
 
 ## Build Servo
+
 ```sh
 git clone https://github.com/mozilla/servo.git
 cd servo
 
-# make sure these env vars are set:
+# Make sure these env vars are set:
 export ANDROID_TOOLCHAIN="/path/to/toolchain"
 export ANDROID_NDK="/path/to/ndk"
 export PATH="$PATH:/path/to/toolchain/bin"
 
-# because you need those env vars for these commands:
-./mach build --android
-./mach package -d
+# Replace "--release" with "--dev" to create an unoptimized debug build.
+./mach build --release --android
+./mach package --release
 ```
 
 ## Installing and running on-device
 
-Installing:
+To install Servo on a hardware device, first [set up your device for development](https://developer.android.com/tools/device.html).
+
+Servo depends on some files that are not (yet) packaged as part of the APK.  Before running Servo for the first time, you'll need to copy these files to your device. (You don't need to do this every time you build and install Servo; you only need to do it if files in the "resources" directory have changed.)
+
 ```
 adb push resources /sdcard/servo
-cd target/arm-linux-androideabi/debug
-adb install servo.apk
 ```
 
-Running:
+Then run this command to install the Servo package on your device.  Replace `--release` with `--dev` if you are building in debug mode.
+
 ```
-adb shell
-export SERVO_URL=http://www.mozilla.com/
-am start com.mozilla.servo/com.mozilla.servo.MainActivity
+./mach install --release
+```
+
+To start Servo, tap the "Servo" icon in your launcher screen, or run this :
+
+```
+./mach run https://www.mozilla.org/
 ```
 
 Force-stop:
@@ -97,9 +104,7 @@ adb install -s servo.apk
 
 Running:
 ```
-adb shell
-export SERVO_URL=http://www.mozilla.com/
-am start com.mozilla.servo/com.mozilla.servo.MainActivity
+./mach run https://www.mozilla.org/
 ```
 
 Force-stop:
@@ -141,24 +146,10 @@ http://releases.linaro.org/12.10/android/leb-panda
 
 
 ## Important Notices.
-- (This is outdated. We use glutin now.) We use freeglut's android version for the window system.
-Because of this, the application can be executed as an android native application, without using java to launch it.
-Android freeglut has android_main internally, and the program starts from there, so we should link freeglut functions with rust-freeglut ffi functions to prevent program crash.
 
-- Different from Linux or Mac, on Android, Servo's program entry is in the library, not executable. So we can't execute the program with command line arguments. To approximate command line arguments, we have a hack for program entry on android: You can set the environment variable 'SERVO_URL' before running the program to specify URLs to load. For example:
-```sh
-export SERVO_URL=http://github.com/mozilla/servo
-```
+Different from Linux or Mac, on Android, Servo's program entry is in the library, not executable. So we can't execute the program with command line arguments. To approximate command line arguments, we have a hack for program entry on android: You can put command-line arguments, one per line, in the file `/sdcard/servo/android_params` on your device.  You can find a default `android_params` property under `resources` in the Servo repo.
 
-- Default directories are listed below
-```sh
-android toolchain path : /opt/ndk_standalone
-android NDK path : /opt/android-ndk
-android SDK path : /opt/android-sdk
-```
-You may change these using command line arguments when configure. You can see more 'configure --help'
-
-- Default settings
+Default settings:
 ```sh
 default font directory : /system/fonts (in android)
 default resource path : /sdcard/servo (in android)
