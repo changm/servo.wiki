@@ -95,3 +95,21 @@ was ready to save, resetting ready_to_save_state
 Shutting down the Constellation after generating an output file or exit flag specified
 ```
 which is very little savings.
+
+For memory usage on real-world web pages, valgrind reports:
+```
+$ valgrind target/release/servo-master -x http://twitter.com
+...
+==27891== HEAP SUMMARY:
+==27891==     in use at exit: 8,333,976 bytes in 14,229 blocks
+==27891==   total heap usage: 195,157 allocs, 180,928 frees, 292,679,604 bytes allocated
+```
+compared to:
+```
+$ valgrind target/release/servo-domstring-hackery -x http://twitter.com
+==29358== HEAP SUMMARY:
+==29358==     in use at exit: 11,459,764 bytes in 24,254 blocks
+==29358==   total heap usage: 212,679 allocs, 188,425 frees, 584,738,615 bytes allocated
+...
+
+```
