@@ -11,7 +11,7 @@ Servo has two representations for strings:
 * Servo strings (which are wrapped as a DOMString new type)
 * Atoms, which are interned strings in a global string pool (https://github.com/servo/string-cache)
 
-Conversion from atoms to strings is O(1). Conversion from strings to atoms is O(n). Equality comparison on atoms is O(1), on strings is O(n).
+Conversion from atoms to strings is O(n), since the string has to be copied. Conversion from strings to atoms is O(n), since the string has to be hashed. Equality comparison on atoms is O(1), on strings is O(n).
 
 Common atoms are pre-cached, (https://github.com/servo/string-cache/blob/master/shared/static_atom_list.rs).
 
@@ -31,7 +31,7 @@ A summary (ignoring some of the types) is that a string is either:
 
   * Inlined or not. Inlined string are stored in the data value itself rather than on the heap
 
-  * Latin-1 or UTF-16
+  * Latin-1 or UCS-2
 
 SM on 64-bit architectures uses 3 words for a JSString, which consists of:
 
@@ -47,7 +47,7 @@ Just to make things trickier, JavaScript allows invalid UTF-16 sequences in JSSt
 
 # String conversions
 
-JSStrings are converted to and from DOMStrings when they are stored in the DOM.
+JSStrings are converted to and from DOMStrings when they are used in a method call at the SM/Servo boundary.
 
 DOMStrings are converted to and from atoms when they are used in atomic contexts, for example node ids and element names.
 
@@ -59,3 +59,12 @@ a) Caching, for example Gecko caches the most recent JSString-to-DOMString conve
 
 b) Sharing representations, for example Servo currently shares a representation between String and DOMString.
 
+# Experimental implementation
+
+As an experiment, a branch of Servo which uses an alternative string representation is at https://github.com/asajeffrey/servo/commits/domstring_hackery. Strings are either:
+
+ * a Rust String,
+ * an inlined string (up to 15 UTF-8 encoded bytes),
+ * an Atom
+
+These are packed into a three-word data structure, to ensure no more memory usage than a String.
