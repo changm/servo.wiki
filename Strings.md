@@ -68,3 +68,30 @@ As an experiment, a branch of Servo which uses an alternative string representat
  * an Atom
 
 These are packed into a three-word data structure, to ensure no more memory usage than a String.
+
+Comparing the running times on the Dromaeo DOM tests (running each test 1000 times, and reporting running times in ms, best run of 3), we get for Servo master
+
+```
+$ ./target/release/servo-master -x tests/dromaeo/dromaeo/tests/dom-attr.html 
+getAttribute 8
+element.property 12
+setAttribute 6323
+element.property = value 5654
+element.expando = value 1711
+element.expando 435
+was ready to save, resetting ready_to_save_state
+Shutting down the Constellation after generating an output file or exit flag specified
+```
+compared to the experimental build:
+```
+$ ./target/release/servo-domstring-hackery -x tests/dromaeo/dromaeo/tests/dom-attr.html 
+getAttribute 8
+element.property 12
+setAttribute 6266
+element.property = value 5675
+element.expando = value 1773
+element.expando 434
+was ready to save, resetting ready_to_save_state
+Shutting down the Constellation after generating an output file or exit flag specified
+```
+which is very little savings.
