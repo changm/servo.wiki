@@ -94,22 +94,25 @@ element.expando 434
 was ready to save, resetting ready_to_save_state
 Shutting down the Constellation after generating an output file or exit flag specified
 ```
-which is very little savings.
+which is very little savings. The time benefit of using an alternate representation (less allocation, and fewer pointer indirections) seems to be about the same as the cost (more conditional jumps, so more speculative evaluation and poorer pipelining).
 
 For memory usage on real-world web pages, valgrind reports:
 ```
 $ valgrind target/release/servo-master -x http://twitter.com
 ...
-==27891== HEAP SUMMARY:
-==27891==     in use at exit: 8,333,976 bytes in 14,229 blocks
-==27891==   total heap usage: 195,157 allocs, 180,928 frees, 292,679,604 bytes allocated
+==7705== HEAP SUMMARY:
+==7705==     in use at exit: 9,072,935 bytes in 23,823 blocks
+==7705==   total heap usage: 197,381 allocs, 173,558 frees, 334,235,688 bytes allocated
 ```
 compared to:
 ```
 $ valgrind target/release/servo-domstring-hackery -x http://twitter.com
-==29358== HEAP SUMMARY:
-==29358==     in use at exit: 11,459,764 bytes in 24,254 blocks
-==29358==   total heap usage: 212,679 allocs, 188,425 frees, 584,738,615 bytes allocated
-...
-
+==10725==     in use at exit: 8,932,476 bytes in 23,730 blocks
+==10725==   total heap usage: 191,543 allocs, 167,813 frees, 290,674,179 bytes allocated
+=...
 ```
+(These are the results from the best of three runs, with reported allocation of 290M-458M.)
+
+Here, there is a benefit, but it is only 140K (1.5%) less heap usage at exit, and 6K (3%) fewer allocations. Interestingly, there is significantly less total allocation (44M is about 13%) but this is not translating to space savings, presumably because many of the strings are short-lived, and jemalloc is performing well.
+
+In summary, this alternative string representation is saving space, but not a significant amount of space, and the small gain is not obviously worth the cost in code complexity.
