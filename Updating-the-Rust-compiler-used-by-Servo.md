@@ -2,7 +2,7 @@ We use the Rust nightly compilers built by the official Rust team.
 
 # Updating the Rust compiler version used in Servo
 
-The file `rust-snapshot-hash` contains the date of the nightly build that we will use in Servo. Once the Rust infrastructure has uploaded a build to a URL (e.g., https://static.rust-lang.org/dist/2015-11-09/index.html), enter that date into the hash file and `mach` will begin using the new binaries.
+The file `rust-nightly-date` contains the date of the nightly build that we will use in Servo. Once the Rust infrastructure has uploaded a build to a URL (e.g., https://static.rust-lang.org/dist/2015-11-09/index.html), enter that date into the hash file and `mach` will begin using the new binaries.
 
 All of our updates are done against a branch named `rustup_DATE`, which should be created using the date when we started performing the Rust upgrade.
 
