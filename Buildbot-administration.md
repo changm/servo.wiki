@@ -206,3 +206,5 @@ For a variety of ailments:
 ```console
 # service buildbot-master restart
 ```
+
+If a build is aborted due to a lost client machine, first go to the waterfall view (http://build.servo.org/waterfall), then click on the build that was aborted. Finally, click on the Rebuild button.
