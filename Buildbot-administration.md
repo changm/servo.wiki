@@ -198,6 +198,13 @@ Afterwards, always verify that the services are working by tailing the homu and 
 Secret passwords and account information are stored at the following, secured location:
 https://docs.google.com/document/d/1bJfq47eGfipX0R-S6rwe8InVNM7TspwlBZiPD7pRvDo/edit
 
+The Secrets document also contains the URL to sign into the Servo AWS account. 
+Any AWS account signin URL can be constructed in the form 
+`<account ID number>.signin.aws.amazon.com/console` . The account ID number can be found
+in the user's fully qualified IAM ID, which looks like
+`ID: arn:aws:iam::<account ID number>:user/<username>`
+
+
 # Kicking buildbot
 
 For a variety of ailments:
