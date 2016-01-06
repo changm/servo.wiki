@@ -1,22 +1,19 @@
-In 2015, we have two high-level goals for Servo:
+Our 2016 goals for Servo are:
 
-* Release an alpha-quality browser that uses Servo as its rendering engine
-* Land a Servo component that is authored in Rust into Gecko
+* Release an alpha-quality browser on multiple platforms that uses Servo as its rendering engine and browser.html for its user interface
+* Land a Servo component that is authored in Rust into Gecko and have it "ride the trains" to release users
 
-This roadmap outlines our 2015 and 2016 planning, highlighting the goals for the upcoming quarter. It also states some of the biggest feature items we hope to deliver, together with our partners and the community.
+This roadmap outlines our 2016 planning, highlighting the goals for the upcoming quarter. It also states some of the biggest feature items we hope to deliver, together with our partners and the community.
 
 Our long-term plan is to:
 
  1. Incrementally replace components in Gecko with ones written in Rust and shared with Servo. 
  2. Determine product opportunities for a standalone Servo browser or embeddable library (e.g., for Android).
 
-## Q4 2015
- - Ship an alpha release
-    - Mobile platform APK that "just works"
-    - Downloads for OSX, Linux, Windows(?)
- - Land Webrender in master
+## Q1 2016
+ - Planning in progress :-)
 
-See https://public.etherpad-mozilla.org/p/Servo-Q4-2015 for more details.
+See https://public.etherpad-mozilla.org/p/Servo-Q1-2016 for more details.
 
 ## Proposed 2016 goals
 
