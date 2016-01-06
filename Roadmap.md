@@ -1,7 +1,11 @@
 Our 2016 goals for Servo are:
 
-* Release an alpha-quality browser on multiple platforms that uses Servo as its rendering engine and browser.html for its user interface
-* Land a Servo component that is authored in Rust into Gecko and have it "ride the trains" to release users
+* Implement production IO and caching subsystems
+* Polish and validate WebRender, a next-generation graphics subsystem
+* Layout maturity
+* Ship one Rust component in Firefox Nightly, riding the trains
+* Experiment with the uplift of a major piece of Servo into Gecko
+
 
 This roadmap outlines our 2016 planning, highlighting the goals for the upcoming quarter. It also states some of the biggest feature items we hope to deliver, together with our partners and the community.
 
