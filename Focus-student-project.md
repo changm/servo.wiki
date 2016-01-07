@@ -1,5 +1,7 @@
 # Improve document focus support
 
+# Status: claimed; talk to jdm before attempting to work on this project.
+
 **Background information**: [Keyboard focus](https://html.spec.whatwg.org/multipage/interaction.html#focus) is an important concept for many web applications. Servo currently supports only the bare minimum required to implement text input in form controls on web pages; this project will greatly improve the usability of sites containing forms for users who use the keyboard in order to quickly navigate through pages.
 
 **Initial step**: build Servo, then mail the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list introducing your group.
