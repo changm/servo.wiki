@@ -215,7 +215,16 @@ If homu is not picking up changes in state for PRs properly, you can do:
 
 If a build is aborted due to a lost client machine, first go to the waterfall view (http://build.servo.org/waterfall), then click on the build that was aborted. Finally, click on the Rebuild button.
 
-WITH EXTREME CAUTION, if the buildbot master appears to be in a bad state, you can restart it with:
+If you need to update the buildbot master with new configuration information or reset the builder info, the most graceful way is to do:
+
+```console
+# su - servo
+# buildbot restart --clean --nodaemon /home/servo/buildbot/master
+```
+
+This will wait until the current builds are finished and then restart the buildbot master, hopefully not losing any in-progress information or disconnecting clients unexpectedly.
+
+WITH EXTREME CAUTION, if the buildbot master appears to be in a very bad state, you can restart it with:
 
 ```console
 # service buildbot-master restart
