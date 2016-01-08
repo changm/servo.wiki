@@ -205,15 +205,23 @@ in the user's fully qualified IAM ID, which looks like
 `ID: arn:aws:iam::<account ID number>:user/<username>`
 
 
-# Kicking buildbot
+# Dealing with troubles
 
-For a variety of ailments:
+If homu is not picking up changes in state for PRs properly, you can do:
+
+```console
+# service homu restart
+```
+
+If a build is aborted due to a lost client machine, first go to the waterfall view (http://build.servo.org/waterfall), then click on the build that was aborted. Finally, click on the Rebuild button.
+
+WITH EXTREME CAUTION, if the buildbot master appears to be in a bad state, you can restart it with:
 
 ```console
 # service buildbot-master restart
 ```
 
-If a build is aborted due to a lost client machine, first go to the waterfall view (http://build.servo.org/waterfall), then click on the build that was aborted. Finally, click on the Rebuild button.
+Restarting the buildbot master will cause it to lose connections to any EC2 instances. Further, it will not be able to reconnect to those instances, since Amazon thinks they are running, but buildbot is unable to connect to them. Recovering those builders will require either waiting for them to timeout and die or for an admin (edunham, jack, larsberg) to go into the EC2 console and terminate the zombie builder.
 
 # Dealing with linode hiccups/DDOSes / "stuck" homu
 
