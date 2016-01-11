@@ -232,6 +232,16 @@ WITH EXTREME CAUTION, if the buildbot master appears to be in a very bad state, 
 
 Restarting the buildbot master will cause it to lose connections to any EC2 instances. Further, it will not be able to reconnect to those instances, since Amazon thinks they are running, but buildbot is unable to connect to them. Recovering those builders will require either waiting for them to timeout and die or for an admin (edunham, jack, larsberg) to go into the EC2 console and terminate the zombie builder.
 
+# Handling low disk space
+
+Just delete logs over 5 days old from the builders that have massive logs.
+
+```console
+# find /home/servo/buildbot/master/linux-rel -mtime +5 -exec rm -rf {} \;
+# find /home/servo/buildbot/master/mac-rel-wpt -mtime +5 -exec rm -rf {} \;
+# find /home/servo/buildbot/master/mac-rel-css -mtime +5 -exec rm -rf {} \;
+```
+
 # Dealing with linode hiccups/DDOSes / "stuck" homu
 
 Go to the servo/servo page as an administrator and look at the webhooks on settings. For both of the ones tied into build.servo.org, check for any messages that could not be delivered and go ahead and deliver them.
