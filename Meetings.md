@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Meeting-2016-01-11]] (CI woes; documenting tags and mentoring; dependencies for style)
 * [[Meeting-2016-01-04]] (Thesis topics; automake; layout refactoring; SpiderMonkey upgrade; code review for prototypes)
 * [[Mozlando-Servo-MagicDOM]] Meeting on the Magic DOM work with the SM team and Servo
 * [[Mozlando-Servo-SMStrings]] Meeting on JS string representations and Servo
