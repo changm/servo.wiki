@@ -230,7 +230,7 @@ WITH EXTREME CAUTION, if the buildbot master appears to be in a very bad state, 
 # service buildbot-master restart
 ```
 
-Restarting the buildbot master will cause it to lose connections to any EC2 instances. Further, it will not be able to reconnect to those instances, since Amazon thinks they are running, but buildbot is unable to connect to them. Recovering those builders will require either waiting for them to timeout and die or for an admin (edunham, jack, larsberg) to go into the EC2 console and terminate the zombie builder.
+If there are any EC2 instances connected, make SURE to use the "graceful shutdown" button. This button will cause the EC2 instance to shut down correctly and be restarted once buildbot comes back. If you do NOT do this, the latent instance will hang around, fail to connect to the buildbot, and require admin intervention to clean up.
 
 # Handling low disk space
 
