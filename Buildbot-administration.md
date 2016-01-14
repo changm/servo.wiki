@@ -219,7 +219,7 @@ If you need to update the buildbot master with new configuration information or 
 
 ```console
 # su - servo
-# buildbot restart --clean --nodaemon /home/servo/buildbot/master
+# buildbot restart --clean --nodaemon /home/servo/buildbot/master &
 ```
 
 This will wait until the current builds are finished and then restart the buildbot master, hopefully not losing any in-progress information or disconnecting clients unexpectedly.
