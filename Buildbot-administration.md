@@ -30,9 +30,6 @@ If you need access, create a PR against https://github.com/servo/saltfs/, includ
 
 Linux builders are Linode 8GB machines, with 8GB of RAM and 6 cores. The OSX builders are MacStadium quad core mac minis with 8GB of RAM. The Linux "head" builder is a Linode 4GB machine with 4GB of RAM and 4 cores.
 
-There also are two EC2 machines (`linux1`, `linux2`) that are used for the Linux builds, but they do not have stable IPs. The IPs can be found in the buildbot log, via `grep Broker  /home/servo/buildbot/master/twistd.log  | tail -n 10` (last two unique IPs, usually).
-
-
 # Setting up a new build slave
 
 ## Linux
