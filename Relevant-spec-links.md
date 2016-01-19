@@ -31,6 +31,7 @@ If you're linking to 'multipage', don't include the page in the URL since the pa
 * UI Events (formerly DOM Level 3 Events): https://w3c.github.io/uievents/
 * Quirks mode: https://quirks.spec.whatwg.org/
 * URL: https://url.spec.whatwg.org/
+* XHR: http://xhr.spec.whatwg.org/
 * Encoding: https://encoding.spec.whatwg.org/
 * MIME sniffing: https://mimesniff.spec.whatwg.org/
 * CSS editor’s drafts: https://drafts.csswg.org/
