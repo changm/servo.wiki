@@ -11,6 +11,7 @@
 ## W3C
 
 * Always use the Editor's Draft
+* Use HTTPS
 
 # Multipages
 
