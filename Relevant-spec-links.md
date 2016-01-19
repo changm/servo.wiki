@@ -21,8 +21,8 @@ If you're linking to 'multipage', don't include the page in the URL since the pa
  * `https://html.spec.whatwg.org/multipage/#root-element` instead of
  * `https://html.spec.whatwg.org/multipage/infrastructure.html#root-element`
 * W3C
- * `http://www.w3.org/html/wg/drafts/html/master/#introduction-16` instead of
- * `http://www.w3.org/html/wg/drafts/html/master/rendering.html#introduction-16`
+ * `https://www.w3.org/html/wg/drafts/html/master/#introduction-16` instead of
+ * `https://www.w3.org/html/wg/drafts/html/master/rendering.html#introduction-16`
 
 # Spec links
 
@@ -31,11 +31,11 @@ If you're linking to 'multipage', don't include the page in the URL since the pa
 * UI Events (formerly DOM Level 3 Events): https://w3c.github.io/uievents/
 * Quirks mode: https://quirks.spec.whatwg.org/
 * URL: https://url.spec.whatwg.org/
-* XHR: http://xhr.spec.whatwg.org/
+* XHR: https://xhr.spec.whatwg.org/
 * Encoding: https://encoding.spec.whatwg.org/
 * MIME sniffing: https://mimesniff.spec.whatwg.org/
 * CSS editor’s drafts: https://drafts.csswg.org/
-  * Status of each spec: http://www.w3.org/Style/CSS/current-work
+  * Status of each spec: https://www.w3.org/Style/CSS/current-work
   * CSSOM: https://drafts.csswg.org/cssom/
   * CSS 2: https://drafts.csswg.org/css2/
 * [WebComponents](https://w3c.github.io/webcomponents/explainer/)
@@ -72,4 +72,4 @@ CSS 2 is a special snowflake. Some, but not all, of its chapters are superseded 
   * [Section 18.3. User preferences for fonts](https://drafts.csswg.org/css2/ui.html#system-fonts) → [CSS Fonts](https://drafts.csswg.org/css-fonts/)
   * [Section 18.4. Dynamic outlines: the 'outline' property](https://drafts.csswg.org/css2/ui.html#dynamic-outlines) → [CSS Basic User Interface, Chapter 5. Outline properties](https://drafts.csswg.org/css-ui/#outline-props)
 * [Appendix A. Aural style sheets](https://drafts.csswg.org/css2/aural.html) → [CSS Speech](https://drafts.csswg.org/css-speech/)
-* [Appendix D. Default style sheet for HTML 4](https://drafts.csswg.org/css2/sample.html) → [HTML, Chapter 14. Rendering](http://www.whatwg.org/specs/web-apps/current-work/multipage/rendering.html)
+* [Appendix D. Default style sheet for HTML 4](https://drafts.csswg.org/css2/sample.html) → [HTML, Chapter 14. Rendering](https://www.whatwg.org/specs/web-apps/current-work/multipage/rendering.html)
