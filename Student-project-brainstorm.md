@@ -4,3 +4,5 @@ These project ideas are still being fleshed out and investigated to see if they'
 * "using userscripts to sniff out what features we need for websites to work via Proxy and whatnot"
 * https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
 * make AreWeSlimYet run with Servo
+* CSSOM stuff?
+* incomplete 2D canvas APIs
