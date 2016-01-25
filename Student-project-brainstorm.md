@@ -6,3 +6,5 @@ These project ideas are still being fleshed out and investigated to see if they'
 * make AreWeSlimYet run with Servo
 * CSSOM stuff?
 * incomplete 2D canvas APIs
+* devtools server and client tests
+* webdriver server and client tests
