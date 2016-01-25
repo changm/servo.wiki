@@ -2,3 +2,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 
 * https://twitter.com/Argorak/status/691628483248820224 - some kind of embedding that focuses on grouping related, useful features together for independence and loose-coupling. Maybe CEF? Maybe Rust?
 * "using userscripts to sniff out what features we need for websites to work via Proxy and whatnot"
+* https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
