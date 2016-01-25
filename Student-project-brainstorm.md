@@ -8,3 +8,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * incomplete 2D canvas APIs
 * devtools server and client tests
 * webdriver server and client tests
+* web assembly (although it's still early days over at https://github.com/asajeffrey/wasm)
