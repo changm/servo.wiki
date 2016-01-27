@@ -6,6 +6,7 @@ These project ideas are still being fleshed out and investigated to see if they'
 * https://developer.mozilla.org/en-US/docs/Web/API/OffscreenCanvas
 * web assembly (although it's still early days over at https://github.com/asajeffrey/wasm)
 * web specification documents that allow shared, persistent annotations
+* webanimation
 
 ## Investigate to determine viability:
 * make AreWeSlimYet run with Servo
