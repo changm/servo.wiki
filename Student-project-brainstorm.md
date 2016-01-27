@@ -9,7 +9,8 @@ These project ideas are still being fleshed out and investigated to see if they'
 
 ## Investigate to determine viability:
 * make AreWeSlimYet run with Servo
-* CSSOM stuff?
+* Implement common parts of CSSOM
+ * StyleSheet, CSSStyleSheet, CSSRuleList, CSSRule, CSSStyleRule, MediaList, Document.styleSheets
 * incomplete 2D canvas APIs
 * devtools server and client tests
 * webdriver server and client tests
