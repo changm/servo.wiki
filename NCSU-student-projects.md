@@ -8,4 +8,4 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [Make image loads conform with the spec](https://github.com/servo/servo/wiki/Image-load-conformance-student-project)
 * common parts of DOM API for [CSSOM](http://dev.w3.org/csswg/cssom/)
   * StyleSheet, CSSStyleSheet, CSSRuleList, CSSRule, CSSStyleRule, MediaList, Document.styleSheets
-* write [webdriver](https://w3c.github.io/webdriver/webdriver-spec.html) client tests according to specification (see [related issue](https://github.com/servo/servo/issues/5970))
+* write [webdriver](https://w3c.github.io/webdriver/webdriver-spec.html) client tests according to specification (see [related issue](https://github.com/servo/servo/issues/5970)) (requires Python instead of Rust)
