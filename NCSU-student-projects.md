@@ -6,5 +6,6 @@ For Servo-specific questions (where code is located; system architecture; questi
 
 * [Implement form element validation](https://github.com/servo/servo/wiki/Form-validation-student-project)
 * [Make image loads conform with the spec](https://github.com/servo/servo/wiki/Image-load-conformance-student-project)
-* common parts of CSSOM
+* common parts of DOM API for [CSSOM](http://dev.w3.org/csswg/cssom/)
+  * StyleSheet, CSSStyleSheet, CSSRuleList, CSSRule, CSSStyleRule, MediaList, Document.styleSheets
 * write webdriver client tests according to specification
