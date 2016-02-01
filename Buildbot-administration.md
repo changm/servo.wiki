@@ -52,11 +52,11 @@ Configure and start the Salt minion:
 :warning: These instructions for installing Salt are out of date. (They need to be synced up with recent updates in the saltfs repo, and in particular currently install a version of Salt on OS X that is broken.)
 
 ```
+install latest Xcode and commandline tools from the Appstore
+sudo xcodebuild -license
+
 install brew: 
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-install latest Xcode command line tools from https://developer.apple.com/downloads
-hdiutil attach command_line_tools_for_osx_mountain_lion_april_2014.dmg 
-sudo installer -pkg /Volumes/Command\ Line\ Tools\ \(Mountain\ Lion\)/Command\ Line\ Tools\ \(Mountain\ Lion\).mpkg -target /
 brew install git
  echo export PATH='/usr/local/bin:$PATH' >> ~/.bash_profile
 logout and back in
@@ -72,15 +72,15 @@ add     <key>EnvironmentVariables</key>
         <string>/Users/administrator</string>
     </dict>
 right after the Label section
-sudo salt-run launchd.write_launchd_plist salt-minion
 sudo cp com.saltstack.salt.minion.plist /Library/LaunchDaemons/
 sudo bash -c "echo '96.126.125.232 salt' >> /etc/hosts"
+sudo mkdir /etc/salt
+sudo mkdir /var/log/salt
+sudo salt-run launchd.write_launchd_plist salt-minion
 edit /etc/salt/minion and set `id: servo-mac$N` where $N is the number of the slave
 sudo launchctl load -w /Library/LaunchDaemons/com.saltstack.salt.minion.plist
-install xcode 5.1.1 from developer.apple.com
-sudo xcodebuild -license (and agree)
 set screen resolution to 1280x960 or else reftests will fail randomly
-Create a standard user named 'Tom Servo', give him the same password as admin below, and log in. 
+Create a standard user named 'Tom Servo', account name servo, give him a password, and log in. 
 Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
 ```
 
