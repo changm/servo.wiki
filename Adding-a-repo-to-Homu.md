@@ -1,21 +1,29 @@
 #To enable Homu on a repo
 
-1) Add the repo in the [homu/cfg.toml](https://github.com/servo/saltfs/blob/master/homu/cfg.toml) by adding to the list as ('$owner', '$repo'). If the repo is built with Travis CI, add it to `travis_repos`; if built with Buildbot add it to `buildbot_repos`.
+1. Add the repo in the [homu/cfg.toml](https://github.com/servo/saltfs/blob/master/homu/cfg.toml) by adding to the list as ('$owner', '$repo'). If the repo is built with Travis CI, add it to `travis_repos`; if built with Buildbot add it to `buildbot_repos`.
 
-2) Add a webhook for `http://build.servo.org:54856/github` to the repo webhooks (in the GitHub user interface) for `push`, `pull request`, and `issue comment` with the secret key (see [[private data pillar|Buildbot administration]] for the key). Consider excluding master to reduce unnecessary builds, as discussed [here](https://github.com/servo/saltfs/issues/59).
+2. Add a webhook in the "Webhooks & services" tab of the github admin panel for the repo.
+  * Payload URL: `http://build.servo.org:54856/github`;
+  * Content type: `application/json`;
+  * Secret: `gh-webhook-secret` in `/srv/pillar/homu.sls` on the buildbot master;
+  * Events: "Let me select individual events.", and tick "Pull Request", "Push", and "Issue Comment".
 
-3) Add a webhook in `.travis.yml` in the repo pointing at `http://build.servo.org:54856/travis`. See [html5ever](https://github.com/servo/html5ever/blob/master/.travis.yml) for an example.
+3. Add the following to the `.travis.yml` file:
+  ```yaml
+  notifications:
+    webhooks: http://build.servo.org:54856/travis
+  ```
 
-As an alternative to steps 2 and 3, you can ask @metajack to run his configuration script. The script necessarily has some secrets in it, but a sanitized version is here:
-https://gist.github.com/metajack/59c258c6a400601aece3
+4. Reset the Travis service in the "Webhooks & services" tab of the github admin panel for the repo.
+  * User: `bors-servo`;
+  * Token: `travis-ci-token` in `/srv/pillar/homu.sls` on the buildbot master;
+  * Domain: `notify.travis-ci.org`.
 
-Additionally you may need to reset the travis token and associated user in the travis service in the github admin panel for the repo. (use bors-servo as the user). The scripts above do this for you.
+5. Run `salt servo-master state.highstate` on the buildbot master. **Wait for any pending builds to finish.**
 
-(information from https://github.com/servo/saltfs/pull/40)
+6. Synchronize Homu. The new repo should appear at http://build.servo.org/homu/ now. Click it and then hit synchronize. It will trigger homu to grab data for existing PRs (otherwise it will only see new ones).
 
-4) Synchronize Homu. The new repo should appear at http://build.servo.org/homu/ now. Click it and then hit synchronize. It will trigger homu to grab data for existing PRs (otherwise it will only see new ones).
-
-5) Test by letting Homu integrate the PR for step 3. If it can successfully land the PR with the `.travis.yml` changes to enable Homu, you know it's all working.
+7. Test by letting Homu integrate the PR for step 3. If it can successfully land the PR with the `.travis.yml` changes to enable Homu, you know it's all working.
 
 ## Moving a repo from buildbot to travis
 
