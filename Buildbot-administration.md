@@ -51,8 +51,6 @@ Configure and start the Salt minion:
 
 ## OSX
 
-:warning: These instructions for installing Salt are out of date. (They need to be synced up with recent updates in the saltfs repo, and in particular currently install a version of Salt on OS X that is broken.)
-
 ```
 install latest Xcode and commandline tools from the Appstore
 sudo xcodebuild -license
