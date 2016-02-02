@@ -8,6 +8,8 @@ Homu is the service that watches our PRs for approvals and shepherds them into t
 
 It runs.
 
+When updating Homu, it's safer to move the Homu directory to homu_old then allow Homu to recreate it from scratch. This mimics the environment in which the updates were tested. 
+
 The queue of jobs can be seen at: http://build.servo.org/homu/queue/all
 
 ## Buildbot Builders
