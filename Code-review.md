@@ -1,0 +1,10 @@
+Recommended workflow for Servo code reviewers:
+
+1. Read the code changes. Consider starting with the pieces that are most relevant/complex, rather than reading top to bottom, in order to better understand why changes were made.
+1. If the changes are implementing a specification, ensure that the code changes follow the specification text. Leave comments on lines that are confusing or incorrect, possibly including suggestions for correcting them.
+1. Is there appropriate documentation present for new data types, functions, methods, variants, etc.? Leave comments on lines that are missing useful documentation. Leave comments on lines that have documentation that is incomplete in some way - for example, using terms that are unclear in context, too high-level or low-level, etc.
+1. Consider if there are portions of the code changes that could be written in different ways that would improve clarity or reduce complexity. Leave comments with suggestions.
+1. Note any stylistic nits that should be addressed by leaving comments starting with `nit:`.
+1. Do the changes include updates to existing test expectations, indicating that the code in quested is already tested? Do they cover all of the code that is being changed? Leave comments describing the code that is not being tested and suggest how to do so.
+1. If the previous step is not satisfied, do the changes include at least one new test? Would further tests increase the confidence that the changes are correct in all cases? Leave comments suggesting specific desired test cases.
+1. Leave a summary comment to indicate that the review is complete. Remove the `S-awaiting-review` label and add an appropriate one (such as `S-needs-code-changes` or `S-needs-tests`) to indicate the next step for the PR.
