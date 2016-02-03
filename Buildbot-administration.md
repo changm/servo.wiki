@@ -58,8 +58,8 @@ sudo xcodebuild -license
 install brew: 
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 brew install git
- echo export PATH='/usr/local/bin:$PATH' >> ~/.bash_profile
-logout and back in
+echo export PATH='/usr/local/bin:$PATH' >> ~/.bash_profile
+source ~/.bash_profile
 brew doctor (should say you are good to go)
 sudo easy_install -s /usr/bin pip
 brew install saltstack
@@ -82,6 +82,8 @@ sudo launchctl load -w /Library/LaunchDaemons/com.saltstack.salt.minion.plist
 set screen resolution to 1280x960 or else reftests will fail randomly
 Create a standard user named 'Tom Servo', account name servo, give him a password, and log in. 
 Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
+Do the following to stop coreaudiod from using 100% of a cpu:
+sudo launchctl load -w /system/library/launchdaemons/com.apple.blued.plist
 ```
 
 ## OSX OpenSSL
