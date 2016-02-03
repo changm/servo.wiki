@@ -28,6 +28,7 @@
 * [[Student projects]]
 * [[Tag label names and definitions]]
 * [[Infrastructure]]
+* [[Code review]]
 
 Random notes
 
