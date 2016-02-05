@@ -169,6 +169,36 @@ It's sometimes easiest to iterate on changes directly on servo-master.servo.org.
 # git push origin master
 ```
 
+## Testing changes
+
+It's often useful to run Salt in test (dry run) mode to verify changes. There are two ways to run Salt. 
+
+### Remote
+The first is to log in to the master machine and issue commands:
+```console
+# salt '*' state.highstate test=True
+```
+The '*' is a glob which means to run a highstate on all of the minions; you can specify just one minion ID instead to only run a highstate on that minion. ([More complicated targeting is also available.](https://docs.saltstack.com/en/2015.5/ref/cli/index.html#using-the-salt-commandhttps://docs.saltstack.com/en/2015.5/ref/cli/index.html#using-the-salt-command))
+
+### Local
+The second is to log in to a single machine and run Salt completely locally.
+
+:memo: Make sure you're logged in as root or use sudo when doing this! ```salt-call``` needs to run as root.
+```console
+# salt-call state.highstate test=True
+```
+This has the same effect as running ```salt that-minions-id state.highstate test=True``` from the master, but Salt will additionally print out debug information as it runs each state, which can be helpful when debugging.
+
+The above will reach out and pull down the state tree and relevant pillar info from the Salt master. You can also use a local state and pillar tree, i.e. for testing changes. First, create local copies of the state tree and pillar tree. The location doesn't matter, but let's say you put them in ```/tmp/salt/states``` and ```/tmp/salt/pillars```. You can make any changes you'd like to test. Then, to run a highstate completely locally, run:
+```console
+# salt-call --local --file-root=/tmp/salt/states --pillar-root=/tmp/salt/pillars state.highstate test=True
+```
+Change the folder paths as necessary.
+
+:warning: This is great for one-off testing because you have local versions of the Salt states and pillars that you can tweak without affecting any other machines, but it can be easy to get out of sync with other machines. If you make any kind of permanent change, make sure it finds it way into the saltfs repo to make it repeatable!
+
+:memo: Because of the test=True, Salt will figure out and tell you what it would do, but no actions will actually be performed! This is useful when you're trying to get a state to work, but if you actually want to make changes, don't include the test=True, which will run each state for real.
+
 ## Applying changes
 
 Log into the machine and do:
