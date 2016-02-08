@@ -8,7 +8,7 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [Make image loads conform with the spec](https://github.com/servo/servo/wiki/Image-load-conformance-student-project)
 * [Implement common parts of the CSSOM API](https://github.com/servo/servo/wiki/CSSOM-student-project)
 * write [webdriver](https://w3c.github.io/webdriver/webdriver-spec.html) client tests according to specification (see [related issue](https://github.com/servo/servo/issues/5970)) (requires Python instead of Rust)
-* write devtools client test harness and tests for devtools server
+* Create a [devtools client test harness](https://github.com/servo/servo/issues/5971) and tests for devtools server
 * Implement persistent session support
   * cookies, localstorage, hsts, http authorization cache
   * implement http authorization UI using http://sourceforge.net/projects/tinyfiledialogs/files/?source=navbar  and https://www.httpwatch.com/httpgallery/authentication/
