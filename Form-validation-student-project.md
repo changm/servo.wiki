@@ -18,4 +18,4 @@
 * Implement the `[checkValidity](https://html.spec.whatwg.org/multipage/forms.html#the-form-element:statically-validate-the-constraints)` API for `HTMLFormElement`
 * Implement the `[reportValidity](https://html.spec.whatwg.org/multipage/forms.html#the-form-element:interactively-validate-the-constraints) API for `HTMLFormElement`
 * Implement each [validity state](https://html.spec.whatwg.org/multipage/forms.html#validity-states) defined in the spec as applicable. This can include implementing support for attributes such as `min`, `max`, `minlength`, etc.
-* Modify the implementation of the `[form submission algorithm](https://html.spec.whatwg.org/multipage/forms.html#form-submission-algorithm:interactively-validate-the-constraints)` to include constraint validation
+* Modify the implementation of the [form submission algorithm](https://html.spec.whatwg.org/multipage/forms.html#form-submission-algorithm:interactively-validate-the-constraints) to include constraint validation
