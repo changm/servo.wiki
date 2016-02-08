@@ -6,8 +6,7 @@ For Servo-specific questions (where code is located; system architecture; questi
 
 * [Implement form element validation](https://github.com/servo/servo/wiki/Form-validation-student-project)
 * [Make image loads conform with the spec](https://github.com/servo/servo/wiki/Image-load-conformance-student-project)
-* common parts of DOM API for [CSSOM](http://dev.w3.org/csswg/cssom/)
-  * StyleSheet, CSSStyleSheet, CSSRuleList, CSSRule, CSSStyleRule, MediaList, Document.styleSheets
+* [Implement common parts of the CSSOM API](https://github.com/servo/servo/wiki/CSSOM-student-project)
 * write [webdriver](https://w3c.github.io/webdriver/webdriver-spec.html) client tests according to specification (see [related issue](https://github.com/servo/servo/issues/5970)) (requires Python instead of Rust)
 * write devtools client test harness and tests for devtools server
 * Implement persistent session support
