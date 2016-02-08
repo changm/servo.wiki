@@ -6,8 +6,11 @@
 * compile Servo and ensure that it runs on `tests/html/about-mozilla.html`
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list introducing your group and your progress
 * uncomment the attributes in `ValidityState.webidl` and fix the resulting build errors by implementing appropriate stub methods in `validitystate.rs`
-* make the `ValidityState` constructor take an `&Element` argument and store it as a member in `ValidityState`
-* add a new enum that represents each possible validity check in `ValidityState`; implement a method on the form element types that accepts this enum as an argument, and use the newly-added `Element` member to call these new methods as appropriate in each of the stub methods in `ValidityState`
+* make the `ValidityState` constructor take an `&Element` argument and store it as a `JS<Element>` member in `ValidityState`
+* add a new enum that represents each possible validity check in `ValidityState`
+* define a `Validatable` trait that contains a method which accepts this enum as an argument (see the `Activatable` trait for inspiration)
+* implement this trait for the form element types (`HTMLInputElement`, `HTMLSelectElement`, `HTMLButtonElement`, etc.), and define an `as_maybe_validatable` method on `Element` which returns an `&Validatable` value if the element implements the trait (see `as_maybe_activatable` for inspiration)
+* Use the newly-added `JS<Element>` member to call these new methods as appropriate in each of the stub methods in `ValidityState`
 
 **Subsequent steps**:
 * Add a method to `HTMLFormElement` that implements the steps to [statically validate the constraints of a form element](https://html.spec.whatwg.org/multipage/forms.html#statically-validate-the-constraints)
