@@ -5,7 +5,9 @@
 **Initial steps**:
 * compile Servo and ensure that it runs on `tests/html/about-mozilla.html`
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list introducing your group and your progress
-TODO
+* TODO
+  * cookies, localstorage, hsts, http authorization cache
+  * implement http authorization UI using http://sourceforge.net/projects/tinyfiledialogs/files/?source=navbar  and https://www.httpwatch.com/httpgallery/authentication/
 
 **Subsequent steps**:
-TODO
+* TODO
