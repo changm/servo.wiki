@@ -8,6 +8,7 @@ These project ideas are still being fleshed out and investigated to see if they'
 * web specification documents that allow shared, persistent annotations
 * webanimation
 * build benchmarking tools for measuring http cache performance
+* create a [devtools client test harness](https://github.com/servo/servo/issues/5971) and tests for devtools server
 
 ## Investigate to determine viability:
 * make AreWeSlimYet run with Servo
