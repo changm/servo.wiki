@@ -23,7 +23,7 @@ session.url = 'http://google.com'
   * Send a non-string as the URL ensure we get the right kind of error message
   * Try other kinds of non-conforming messages e.g. ones with extra fields (should be ignored) or no url field (should return the correct type of error)
 * Test that we are actually loading the correct page. This will require the use of some other webdriver functions e.g. to get an element's text, or take a screenshot
-  * Test that Get always navigates the top level browsing context (by navigating to a page with an iframe, setting the current bc to that iframe, and ensuring that it is not just the iframe that is navigated). Obviously requires more parts of the spec
+  * Test that Get always navigates the top level browsing context (by navigating to a page with an iframe, setting the current bc to that iframe, and ensuring that it is not just the iframe that is navigated).
 * Try Get with pages that return non-200 responses.
 * Loading a page that loads slower than the timeout, and ensure we get the correct error message
 * Integrate all tests into the [upstream](https://github.com/w3c/web-platform-tests/) cross-browser repository when it becomes possible 
