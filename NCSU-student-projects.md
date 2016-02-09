@@ -7,6 +7,6 @@ For Servo-specific questions (where code is located; system architecture; questi
 * [Implement form element validation](https://github.com/servo/servo/wiki/Form-validation-student-project)
 * [Make image loads conform with the spec](https://github.com/servo/servo/wiki/Image-load-conformance-student-project)
 * [Implement common parts of the CSSOM API](https://github.com/servo/servo/wiki/CSSOM-student-project)
-* write [webdriver](https://w3c.github.io/webdriver/webdriver-spec.html) client tests according to specification (see [related issue](https://github.com/servo/servo/issues/5970)) (requires Python instead of Rust)
+* Write tests for the [WebDriver specification](https://github.com/servo/servo/wiki/Webdriver-tests-student-project) (requires Python instead of Rust)
 * Implement [private browsing/incognito mode](https://github.com/servo/servo/wiki/Private-browsing-student-project)
 * Support [persistent sessions](https://github.com/servo/servo/wiki/Persistent-sessions-student-project) and add UI for HTTP authorization
