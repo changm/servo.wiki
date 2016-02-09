@@ -1,3 +1,5 @@
+**This page is retained for its historical value only. The `AbstractNode` approach has been replaced, and the copy-on-write DOM abandoned.**
+
 I have started work a new DOM implementation in the "dom" branch. It is currently building except for an internal compiler error, the fix for which is currently being upstreamed to Rust.
 
 This new DOM implementation is based on structs instead of enums. The base type is `AbstractNode`, which is an opaque pointer with many accessors that let you query what type of node it is and downcast appropriately. (I'm thinking of changing `AbstractNode` to `Node` and changing the concrete `Node` to something else, though, because the word `Abstract` is littering the codebase.) When structs are allowed to inherit from other structs in Rust, then the implementation will become a bit simpler and will use less unsafe code internally.
