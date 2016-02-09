@@ -26,4 +26,5 @@ session.url = 'http://google.com'
   * Test that Get always navigates the top level browsing context (by navigating to a page with an iframe, setting the current bc to that iframe, and ensuring that it is not just the iframe that is navigated). Obviously requires more parts of the spec
 * Try Get with pages that return non-200 responses.
 * Loading a page that loads slower than the timeout, and ensure we get the correct error message
+* Integrate all tests into the [upstream](https://github.com/w3c/web-platform-tests/) cross-browser repository when it becomes possible 
 * ...more to come...
