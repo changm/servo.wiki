@@ -14,7 +14,7 @@
 **Subsequent steps**:
 * make the `stylesheets` member of `Document` store the associated `Element` along with the actual `Stylesheet`. Add a member to `StyleSheet` for the associated element, and implement the `ownerNode` attribute of `StyleSheet` using this.
 * create the [CSSStyleSheet interface](https://drafts.csswg.org/cssom/#cssstylesheet), containing an `Arc<Stylesheet>` member. Add a method to `Document` that returns a new `CSSStyleSheet` instance for a particular index in the `stylesheets` member.
-* create the [CSSRule interface](https://drafts.csswg.org/cssom/#cssrule) interface.
+* create the [CSSRule interface](https://drafts.csswg.org/cssom/#cssrule).
 * create the [CSSRuleList interface](https://drafts.csswg.org/cssom/#cssrulelist) and implement `CSSStyleSheet.cssRules`.
 * implement the `insertRule` and `deleteRule` methods of `CSSStyleSheet` by making the `rules` member of the `Stylesheet` type contain a [RefCell](http://doc.servo.org/std/cell/struct.RefCell.html), and using this to mutate the contents of the vector.
 * create the [CSSStyleRule interface](https://drafts.csswg.org/cssom/#cssrule) and make `cssRules` return `CSSStyleRule` values for appropriate rules.
