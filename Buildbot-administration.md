@@ -138,11 +138,9 @@ $ cd servo-saltfs
 $ git checkout -b new-feature
 ```
 
-Make changes as needed, and test them using [Vagrant](https://vagrantup.com). A Vagrantfile is included in the [servo/saltfs](https://github.com/servo/saltfs/) repo. Each node type has a corresponding Vagrant target, and Vagrant will run the Salt states when provisioning. Run `vagrant up` (or you can specify just one target, e.g. `vagrant up servo-master`), and wait for the highstate to run. You can login to the VM with e.g. `vagrant ssh servo-master` if you need to debug.
+Make changes as needed, and test them using [Vagrant](https://vagrantup.com). A Vagrantfile is included in the [servo/saltfs](https://github.com/servo/saltfs/) repo. Each node type has a corresponding Vagrant target, and Vagrant will run the Salt states when provisioning. Run `vagrant up` (or you can specify just one target, e.g. `vagrant up servo-master`), and wait for the highstate to run. You can login to the VM with e.g. `vagrant ssh servo-master` if you need to debug. If you want to re-run the highstate, you can run `vagrant provision` from outside the VM, or `sudo salt-call state.highstate --local` from inside the VM. (Salt states are [should be] idempotent.)
 
 :dash: [vagrant-cachier](http://fgrehm.viewdocs.io/vagrant-cachier/) is recommended to make running highstates faster by caching downloaded packages. The Vagrantfile will automatically take advantage of it: run ```vagrant plugin install vagrant-cachier``` to install it.
-
-:warning: Vagrant's Salt provisioner is currently broken, awaiting two pull requests: [#1](https://github.com/mitchellh/vagrant/pull/6473), [#2](https://github.com/mitchellh/vagrant/pull/6474). You can apply these patches to your local Vagrant installation if you wish until they get accepted and released upstream.
 
 Once you're happy, `git commit` your changes, `git push` them up to a fork of the saltfs repo on Github, and [open a pull request](https://github.com/servo/saltfs/compare).
 
