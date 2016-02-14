@@ -15,6 +15,4 @@ These project ideas are still being fleshed out and investigated to see if they'
 * incomplete 2D canvas APIs
  * hit regions, text APIs, Path2D, ImageBitmap (promises...), width/height, dashed lines, arcTo/ellipse
 * improve blob/file support - object url store, filelist, `<input type="file">` support ([dialogs](https://github.com/mlabbe/nativefiledialog)), FileReaderSync...
-* private browsing (with mozbrowser support)
 * IndexedDB
-* a project from https://github.com/servo/servo/wiki/NCSU-student-projects or https://github.com/servo/servo/wiki/Trinity-College-Dublin-student-projects that hasn't been claimed yet (there are also many other pages in the wiki about student projects that aren't in those two lists)
