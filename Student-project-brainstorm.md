@@ -9,6 +9,7 @@ These project ideas are still being fleshed out and investigated to see if they'
 * webanimation
 * build benchmarking tools for measuring http cache performance
 * create a [devtools client test harness](https://github.com/servo/servo/issues/5971) and tests for devtools server
+* build a roll-your-own-highfive that can easily be set up on a service like heroku
 
 ## Investigate to determine viability:
 * make AreWeSlimYet run with Servo
