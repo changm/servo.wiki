@@ -14,15 +14,23 @@ This project may include:
 
 Spec: https://w3c.github.io/FileAPI/
 
-Reference: https://developer.mozilla.org/en-US/docs/Web/API/File , https://developer.mozilla.org/en-US/docs/Web/API/Blob
+Reference:
+* https://developer.mozilla.org/en-US/docs/Web/API/File
+* https://developer.mozilla.org/en-US/docs/Web/API/Blob
 
-Current implementation: https://github.com/servo/servo/blob/master/components/script/dom/file.rs https://github.com/servo/servo/blob/master/components/script/dom/blob.rs
+Current implementation:
+* https://github.com/servo/servo/blob/master/components/script/dom/webidls/Blob.webidl
+* https://github.com/servo/servo/blob/master/components/script/dom/blob.rs
+* https://github.com/servo/servo/blob/master/components/script/dom/webidls/File.webidl
+* https://github.com/servo/servo/blob/master/components/script/dom/file.rs
+* https://github.com/servo/servo/blob/master/components/script/dom/webidls/FileReader.webidl
+* https://github.com/servo/servo/blob/master/components/script/dom/filereader.rs
 
 ## Suggestions for preparation
 
-(Feel free to ask questions in #servo on irc.mozilla.org!)
+(Feel free to ask questions in #servo on [irc.mozilla.org](https://wiki.mozilla.org/IRC), or our [mailing list](https://www.mozilla.org/en-US/about/forums/#dev-servo)!)
 
 * Read the existing File and Blob code; try to understand it and its relation to the spec; as well as how WebIDL works
 * Read the code related to form submission and file handling (htmlformelement.rs, formdata.rs)
-* Play around with https://github.com/mlabbe/nativefiledialog (perhaps try to call it from Rust!)
+* Play around with https://github.com/mlabbe/nativefiledialog (perhaps try to [call it from Rust](https://doc.rust-lang.org/nightly/book/ffi.html)!)
 * Gain experience using Rust by [solving an easy DOM issue](https://github.com/servo/servo/issues?q=is%3Aopen+label%3AA-content%2Fdom+label%3AE-easy). Please leave a comment saying that you're working on it.
