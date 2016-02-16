@@ -31,7 +31,7 @@ While review priviledge is global to Servo and all its associated projects, it i
 
 # All reviewers
 
-The list of all reviewers' GitHub names is available at: https://github.com/servo/saltfs/blob/master/homu/cfg.toml#L29, which is the file that drives our installation of https://github.com/barosl/homu, our autolander and the only approved way to commit changes to the Servo repositories.
+The list of all reviewers' GitHub names is available at: https://github.com/servo/saltfs/blob/master/homu/cfg.toml#L61, which is the file that drives our installation of https://github.com/barosl/homu, our autolander and the only approved way to commit changes to the Servo repositories.
 
 
 
