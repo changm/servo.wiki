@@ -9,7 +9,7 @@ This project may include:
 * Filling in missing portions of the [File](https://w3c.github.io/FileAPI/#dfn-file), [Blob](https://w3c.github.io/FileAPI/#dfn-Blob), and [FileList](https://w3c.github.io/FileAPI/#dfn-filelist) APIs
 * Making it possible for Blob to refer to data on disk
 * The ability to create and manipulate [Blob URLs](https://w3c.github.io/FileAPI/#DefinitionOfScheme)
-* Working file upload dialogs for at least one operating system (perhaps by binding into [nativefiledialog](https://github.com/mlabbe/nativefiledialog) or some existing UI toolkit library), and integration with form submission
+* Working file upload dialogs for at least one operating system (perhaps by binding into [nativefiledialog](https://github.com/mlabbe/nativefiledialog) or some existing UI toolkit library), and integration with form submission (`<input type="file">`)
 
 
 Spec: https://w3c.github.io/FileAPI/
