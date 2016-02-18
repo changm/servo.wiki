@@ -1,7 +1,7 @@
 ## Graphics					
 
-* canvas - 20
-* webgl - 24
+* Remaining 2d canvas APIs - 20
+* Remaining 3d WebGL APIs - 24
 * animation - 10
 * GPU rendering - 12
 * svg - 32
@@ -60,6 +60,7 @@
 * mse - 24
 * eme - 24
 * webvtt - 3
+* Responsive images
 
 ## DOM					
 
@@ -69,12 +70,12 @@
 * ServiceWorker - 12
 * MessageChannel/MessagePort - 3
 * transferable objects - 3
-* indexeddb - 12
+* IndexedDB - 12
 * Full CORS support - 3
 * CSP - 6
 * Promises - 6
 * Server-Sent Events - 3
-* Document load tracking - 6
+* Document load/unload tracking - 6
 * session history - 1
 * cross-origin wrappers - 3
 * WebAudio - 6
@@ -87,12 +88,14 @@
 * off-main-thread HTML parsing - 3
 * JS error reporting - 3
 * MutationObserver - 3
-* WebSockets - 3
+* Finish WebSockets - 3
+* Finish EventSource
+* Remaining XHR features
 * accessibility - 12
 * spec-compliant navigation - 6
 * XML parser - 1
 * WebCrypto - 3
-* keyboard navigation - 3
+* Keyboard / focus navigation - 3
 * embedded document sandboxing - 1
 * modal dialogs - 1
 * WebVTT - 3
@@ -100,6 +103,20 @@
 * sub-resource integrity - 3
 * Range - 1
 * document.write - 3
+* `about:blank`
+* Fetch
+* Safe typed arrays
+* HTMLMediaElement
+* Image loading model
+* Transferable objects
+* iframe sandbox
+* iframe srcdoc
+* iframe seamless
+* window.postMessage
+* Cross-origin objects - https://github.com/annevk/html-cross-origin-objects
+* Cache
+* Selection
+* `<script type=module>` - https://bugzilla.mozilla.org/show_bug.cgi?id=1240072
 * assorted smaller APIs - 6
 
 ## Tooling					
