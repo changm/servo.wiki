@@ -41,11 +41,6 @@ Random notes
 * [[Governance]]
 * [[Github challenges]]
 
-Understanding how Web Browsers work
-* [How Browsers Work](http://ehsan.github.io/how-browsers-work/#1) slide deck from Mozilla
-* [More how browsers work](http://taligarsiel.com/Projects/howbrowserswork1.htm) article that is dated, but has many more details
-* [Webkit overview](http://www.webkit.org/coding/technical-articles.html)
-
 Older information
 
 [[Using Rust Spidermonkey Prototype]]  
