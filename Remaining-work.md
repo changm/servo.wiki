@@ -127,7 +127,8 @@
 ## Testing					
 
 * dynamic benchmark suite - 3
-* feature / progress tracking - 3
+* WebReplay-based Alexa top-sites automated suite - 1
+* feature / performance progress tracking and reporting - 3
 * simulator testing of android - 3
 
 ## Release / Servicing					
