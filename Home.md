@@ -26,6 +26,7 @@
 * [[Incremental flow tree construction]]
 * [[Layout Overview]]
 * [[Student projects]]
+* [[Summer of Code projects]]
 * [[Tag label names and definitions]]
 * [[Infrastructure]]
 * [[Code review]]
