@@ -1,12 +1,19 @@
 * [[Design]] - notes about Servo's design
 * [[Glossary]] - glossary of common Servo terms
 * [[Meetings]] - notes, minutes, etc.  
+
+## Ongoing work
 * [[Roadmap]] - work in progress and milestones
-* [[Profiling]] - tips on profiling Servo
 * [[Research]] - open questions
+* [[Remaining work]] - list of all major implementation projects remaining in Servo
+* [[Student projects]]
+* [[Summer of Code projects]]
+
+## Development topics
 * [Mailing list](https://lists.mozilla.org/listinfo/dev-servo)
 * [Contributing](https://github.com/mozilla/servo/blob/master/CONTRIBUTING.md)
 * [[Github workflow]]
+* [[Profiling]] - tips on profiling Servo
 * [[Debugging]]
 * [[Testing]]
 * [[Devtools]] - using Firefox's Devtools to troubleshoot pages in Servo
@@ -25,8 +32,6 @@
 * [[Compositor Layer Design]]
 * [[Incremental flow tree construction]]
 * [[Layout Overview]]
-* [[Student projects]]
-* [[Summer of Code projects]]
 * [[Tag label names and definitions]]
 * [[Infrastructure]]
 * [[Code review]]
