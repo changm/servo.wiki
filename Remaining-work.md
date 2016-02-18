@@ -25,8 +25,8 @@
 * mathml - 6
 * form controls - 12
 * scrollable frames - 6
-* <frame>- 3
-* <marquee> - 2
+* `<frame>`- 3
+* `<marquee>` - 2
 * quirks mode - 3
 
 
