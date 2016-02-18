@@ -67,7 +67,7 @@
 * ContentEditable - 12
 * SharedWorker - 3
 * ServiceWorker - 12
-* MessagePort - 3
+* MessageChannel/MessagePort - 3
 * transferable objects - 3
 * indexeddb - 12
 * Full CORS support - 3
