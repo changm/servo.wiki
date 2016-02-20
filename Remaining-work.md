@@ -1,47 +1,48 @@
+Work items are grouped by area. Items where we have some historical data from teams on other browser have estimates in some basic size buckets. Small is < 3 person months; Medium is < 6; Large is < 12; XLarge is < 24.
+
 ## Graphics					
 
-* Remaining 2d canvas APIs - 20
-* Remaining 3d WebGL APIs - 24
-* animation - 10
-* GPU rendering - 12
-* svg - 32
+* Remaining 2d canvas APIs - XLarge
+* Remaining 3d WebGL APIs - XLarge
+* animation - Large
+* GPU rendering - Large
+* svg - XLarge
 
 ## Layout					
 
-* flexbox - 16
-* variables - 0
-* 3D transforms - 24
-* bidi - 9
-* writing-mode - 6
-* transitions - 6
-* animations - 6
-* finish tables - 3
-* will-change - 2
-* grid - 12
-* shapes - 12
-* multicol - 3
-* fragmentation - 12
-* web components - 12
-* mathml - 6
-* form controls - 12
-* scrollable frames - 6
-* `<frame>`- 3
-* `<marquee>` - 2
-* quirks mode - 3
+* flexbox - XLarge
+* 3D transforms - XLarge
+* bidi - Large
+* writing-mode - Medium
+* transitions - Medium
+* animations - Medium
+* finish tables - Small
+* will-change - Small
+* grid - Large
+* shapes - Large
+* multicol - Small
+* fragmentation - Large
+* web components - Large
+* mathml - Medium
+* form controls - Large
+* scrollable frames - Medium
+* `<frame>`- Small
+* `<marquee>` - Small
+* quirks mode - Small
 
 
 ## Network					
 
-* HTTP/2 - 6
-* Pipelining - 3
-* HTTP cache - 3
-* basic auth - 1
-* other auth (negotiation, etc) - 3
-* proxy support - 3
-* FTP - 1
-* speculative connections - 3
-* certificate infrastructure - 3
-* cookie jars - 3
+* HTTP/2 - Medium
+* Pipelining - Small
+* HTTP cache - Small
+* basic auth - Small
+* other auth (negotiation, etc) - Small
+* proxy support - Small
+* FTP - Small
+* speculative connections - Small
+* certificate infrastructure - Small
+* cookie jars - Small
 * OCSP
 * certificate pinning
 
@@ -52,57 +53,57 @@
 
 ## Media					
 
-* replace stb-image - 2
-* video - 24
-* animated images - 3
-* audio - 12
-* webrtc - 12
-* mse - 24
-* eme - 24
-* webvtt - 3
+* replace stb-image - Small
+* video - XLarge
+* animated images - Small
+* audio - Large
+* webrtc - Large
+* mse - XLarge
+* eme - XLarge
+* webvtt - Small
 * Responsive images
 
 ## DOM					
 
-* CSSOM - 12
-* ContentEditable - 12
-* SharedWorker - 3
-* ServiceWorker - 12
-* MessageChannel/MessagePort - 3
-* transferable objects - 3
-* IndexedDB - 12
-* Full CORS support - 3
-* CSP - 6
-* Promises - 6
-* Server-Sent Events - 3
-* Document load/unload tracking - 6
-* session history - 1
-* cross-origin wrappers - 3
-* WebAudio - 6
-* TouchEvent/PointerEvents - 9
-* image maps - 1
-* requestAnimationFrame - 3
-* File API - 8
-* WebComponents - 12
-* speculative HTML parsing - 3
-* off-main-thread HTML parsing - 3
-* JS error reporting - 3
-* MutationObserver - 3
-* Finish WebSockets - 3
+* CSSOM - Large
+* ContentEditable - Large
+* SharedWorker - Small
+* ServiceWorker - Large
+* MessageChannel/MessagePort - Small
+* transferable objects - Small
+* IndexedDB - Large
+* Full CORS support - Small
+* CSP - Medium
+* Promises - Medium
+* Server-Sent Events - Small
+* Document load/unload tracking - Medium
+* session history - Small
+* cross-origin wrappers - Small
+* WebAudio - Medium
+* TouchEvent/PointerEvents - Large
+* image maps - Smalle
+* requestAnimationFrame - Small
+* File API - Large
+* WebComponents - Large
+* speculative HTML parsing - Small
+* off-main-thread HTML parsing - Small
+* JS error reporting - Small
+* MutationObserver - Small
+* Finish WebSockets - Small
 * Finish EventSource
 * Remaining XHR features
-* accessibility - 12
-* spec-compliant navigation - 6
-* XML parser - 1
-* WebCrypto - 3
-* Keyboard / focus navigation - 3
-* embedded document sandboxing - 1
-* modal dialogs - 1
-* WebVTT - 3
-* WebAnimation - 3
-* sub-resource integrity - 3
-* Range - 1
-* document.write - 3
+* accessibility - Large
+* spec-compliant navigation - Medium
+* XML parser - Small
+* WebCrypto - Small
+* Keyboard / focus navigation - Small
+* embedded document sandboxing - Small
+* modal dialogs - Small
+* WebVTT - Small
+* WebAnimation - Small
+* sub-resource integrity - Small
+* Range - Small
+* document.write - Small
 * `about:blank`
 * Fetch
 * Safe typed arrays
@@ -117,38 +118,39 @@
 * Cache
 * Selection
 * `<script type=module>` - https://bugzilla.mozilla.org/show_bug.cgi?id=1240072
-* assorted smaller APIs - 6
+* assorted smaller APIs - Medium
 
 ## Tooling					
 
-* devtools - 8
-* automated crash reports - 3	
+* devtools - Large
+* automated crash reports - Small	
 
 ## Testing					
 
-* dynamic benchmark suite - 3
-* WebReplay-based Alexa top-sites automated suite - 1
-* feature / performance progress tracking and reporting - 3
-* simulator testing of android - 3
+* dynamic benchmark suite - Small
+* WebReplay-based Alexa top-sites automated suite - Small
+* feature / performance progress tracking and reporting - Small
+* simulator testing of android - Small
 
 ## Release / Servicing					
 
-* publish and sign builds - 1
-* updating on-device - 3
-* security update infrastructure - 3
+* publish and sign builds - Small
+* updating on-device - Small
+* security update infrastructure - Small
 
 ## Shell					
 
-* addons - 6
-* prefs - 2
-* bookmarks - 3	
-* history - 3
-* downloads (storing) - 1
-* profile persistence - 2
-* incognito mode - 2
+* addons - Medium
+* prefs - Small
+* bookmarks - Small	
+* history - Small
+* downloads (storing) - Small
+* profile persistence - Small
+* incognito mode - Small
 
 ## Uncategorized 
 
 * printing					
 * rust gc object hooks					
 * installers					
+
