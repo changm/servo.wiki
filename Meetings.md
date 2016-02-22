@@ -6,6 +6,7 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[Meeting-2016-02-22]] (new hires; WebRender; planning documents; Style progress)
 * [[Meeting-2016-02-08]] (CI updates; JS update; intermittents)
 * [[Meeting-2016-02-01]] (Meeting times; build stats; WebRender status; Stylo performance)
 * [[Meeting-2016-01-25]] (Meeting times; build stats; Windows; homu; projects)
