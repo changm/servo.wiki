@@ -18,7 +18,7 @@ Work items are grouped by area. Items where we have some historical data from te
 * animations - Medium
 * finish tables - Small
 * will-change - Small
-* grid - Large
+* grid - XLarge
 * shapes - Large
 * multicol - Small
 * fragmentation - Large
