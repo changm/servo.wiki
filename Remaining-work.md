@@ -23,7 +23,6 @@ Work items are grouped by area. Items where we have some historical data from te
 * multicol - Small
 * fragmentation - Large
 * web components - Large
-* mathml - Medium
 * form controls - Large
 * scrollable frames - Medium
 * `<frame>`- Small
@@ -154,3 +153,6 @@ Work items are grouped by area. Items where we have some historical data from te
 * rust gc object hooks					
 * installers					
 
+## Unsupported / not planning to implement
+
+* MathML
