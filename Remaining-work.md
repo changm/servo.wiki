@@ -39,7 +39,7 @@ Work items are grouped by area. Items where we have some historical data from te
 * basic auth - Small
 * other auth (negotiation, etc) - Small
 * proxy support - Small
-* FTP - Small
+* FTP - Small (LOW/QUESTIONABLE NEED)
 * speculative connections - Small
 * certificate infrastructure - Small
 * cookie jars - Small
