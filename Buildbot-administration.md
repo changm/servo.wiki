@@ -248,7 +248,9 @@ If there are any EC2 instances connected, make SURE to use the "graceful shutdow
 
 # Handling low disk space
 
-Just delete logs over 5 days old from the builders that have massive logs.
+There is a scheduled job to delete logs over 5 days old each night on each builder,
+so hopefully this doesn't happen. If disk space does get low, run the following
+to delete logs over 5 days old from the builders that have massive logs:
 
 ```console
 # find /home/servo/buildbot/master/linux-rel -mtime +5 -exec rm -rf {} \;
