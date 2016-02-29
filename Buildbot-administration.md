@@ -45,7 +45,7 @@ Install the Salt minion:
 Configure and start the Salt minion:
 ```console
 # echo '96.126.125.232 salt' >> /etc/hosts
-# printf 'id: servo-linux10\n' > /etc/salt/minion # replace servo-linux10 with the hostname of the machine
+# printf 'id: servo-linux10\n' > /etc/salt/minion # replace servo-linux10 with the builder name
 # service salt-minion start
 ```
 
@@ -77,7 +77,7 @@ sudo bash -c "echo '96.126.125.232 salt' >> /etc/hosts"
 sudo mkdir /etc/salt
 sudo mkdir /var/log/salt
 sudo salt-run launchd.write_launchd_plist salt-minion
-edit /etc/salt/minion and set `id: servo-mac$N` where $N is the number of the slave
+printf 'id: servo-mac10' | sudo tee /etc/salt/minion # replace servo-linux10 with the builder name 
 sudo launchctl load -w /Library/LaunchDaemons/com.saltstack.salt.minion.plist
 set screen resolution to 1280x960 or else reftests will fail randomly
 Create a standard user named 'Tom Servo', account name servo, give him a password, and log in. 
