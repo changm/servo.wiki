@@ -6,6 +6,7 @@ Work items are grouped by area. Items where we have some historical data from te
 * Remaining 3d WebGL APIs - XLarge
 * animation - Large
 * GPU rendering - Large
+This is in progress as [WebRender](https://github.com/servo/webrender)
 * svg - XLarge
 
 ## Layout					
@@ -108,6 +109,7 @@ Work items are grouped by area. Items where we have some historical data from te
 * Safe typed arrays
 * HTMLMediaElement
 * Image loading model
+In progress [here](https://github.com/servo/servo/wiki/Image-load-conformance-student-project)
 * Transferable objects
 * iframe sandbox
 * iframe srcdoc
