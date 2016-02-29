@@ -45,8 +45,8 @@ Install the Salt minion:
 Configure and start the Salt minion:
 ```console
 # echo '96.126.125.232 salt' >> /etc/hosts
-# printf 'linux10' > /etc/salt/minion_id # replace linux10 with the hostname of the machine
-# service salt-minion restart
+# printf 'id: linux10\n' > /etc/salt/minion # replace linux10 with the hostname of the machine
+# service salt-minion start
 ```
 
 ## OSX
