@@ -7,6 +7,7 @@
 * [[Research]] - open questions
 * [[Remaining work]] - list of all major implementation projects remaining in Servo
 * [[Student projects]]
+* [NCSU Student Projects](https://github.com/servo/servo/wiki/NCSU-student-projects)
 * [[Summer of Code projects]]
 
 ## Development topics
