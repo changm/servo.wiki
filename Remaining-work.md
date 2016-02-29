@@ -66,6 +66,7 @@ This is in progress as [WebRender](https://github.com/servo/webrender)
 ## DOM					
 
 * CSSOM - Large
+Project is in progress [here](https://github.com/servo/servo/wiki/CSSOM-student-project)
 * ContentEditable - Large
 * SharedWorker - Small
 * ServiceWorker - Large
