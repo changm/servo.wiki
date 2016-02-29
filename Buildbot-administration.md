@@ -45,7 +45,7 @@ Install the Salt minion:
 Configure and start the Salt minion:
 ```console
 # echo '96.126.125.232 salt' >> /etc/hosts
-# printf 'id: linux10\n' > /etc/salt/minion # replace linux10 with the hostname of the machine
+# printf 'id: servo-linux10\n' > /etc/salt/minion # replace servo-linux10 with the hostname of the machine
 # service salt-minion start
 ```
 
