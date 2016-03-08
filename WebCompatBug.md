@@ -2,6 +2,8 @@
 
 A web compatibility bug describes a behavior in Servo that makes a specific website not function properly.
 
+A good issue targets one specific, well defined, reproducible problem.
+
 It can be, for example, a non operational button on facebook.com due to Servo not implementing a specific JavaScript method. It can also be a out of place banner on a reddit.com due to Servo not implementing correctly a CSS property.
 
 A useful issue includes:
@@ -41,7 +43,7 @@ No need to use a http server to run a file:
 
 First step is to look at the Servo logs in the terminal. Any JavaScript error is printed there. If there's an error and it looks like it's related to the wrong behavior we are trying to identify, it should not be too hard to reproduce this error in a JS test case.
 
-For a rendering issue, maybe the issue can be reproduced by [inspecting the element from Firefox or Chrome](https://developer.mozilla.org/en-US/docs/Tools/Page_Inspector/UI_Tour), copying the HTML code (use the "Copy innerHTML" feature of the inspector) and its CSS rules (select and copy the rules in the inspector sidebar), and put it together into a file.
+For a rendering issue, maybe the issue can be reproduced by [inspecting the element from Firefox or Chrome](https://developer.mozilla.org/en-US/docs/Tools/Page_Inspector/UI_Tour), copying the HTML code (use the "Copy outerHTML" feature of the inspector) and its CSS rules (select and copy the rules in the inspector sidebar), and put it together into a file (the Chrome extension [SnappySnippet](https://chrome.google.com/webstore/detail/snappysnippet/blfngdefapoapkcdibbdkigpeaffgcil/related) can do most of this work automatically).
 
 It is important to remove all non-relevant code to highlight the exact feature that is not working.
 
