@@ -30,17 +30,18 @@ Examples of web compat issues with test case:
 
 ## build a reduced test case
 
-Putting together a **short** and **standalone** HTML page with **inline JS and CSS** will make it extremely easier to fix the bug in Servo. See above example to see some good reduced test cases.
+Putting together a **short** and **standalone** HTML page with **inline JS and CSS** will make it a lot easier to fix the bug in Servo.
 
-Ideally, we would need to be able to reproduce the issue locally, without depending on remote content. No need to use a http server to run a file. We can use Servo to directly open the file:
+Ideally, we would be able to reproduce the issue locally, without depending on remote content.
+No need to use a http server to run a file:
 
 ```
 ./mach run -r -- -w ./mytest.html
 ```
 
-First step is to look at the Servo logs in the terminal. Any JavaScript error is printed there. If it looks like it's related to the wrong behavior we are trying to identify, it should not be too hard to reproduce this error in a JS test case.
+First step is to look at the Servo logs in the terminal. Any JavaScript error is printed there. If there's an error and it looks like it's related to the wrong behavior we are trying to identify, it should not be too hard to reproduce this error in a JS test case.
 
-For a rendering issue, maybe the issue can be reproduced by [inspecting the element from Firefox or Chrome](https://developer.mozilla.org/en-US/docs/Tools/Page_Inspector/UI_Tour), copying the HTML code and its CSS rules, and put it together into a file that we would load within Servo.
+For a rendering issue, maybe the issue can be reproduced by [inspecting the element from Firefox or Chrome](https://developer.mozilla.org/en-US/docs/Tools/Page_Inspector/UI_Tour), copying the HTML code (use the "Copy innerHTML" feature of the inspector) and its CSS rules (select and copy the rules in the inspector sidebar), and put it together into a file.
 
 It is important to remove all non-relevant code to highlight the exact feature that is not working.
 
