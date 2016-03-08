@@ -1,1 +1,1 @@
-See http://doc.servo.org/servo/script/dom/index.html
+See http://doc.servo.org/script/dom/index.html
