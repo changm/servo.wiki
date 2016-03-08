@@ -26,7 +26,6 @@ To use webrender, start Servo with the `-w` option:
 It can also be useful to test without webrender to see if it's a webrender specific issue.
 
 Examples of web compat issues with test case:
-- https://github.com/servo/servo/issues/9829
 - https://github.com/servo/servo/issues/9268
 - https://github.com/servo/servo/issues/8123
 
