@@ -11,8 +11,8 @@ A useful issue includes:
 - a screenshot of the expected result (when relevant)
 - a screenshot of the actual result (when relevant)
 - for graphic/rendering issue, specify if webrender was used or not
-- a link to the relevant specification (http://whatwg.org or http://w3.org) (when relevant)
-- for a crash, paste the logs found in your terminal
+- a link to the relevant specification ([whatwg.org](http://whatwg.org) or [w3.org](http://w3.org)) (when relevant)
+- for a crash, the logs found in your terminal
 
 It is recommended to use an up-to-date release build, with webrender.
 To use webrender, start Servo with the `-w` option:
