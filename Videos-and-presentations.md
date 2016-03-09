@@ -4,6 +4,7 @@ Here are some videos, presentations, and other media that various contributors h
 
 ## About Servo
 
+* [Patrick Walton](https://github.com/pcwalton) presents [https://github.com/servo/webrender](WebRender), Servo's new GPU renderer for CSS content, animating any page at 60+ fps, at the [February 2016 Bay Area Rust Meetup](https://air.mozilla.org/bay-area-rust-meetup-february-2016).
 * Servo Training at Mozilla Whistler Workweek 2015 by Lars Bergstrom. [(slides)](https://drive.google.com/file/d/0B9-EBhw4XiWEOWFfc0NiUkk5Tjg/view?usp=sharing)
 * Servo at LinuxCon Japan 2015 [(slides)](https://drive.google.com/file/d/0B9-EBhw4XiWEZlpQYk9xXzJRUW8/view?usp=sharing)
 * [Servo and YOU: A Beginner's Guide to Contributing](http://www.joshmatthews.net/fosdem2015/), 2015-02-01. Slides from a FOSDEM 2015 talk by Josh Matthews. [(video)](http://video.fosdem.org/2015/devroom-mozilla/servo_and_you.mp4)
