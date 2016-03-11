@@ -4,7 +4,7 @@ A web compatibility bug describes a behavior in Servo that makes a specific webs
 
 A good issue targets one specific, well defined, reproducible problem.
 
-It can be, for example, a non operational button on facebook.com due to Servo not implementing a specific JavaScript method. It can also be a out of place banner on a reddit.com due to Servo not implementing correctly a CSS property.
+It can be, for example, a non operational button on facebook.com due to Servo not implementing a specific JavaScript method. It can also be a out of place banner on reddit.com due to Servo not implementing correctly a CSS property.
 
 A useful issue includes:
 - the URL of the affected website
