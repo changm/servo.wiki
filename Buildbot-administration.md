@@ -140,6 +140,11 @@ $ vagrant halt # halt all running VMs
 
 Note that Salt states are [should be] idempotent, so you can run the highstate as many times as you want. Remember to re-run the highstate command to apply your changes to your VMs after you edit their config files.
 
+:warning: The Vagrantfile gives each VM 1 GB of memory, which is enough to run a highstate but not enough to build Servo. If you need to build Servo, edit the Vagrantfile locally to allot 4 GB (remember not to commit this change!):
+```ruby
+vbox.memory = 4096
+```
+
 :dash: [vagrant-cachier](http://fgrehm.viewdocs.io/vagrant-cachier/) is recommended to make running highstates faster by caching downloaded packages. The Vagrantfile will automatically take advantage of it: run ```vagrant plugin install vagrant-cachier``` to install it.
 
 Once you're happy, `git commit` your changes, `git push` them up to a fork of the saltfs repo on Github, and [open a pull request](https://github.com/servo/saltfs/compare).
