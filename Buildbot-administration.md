@@ -117,8 +117,8 @@ credentials need to go into /srv/pillar/
 - salt servo-master state.highstate
 
 # Making changes
-## Recommended
-The best way to make changes is to try them out locally, shepard them through the review and pull request process, then apply them in production.
+## Recommended: Test locally with Vagrant
+The best way to make changes is to try them out locally, shepherd them through the review and pull request process, then apply them in production.
 
 Clone the [servo/saltfs](https://github.com/servo/saltfs/) repo locally and create a new branch:
 
@@ -128,13 +128,23 @@ $ cd servo-saltfs
 $ git checkout -b new-feature
 ```
 
-Make changes as needed, and test them using [Vagrant](https://vagrantup.com), version 1.8 or better (Ubuntu may still have 1.7.x). A Vagrantfile is included in the [servo/saltfs](https://github.com/servo/saltfs/) repo. Each node type has a corresponding Vagrant target, and Vagrant will run the Salt states when provisioning. Run `vagrant up` (or you can specify just one target, e.g. `vagrant up servo-master`), and wait for the highstate to run. You can login to the VM with e.g. `vagrant ssh servo-master` if you need to debug. If you want to re-run the highstate, you can run `vagrant provision` from outside the VM. Alternately, inside the VM you can run `sudo salt-call state.highstate --local --id=NODE_ID`, where NODE_ID would be e.g. servo-linux1, servo-head, etc. (Salt states are [should be] idempotent, so you can run the highstate as many times as you want.)
+Make changes as needed, and test them using [Vagrant](https://vagrantup.com), version 1.8 or better (Ubuntu may still have 1.7.x). A Vagrantfile is included in the [servo/saltfs](https://github.com/servo/saltfs/) repo. Each node type has a corresponding Vagrant target, and Vagrant will run the Salt states when provisioning. For example, you might run these commands from within your checkout of the saltfs repo (same directory as the Vagrantfile):
+
+```console
+$ vagrant up # start all VMs configured in Vagrantfile, alternately `vagrant up servo-master` to start just one
+$ vagrant ssh servo-master # Connect to the running VM
+(vagrant)$ sudo salt-call state.highstate --local --id=servo-linux1 # Run salt on the servo-linux1 node
+(vagrant)$ exit
+$ vagrant halt # halt all running VMs
+```
+
+Note that Salt states are [should be] idempotent, so you can run the highstate as many times as you want. Remember to re-run the highstate command to apply your changes to your VMs after you edit their config files.
 
 :dash: [vagrant-cachier](http://fgrehm.viewdocs.io/vagrant-cachier/) is recommended to make running highstates faster by caching downloaded packages. The Vagrantfile will automatically take advantage of it: run ```vagrant plugin install vagrant-cachier``` to install it.
 
 Once you're happy, `git commit` your changes, `git push` them up to a fork of the saltfs repo on Github, and [open a pull request](https://github.com/servo/saltfs/compare).
 
-## Discouraged
+## Discouraged: Testing in production
 
 It's sometimes easiest to iterate on changes directly on servo-master.servo.org. If you make local edits to the state tree (`/srv/salt/`), make sure you push them upstream:
 ```console
