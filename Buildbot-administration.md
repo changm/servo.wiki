@@ -135,10 +135,12 @@ $ vagrant up # start all VMs configured in Vagrantfile, alternately `vagrant up 
 $ vagrant ssh servo-master # Connect to the running VM
 (vagrant)$ sudo salt-call state.highstate --local --id=servo-linux1 # Run salt on the servo-linux1 node
 (vagrant)$ exit
+$ vagrant provision servo-master # Re-run the highstate on the servo-master VM
 $ vagrant halt # halt all running VMs
 ```
 
 Note that Salt states are [should be] idempotent, so you can run the highstate as many times as you want. Remember to re-run the highstate command to apply your changes to your VMs after you edit their config files.
+If you're making changes, please run the highstate at least twice to ensure this invariant.
 
 :warning: The Vagrantfile gives each VM 1 GB of memory, which is enough to run a highstate but not enough to build Servo. If you need to build Servo, edit the Vagrantfile locally to allot 4 GB (remember not to commit this change!):
 ```ruby
