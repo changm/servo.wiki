@@ -5,7 +5,7 @@
 **Initial steps**:
 * compile Servo and ensure that it runs on `tests/html/about-mozilla.html`
 * email the [mozilla.dev.servo](https://www.mozilla.org/en-US/about/forums/#dev-servo) mailing list introducing your group and your progress
-* create the [StyleSheet interface](https://drafts.csswg.org/cssom/#stylesheet). See [the documentation](http://doc.servo.org/servo/script/dom/index.html#adding-a-new-dom-interface) for how to go about this. Comment out any method in the WebIDL that cannot be trivially implemented according to the specification.
+* create the [StyleSheet interface](https://drafts.csswg.org/cssom/#stylesheet). See [the documentation](https://doc.servo.org/script/dom/#adding-a-new-dom-interface) for how to go about this. Comment out any method in the WebIDL that cannot be trivially implemented according to the specification.
 * create the [StyleSheetList interface](https://drafts.csswg.org/cssom/#stylesheetlist). Leave `[ArrayClass]` commented out, since it is not yet supported by Servo. Store a `JS<Document>` member to allow accessing a document's stylesheets.
 * add the `styleSheets` attribute from the [Document extension](https://drafts.csswg.org/cssom/#extensions-to-the-document-interface) to `Document.webidl`, and make it return a new instance of `StyleSheetList` referencing the current document.
 * run `./mach test-wpt /tests/wpt/html/dom/interfaces.html` and update the test result expectations according to [the documentation](https://github.com/servo/servo/blob/master/tests/wpt/README.md#updating-test-expectations)
