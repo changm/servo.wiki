@@ -48,18 +48,16 @@ It is important to remove all non-relevant code to highlight the exact feature t
 
 If the test is not too big, copy/paste it directly in to the issue:
 
-<pre>
 ```html
-&lt;div>foobar&lt;/div>
-&lt;script>
+<div>foobar<div>
+<script>
   function foobar() {
     console.log();
   }
-&lt;/script>
-&lt;style>
+</script>
+<style>
   div {
     border: 2px solid red;
   }
-&lt;/style>
+</style>
 ```
-</pre>
