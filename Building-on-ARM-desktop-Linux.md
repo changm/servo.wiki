@@ -1,10 +1,8 @@
 # Introduction
 
-This page describes how to build a working headless Servo on ARM desktop Linux. It has been tested on an [ODROID XU3-Lite](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G141351880955), but should work on other boards such as the Raspberry Pi 2.
+This page describes how to build a working Servo on ARM desktop Linux. It has been tested on an [ODROID XU3-Lite](http://www.hardkernel.com/main/products/prdt_info.php?g_code=G141351880955), but should work on other boards such as the Raspberry Pi 2.
 
 ARM desktop Linux is an attractive development platform because of the superior development tools (`gdb`, `gperftools`), access to many-core and heterogeneous processing boards, more featureful `libc` (compared to Bionic), up-to-date systems and drivers, and the ability to run fully-native applications (i.e. applications without Java).
-
-At the moment, Servo runs only in headless mode (`-z`). It should not be too difficult to have a headed Servo in the future; please feel free to update this page with more information (and submit patches!) if you succeed in doing this.
 
 # Build process
 
@@ -36,4 +34,4 @@ First, check out the main branch of Servo from https://github.com/servo/servo. B
 
 We cannot use `mach` because ARM desktop Linux is currently not supported by the standard Servo build infrastructure. Fortunately for us, `mach` is a relatively thin layer over Cargo, so we can just use Cargo to do the heavy lifting. Change into the main Servo binary via `cd components/servo`. Then use `PATH=$PATH:/home/yourusername/Source/rust/arm-linux-gnueabihf/stage2/bin LD_LIBRARY_PATH=/home/yourusername/Source/rust/arm-linux-gnueabihf/stage2/lib ~/Applications/cargo/bin/cargo build` (adding `--release` if you want an optimized—i.e. reasonably-performing—binary). The resulting build will take quite a bit of time and memory to complete, though not as much as Rust itself.
 
-Once the build finishes, you can run Servo via `target/debug/servo -z` (or `target/release/servo -z`). The `LD_LIBRARY_PATH` is not necessary, as the build should be statically linked. Be sure not to omit the `-z` switch, as headless mode is currently the only supported mode.
+Once the build finishes, you can run Servo via `target/debug/servo -G es2` (or `target/release/servo -G es2`). The `LD_LIBRARY_PATH` is not necessary, as the build should be statically linked.
