@@ -46,18 +46,20 @@ For a rendering issue, maybe the issue can be reproduced by [inspecting the elem
 
 It is important to remove all non-relevant code to highlight the exact feature that is not working.
 
-If the test is not too big, copy/paste it directly in to the issue:
+If the test is not too big, copy/paste it directly in to the issue like this:
 
+<pre>
 ```html
-<div>foobar<div>
-<script>
+&lt;div>foobar&lt;/div>
+&lt;script>
   function foobar() {
     console.log();
   }
-</script>
-<style>
+&lt;/script>
+&lt;style>
   div {
     border: 2px solid red;
   }
-</style>
+&lt;/style>
 ```
+</pre>
