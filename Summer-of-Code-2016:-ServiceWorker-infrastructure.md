@@ -5,7 +5,7 @@ The goal of this project is to implement some important building blocks required
 ## Project breakdown
 
 * Implement the missing [handle fetch](https://fetch.spec.whatwg.org/#concept-http-fetch) integration for the Fetch implementation, and add unit tests
-* Implement logic for marking a service worker as registered and determining if a given HTTP request should be contrlled by a worker or not
+* Implement logic for marking a service worker as registered and determining if a given HTTP request should be controlled by a worker or not
 * Allow script event loops to be notified that a [FetchEvent](https://slightlyoff.github.io/ServiceWorker/spec/service_worker/#fetch-event-section) should be dispatched to an appropriate worker, and create a mechanism allowing the result to be propagated back to the network request
 * Create infrastructure for sharing workers between multiple pages
 
