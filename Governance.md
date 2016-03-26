@@ -6,7 +6,7 @@ Servo is governed by a core team, which is ultimately responsible for all decisi
     Sets the priorities and release schedule;
     Makes final decisions.
 
-The core team currently consists of @larsbergstrom, @metajack, and @pcwalton.
+The core team currently consists of [@larsbergstrom](https://github.com/larsbergstrom), [@metajack](https://github.com/metajack), and [@pcwalton](https://github.com/pcwalton).
 
 # Reviewer privileges
 
