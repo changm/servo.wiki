@@ -25,7 +25,6 @@ If you need access, create a PR against https://github.com/servo/saltfs/, includ
 - servo-mac2: 208.52.161.128
 - servo-mac3 63.135.170.19
 - servo-master: 96.126.125.232
-- servo-head: 96.126.114.185
 - servo-linux1: 52.88.241.130
 - servo-linux2: 52.11.58.66
 - servo-linux-cross1: 52.36.147.44
@@ -46,8 +45,8 @@ Install the Salt minion:
 ```
 Configure and start the Salt minion:
 ```console
-# echo '96.126.125.232 salt' >> /etc/hosts
-# printf 'id: servo-linux10\n' > /etc/salt/minion # replace servo-linux10 with the builder name
+# printf 'master:\n  - servo-master1.servo.org' > /etc/salt/minion
+# printf 'id: servo-linux10\n' >> /etc/salt/minion # replace servo-linux10 with the builder name
 # service salt-minion start
 ```
 
