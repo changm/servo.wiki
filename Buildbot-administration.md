@@ -33,7 +33,7 @@ If you need access, create a PR against https://github.com/servo/saltfs/, includ
 Decommissioned hosts: 
 - servo-master0: 96.126.125.232
 
-Linux builders are Linode 8GB machines, with 8GB of RAM and 6 cores. The OSX builders are MacStadium quad core mac minis with 8GB of RAM. The Linux "head" builder is a Linode 4GB machine with 4GB of RAM and 4 cores.
+The OSX builders are MacStadium quad core mac minis with 8GB of RAM. The Linux machines are EC2 machines (with varying specs?).
 
 # Setting up a new build slave
 
@@ -268,7 +268,7 @@ to delete logs over 5 days old from the builders that have massive logs:
 # find /home/servo/buildbot/master/mac-rel-css -mtime +5 -exec rm -rf {} \;
 ```
 
-# Dealing with linode hiccups/DDOSes / "stuck" homu
+# Dealing with hosting hiccups/DDOSes / "stuck" homu
 
 Go to the servo/servo page as an administrator and look at the webhooks on settings. For both of the ones tied into build.servo.org, check for any messages that could not be delivered and go ahead and deliver them.
 
