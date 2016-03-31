@@ -97,9 +97,9 @@ Verify by logging in to the master and doing `salt '*' test.ping`. Should see re
 
 After adding it to common.sls, do `salt servo-NEWMACHINE state.highstate` to install of the dependencies.
 
-Finally, add it as appropriate to the buildbot master.cfg file and then run `salt servo-master state.highstate` to restart buildbot. Check the /home/servo/buildbot logs to ensure it started property and can see the new machine.
+Finally, add it as appropriate to the buildbot master.cfg file and then run `salt servo-master1 state.highstate` to restart buildbot. Check the /home/servo/buildbot logs to ensure it started property and can see the new machine.
 
-## File configuration notes on servo-master
+## File configuration notes on servo-master1
 
 ```
 file_roots:
@@ -117,7 +117,7 @@ credentials need to go into /srv/pillar/
 
 - <del>bors/bors.cfg needs to know about the build flavor (its string name from master.cfg below)</del><ins>homu???</ins>
 - buildbot/master/master.cfg should add another type of build, hooked up in all the same ways as e.g., "mac1"
-- salt servo-master state.highstate
+- salt servo-master1 state.highstate
 
 # Making changes
 ## Recommended: Test locally with Vagrant
@@ -134,11 +134,11 @@ $ git checkout -b new-feature
 Make changes as needed, and test them using [Vagrant](https://vagrantup.com), version 1.8 or better (Ubuntu may still have 1.7.x). A Vagrantfile is included in the [servo/saltfs](https://github.com/servo/saltfs/) repo. Each node type has a corresponding Vagrant target, and Vagrant will run the Salt states when provisioning. For example, you might run these commands from within your checkout of the saltfs repo (same directory as the Vagrantfile):
 
 ```console
-$ vagrant up # start all VMs configured in Vagrantfile, alternately `vagrant up servo-master` to start just one
-$ vagrant ssh servo-master # Connect to the running VM
+$ vagrant up # start all VMs configured in Vagrantfile, alternately `vagrant up servo-master1` to start just one
+$ vagrant ssh servo-master1 # Connect to the running VM
 (vagrant)$ sudo salt-call state.highstate --local --id=servo-linux1 # Run salt on the servo-linux1 node
 (vagrant)$ exit
-$ vagrant provision servo-master # Re-run the highstate on the servo-master VM
+$ vagrant provision servo-master1 # Re-run the highstate on the servo-master1 VM
 $ vagrant halt # halt all running VMs
 ```
 
@@ -156,7 +156,7 @@ Once you're happy, `git commit` your changes, `git push` them up to a fork of th
 
 ## Discouraged: Testing in production
 
-It's sometimes easiest to iterate on changes directly on servo-master.servo.org. If you make local edits to the state tree (`/srv/salt/`), make sure you push them upstream:
+It's sometimes easiest to iterate on changes directly on servo-master1.servo.org. If you make local edits to the state tree (`/srv/salt/`), make sure you push them upstream:
 ```console
 # git commit -am 'Integrated new cowsay feature'
 # git push origin master
@@ -203,12 +203,12 @@ Log into the machine and do:
 
 Always verify the changes to be applied with
 ```console
-# salt servo-master state.highstate test=True
+# salt servo-master1 state.highstate test=True
 ```
 
 Then, if homu is not running anything, update all the machines with:
 ```console
-# salt servo-master state.highstate
+# salt servo-master1 state.highstate
 ```
 
 Afterwards, always verify that the services are working by tailing the homu and buildbot logs:
