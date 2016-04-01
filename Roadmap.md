@@ -5,6 +5,7 @@ Our 2016 goals for Servo are:
 * Layout maturity
 * Ship one Rust component in Firefox Nightly, riding the trains
 * Experiment with the uplift of a major piece of Servo into Gecko
+* Ship a Redox-OS compatible version
 
 
 This roadmap outlines our 2016 planning, highlighting the goals for the upcoming quarter. It also states some of the biggest feature items we hope to deliver, together with our partners and the community.
