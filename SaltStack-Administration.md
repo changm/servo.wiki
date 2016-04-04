@@ -88,7 +88,7 @@ Do the following to stop coreaudiod from using 100% of a cpu:
 sudo launchctl load -w /system/library/launchdaemons/com.apple.blued.plist
 ```
 
-## Enabling a minion for the first time
+### Enabling a minion for the first time
 
 On master use `salt-key -L` to list pending minon keys. Then use `salt-key -a KEY` to accept new minion keys.
 
