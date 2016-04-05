@@ -81,6 +81,11 @@ vbox.memory = 4096
 
 :dash: [vagrant-cachier](http://fgrehm.viewdocs.io/vagrant-cachier/) is recommended to make running highstates faster by caching downloaded packages. The Vagrantfile will automatically take advantage of it: run ```vagrant plugin install vagrant-cachier``` to install it.
 
+There's also a test script that currently has a few lints; it requires Python 3.5 and can be run as follows:
+```
+./test.py
+```
+
 Once you're happy, `git commit` your changes, `git push` them up to a fork of the saltfs repo on Github, and [open a pull request](https://github.com/servo/saltfs/compare).
 
 ## Discouraged: Testing in production
