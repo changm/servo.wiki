@@ -42,7 +42,7 @@ For the discussion about whether to use Salt to manage Salt upgrades and files, 
 
 Install the Salt minion:
 ```console
-# curl https://raw.githubusercontent.com/servo/saltfs/master/.travis/install_salt | sh -s linux
+# curl https://raw.githubusercontent.com/servo/saltfs/master/.travis/install_salt.sh | sh -s linux
 ```
 Configure and start the Salt minion:
 ```console
@@ -64,7 +64,7 @@ echo export PATH='/usr/local/bin:$PATH' >> ~/.bash_profile
 source ~/.bash_profile
 brew doctor (should say you are good to go)
 sudo easy_install -s /usr/bin pip
-curl https://raw.githubusercontent.com/servo/saltfs/master/.travis/install_salt | sh -s osx
+curl https://raw.githubusercontent.com/servo/saltfs/master/.travis/install_salt.sh | sh -s osx
 curl -O https://raw.githubusercontent.com/saltstack/salt/develop/pkg/darwin/com.saltstack.salt.minion.plist
 add     <key>EnvironmentVariables</key>
     <dict>
