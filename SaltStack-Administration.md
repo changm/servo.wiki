@@ -6,6 +6,14 @@ We use SaltStack to configure our build master and the slaves. The sources are a
 
 * [the Salt docs](https://docs.saltstack.com/en/latest/)
 
+## Deploying changes
+
+Examples: 
+
+* `salt '*' state.highstate` - Apply all configs to all hosts
+* `salt servo-linux* state.highstate test=True` - See what would happen if we applied all configs to all servo-linux hosts
+* `salt servo-master1 state.apply homu` - Apply only the homu configs to the servo-master1 host
+
 ## Master Setup
 
 Minions find out where their master is by reading `/etc/salt/minion`. They attempt to connect to all masters listed in that file. 
