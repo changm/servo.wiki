@@ -140,7 +140,7 @@ Always verify the changes to be applied with
 # salt servo-master1 state.highstate test=True
 ```
 
-Then, if homu is not running anything, update all the machines with:
+If the changed services do not include buildbot OR buildbot is not currently running a job, you can update with:
 ```console
 # salt servo-master1 state.highstate
 ```
@@ -165,7 +165,7 @@ in the user's fully qualified IAM ID, which looks like
 
 # Dealing with troubles
 
-If homu is not picking up changes in state for PRs properly, you can do:
+If homu is not picking up changes in state for PRs properly, you should first click the Synchronize button in homu for the repo. If that does not work, homu may be restarted by doing:
 
 ```console
 # service homu restart
@@ -187,8 +187,6 @@ WITH EXTREME CAUTION, if the buildbot master appears to be in a very bad state, 
 ```console
 # service buildbot-master restart
 ```
-
-If there are any EC2 instances connected, make SURE to use the "graceful shutdown" button. This button will cause the EC2 instance to shut down correctly and be restarted once buildbot comes back. If you do NOT do this, the latent instance will hang around, fail to connect to the buildbot, and require admin intervention to clean up.
 
 # Handling low disk space
 
