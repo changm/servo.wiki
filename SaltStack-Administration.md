@@ -4,14 +4,16 @@ We use SaltStack to configure our build master and the slaves. The sources are a
 
 ### Resources
 
-* [the Salt docs](https://docs.saltstack.com/en/latest/)
+Note that we're currently on the Salt 2015.5 release branch, so make sure to look at docs for the right version of Salt.
+
+* [the Salt docs](https://docs.saltstack.com/en/2015.5/) 
 
 ## Deploying changes
 
 Examples: 
 
 * `salt '*' state.highstate` - Apply all configs to all hosts
-* `salt servo-linux* state.highstate test=True` - See what would happen if we applied all configs to all servo-linux hosts
+* `salt 'servo-linux*' state.highstate test=True` - See what would happen if we applied all configs to all servo-linux hosts
 
 
 ## Master Setup
@@ -97,8 +99,8 @@ sudo launchctl load -w /system/library/launchdaemons/com.apple.blued.plist
 
 ### Enabling a minion for the first time
 
-On master use `salt-key -L` to list pending minon keys. Then use `salt-key -a KEY` to accept new minion keys.
+On the master, use `salt-key -L` to list pending minon keys. Then use `salt-key -a KEY` to accept new minion keys.
 
 Verify by logging in to the master and doing `salt '*' test.ping`. Should see results from all minons.
 
-After adding it to common.sls, do `salt servo-NEWMACHINE state.highstate` to install of the dependencies.
+Run `salt servo-NEWMACHINE state.highstate` to install of the dependencies and set up the new minion.
