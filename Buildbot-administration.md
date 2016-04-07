@@ -140,10 +140,14 @@ Always verify the changes to be applied with
 # salt servo-master1 state.highstate test=True
 ```
 
-If the changed services do not include buildbot OR buildbot is not currently running a job, you can update with:
+Use this command to actually apply changes:
 ```console
 # salt servo-master1 state.highstate
 ```
+
+If there are Buildbot configuration changes, the Buildbot master must be [manually restarted](https://github.com/servo/servo/wiki/Buildbot-administration#dealing-with-troubles). See https://github.com/servo/saltfs/issues/304 for more information about handling this automatically in the future.
+
+:warning: Wait until Buildbot is not currently running a job before restarting!
 
 Afterwards, always verify that the services are working by tailing the homu and buildbot logs:
 ```console
