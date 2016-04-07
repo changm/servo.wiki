@@ -34,13 +34,12 @@ pillar_roots:
 
 ## Upgrading Salt
 
-* It's best to restart the service when the package is updated to keep the installed and running versions in sync, but restarting a master or minion service will interrupt an ongoing highstate.
-* Masters need to be updated before minions, but salt '*' state.highstate cannot enforce ordering - Salt's orchestration can help with this.
+We're using a manual update process for now since there are so few machines: first on the salt master, then on the minions. Things to be aware of:
 
-Manual updates are fine for now since there are so few machines: first on the salt master, then on the minions. 
+* It's necessary to restart the salt-master and salt-minion services to apply config changes, but restarting a master or minion service will interrupt an ongoing highstate. Make sure to run the highstate more than once to fully converge on changes.
+* Masters need to be updated before minions, but salt '*' state.highstate cannot enforce ordering - make sure to update just the master first with `salt 'servo-master1' state.highstate`. 
 
-For the discussion about whether to use Salt to manage Salt upgrades and files, see [this issue](https://github.com/servo/saltfs/issues/296)
-
+For the discussion about whether to use Salt to manage Salt upgrades and files, see [this issue](https://github.com/servo/saltfs/issues/296).
 
 ## Adding Minions
 
