@@ -2,7 +2,7 @@ Our 2016 goals for Servo are:
 
  * Explore new areas for performance improvements
     * e.g., GPU CSS, SIMD layout, DOM wrapper fusion
- * Create an initial end-to-end browser product that we can start iterating
+ * Create an initial end-to-end browser tech demo that we can start iterating
     * browser.html frontend
  * Fill in remaining placeholder subsystem implementations
     * e.g., I/O, caching
