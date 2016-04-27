@@ -7,27 +7,26 @@ Work items are grouped by area. Items where we have some historical data from te
 * animation - Large
 * GPU rendering - Large
 This is in progress as [WebRender](https://github.com/servo/webrender)
-* svg - XLarge
+* SVG - XLarge
 
 ## Layout					
 
 * flexbox - XLarge
+* animations - Medium
+* finish tables - Small
+* form controls - Large
 * 3D transforms - XLarge
 * bidi - Large
 * writing-mode - Medium
 * transitions - Medium
-* animations - Medium
-* finish tables - Small
 * will-change - Small
 * grid - XLarge
 * shapes - Large
 * multicol - Small
 * fragmentation - Large
 * web components - Large
-* form controls - Large
 * scrollable frames - Medium
 * `<frame>`- Small
-* `<marquee>` - Small
 * quirks mode - Small
 
 
@@ -83,7 +82,6 @@ Project is in progress [here](https://github.com/servo/servo/wiki/CSSOM-student-
 * WebAudio - Medium
 * TouchEvent/PointerEvents - Large
 * image maps - Smalle
-* requestAnimationFrame - Small
 * File API - Large
 * WebComponents - Large
 * speculative HTML parsing - Small
@@ -103,7 +101,6 @@ Project is in progress [here](https://github.com/servo/servo/wiki/CSSOM-student-
 * WebVTT - Small
 * WebAnimation - Small
 * sub-resource integrity - Small
-* Range - Small
 * document.write - Small
 * `about:blank`
 * Fetch
