@@ -29,6 +29,26 @@ Layout                                  yes          no      https://news.ycombi
 
 In this example, when loading the page we performed one full layout and three incremental layout passes, for a total of (29.8497 + 11.0412 * 3) = 62.9733ms.
 
+## Generating Timelines
+
+Add the `--profiler-trace-path=/timeline/output/path.html` flag to output the profiling data as a self contained HTML timeline. Because it is a self contained file (all CSS and JS is inline), it is easy to share, upload, or link to from bug reports.
+
+    $ ./mach run --release -p 5 --profiler-trace-path=~/trace.html https://reddit.com/
+
+![Profiler trace output](https://camo.githubusercontent.com/44afcc7af5e12f5f14726d26b0ec975c19da6e47/687474703a2f2f692e696d6775722e636f6d2f4f6857736d386d2e706e67)
+
+### Usage:
+
+* Use the mouse wheel or trackpad scrolling, with the mouse focused along the top of the timeline, to zoom the viewport in or out.
+
+* Grab the selected area along the top and drag left or right to side scroll.
+
+* Hover over a trace to show more information.
+
+### Hacking
+
+Code is in the `components/profile/` directory.
+
 ## Comparing Servo Layout to Gecko
 
 There are no direct performance counters for the layout code in Gecko. Instead, use a sampling profiler (e.g., Instruments.app on OSX or perf on Linux) and sum the time spent in the `Reflow*` methods.
