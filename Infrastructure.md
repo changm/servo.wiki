@@ -7,8 +7,10 @@ Servo's DNS and SSL are managed through CloudFlare. Credentials for logging into
 General information about the project's infrastructure goes in this wiki and should be linked from this list:
 
 * [[Adding a repo to Homu]]
+* [Homu UI](http://build.servo.org/homu/)
 * [[Updating the Rust compiler used by Servo]]
 * [[Buildbot administration]] - has list of IPs
+* [Buildbot UI](http://build.servo.org/)
 * [[SaltStack Administration]]
 * Servo's [[Highfive]]
 * Servo's [[Crowbot]]
