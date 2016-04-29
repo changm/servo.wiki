@@ -16,7 +16,7 @@ You will need to [fork](https://help.github.com/articles/fork-a-repo/) the `serv
 
 (`git push -u <fork> <local_branch>[:remote_name]` should work if you want to publish your changes to a branch with a different name than `[local_branch]`)
 
-4. Create a [PR in GitHub](https://help.github.com/articles/using-pull-requests/)
+4. Create a [PR in GitHub](https://help.github.com/articles/using-pull-requests/).  If you know who should [[code review]] this PR, you can write `r? @username` in the text of the PR and they will automatically be assigned to it.  If not, don't worry: a reviewer will be randomly selected and notified.
 
 5. Wait for reviewers' feedback - if something needs to be fixed, either amend the existing commits if the changes are minor, or fix it in a new commit on the same 
 branch, optionally using `--fixup`:
@@ -51,4 +51,4 @@ You may have to fix merge conflicts on the way
 
 10. Force push the squashed commits to github (see step 8).
 
-11. At this point, the review is complete. Ask for r+ on GitHub or IRC so that our merge bot can integrate your changes.
+11. When the reviewer thinks the code is ready, they will leave a comment saying "r+", meaning "review granted."  Then our [[Homu]] bot will automatically test and merge your PR.  Congratulations!
