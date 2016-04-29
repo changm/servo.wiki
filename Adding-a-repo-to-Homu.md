@@ -1,4 +1,4 @@
-#To enable Homu on a repo
+#To enable [[Homu]] on a repo
 
 1. Add the repo in the [homu/cfg.toml](https://github.com/servo/saltfs/blob/master/homu/cfg.toml) by adding to the list as ('$owner', '$repo'). If the repo is built with Travis CI, add it to `travis_repos`; if built with Buildbot add it to `buildbot_repos`.
 
