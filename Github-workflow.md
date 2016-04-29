@@ -14,7 +14,7 @@ You will need to [fork](https://help.github.com/articles/fork-a-repo/) the `serv
 
  `$ git push --set-upstream <fork> <local_branch> `
 
-(`git push -u <fork> <local_branch>[:remote_name]` should work if you want to publish your changes to a branch with a different name than `[local_branch]`)
+  (`git push -u <fork> <local_branch>[:remote_name]` should work if you want to publish your changes to a branch with a different name than `[local_branch]`.)
 
 4. Create a [PR in GitHub](https://help.github.com/articles/using-pull-requests/).  If you know who should [[code review]] this PR, you can write `r? @username` in the text of the PR and they will automatically be assigned to it.  If not, don't worry: a reviewer will be randomly selected and notified.
 
@@ -23,13 +23,13 @@ branch, optionally using `--fixup`:
 
  `$ git commit --fixup=<sha1_of_relevant_commit_on_branch>`
 
-Alternatively, add the following to your `.gitconfig` and simply use `git fixup`
+  Alternatively, add the following to your `.gitconfig` and simply use `git fixup`:
 
-```
-[alias]
-    fixup = !sh -c 'git commit -m \"fixup! $(git log -1 --format='\\''%s'\\'' $@ | sed \"s/fixup\\! //\")\"' -
-    ri = rebase --interactive --autosquash
-```
+  ```
+  [alias]
+  	fixup = !sh -c 'git commit -m \"fixup! $(git log -1 --format='\\''%s'\\'' $@ | sed \"s/fixup\\! //\")\"' -
+  	ri = rebase --interactive --autosquash
+  ```
 
 6. Use `git push` to update the Pull Request. Repeat steps 5-6 until the review is accepted. If existing commits were amended, a force push will be necessary (see step 8).
 
@@ -39,7 +39,7 @@ Alternatively, add the following to your `.gitconfig` and simply use `git fixup`
 
  `$ git rebase <mozilla>/master`
 
-You may have to fix merge conflicts on the way
+  You may have to fix merge conflicts on the way.
 
 8. Force-push your changes: 
 
