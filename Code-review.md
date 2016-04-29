@@ -1,3 +1,5 @@
+All changes to Servo must be reviewed before they are checked in to the main Servo repository. For the list of reviewers, see [[Governance]].  We have a bot powered by [[Homu]] that helps enforce and automate the review workflow.
+
 Recommended workflow for Servo code reviewers:
 
 1. Read the commit messages. Do they convey the intended changes appropriately? Make suggestions for ways to improve them, if necessary.
@@ -17,3 +19,5 @@ Recommended workflow for Servo code reviewers:
 1. If the previous step is not satisfied, do the changes include at least one new test? Would further tests increase the confidence that the changes are correct in all cases? Leave comments suggesting specific desired test cases.
 
 1. Leave a summary comment to indicate that the review is complete. Remove the `S-awaiting-review` label and add an appropriate one (such as `S-needs-code-changes` or `S-needs-tests`) to indicate the next step for the PR.
+
+1. If the PR is ready to be tested and merged, write `@bors-servo: r+` in your commit message.  [[Homu]] will add the PR to its queue, and if tests run successfully then it will merge the PR.
