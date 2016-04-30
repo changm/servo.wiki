@@ -15,18 +15,16 @@ This is in progress as [WebRender](https://github.com/servo/webrender)
 * animations - Medium
 * finish tables - Small
 * form controls - Large
+* `<frame>`- Small
+* transitions - Medium
 * 3D transforms - XLarge
 * bidi - Large
 * writing-mode - Medium
-* transitions - Medium
-* will-change - Small
 * grid - XLarge
 * shapes - Large
 * multicol - Small
 * fragmentation - Large
 * web components - Large
-* scrollable frames - Medium
-* `<frame>`- Small
 * quirks mode - Small
 
 
@@ -156,3 +154,4 @@ In progress [here](https://github.com/servo/servo/wiki/Image-load-conformance-st
 ## Unsupported / not planning to implement
 
 * MathML
+* will-change
