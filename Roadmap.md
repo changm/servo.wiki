@@ -26,7 +26,7 @@ Our long-term plan is to:
 ## Q2 2016
  - Planning in progress :-)
 
-See https://docs.google.com/a/mozilla.com/document/d/1JMOtVkRtb-s7auoQdnX810HGglkMK054LTXOo0_rdrU/edit?usp=sharing for more details (https://docs.google.com/a/mozilla.com/document/d/1JMOtVkRtb-s7auoQdnX810HGglkMK054LTXOo0_rdrU/pub is a public link).
+See [the internal Q2 Google doc](https://docs.google.com/a/mozilla.com/document/d/1JMOtVkRtb-s7auoQdnX810HGglkMK054LTXOo0_rdrU/edit?usp=sharing) or [the readonly version](https://docs.google.com/a/mozilla.com/document/d/1JMOtVkRtb-s7auoQdnX810HGglkMK054LTXOo0_rdrU/pub) for more details.
 
 ## Internally committed 2016 goals
 
