@@ -26,7 +26,7 @@ Our long-term plan is to:
 ## Q2 2016
  - Planning in progress :-)
 
-See https://public.etherpad-mozilla.org/p/Servo-Q2-2016 for more details.
+See https://docs.google.com/a/mozilla.com/document/d/1JMOtVkRtb-s7auoQdnX810HGglkMK054LTXOo0_rdrU/edit?usp=sharing for more details (https://docs.google.com/a/mozilla.com/document/d/1JMOtVkRtb-s7auoQdnX810HGglkMK054LTXOo0_rdrU/pub is a public link).
 
 ## Internally committed 2016 goals
 
