@@ -84,7 +84,7 @@ add     <key>EnvironmentVariables</key>
     </dict>
 right after the Label section
 sudo cp com.saltstack.salt.minion.plist /Library/LaunchDaemons/
-sudo bash -c "echo '96.126.125.232 salt' >> /etc/hosts"
+sudo bash -c "echo '52.37.76.55 salt' >> /etc/hosts"
 sudo mkdir /etc/salt
 sudo mkdir /var/log/salt
 sudo salt-run launchd.write_launchd_plist salt-minion
