@@ -1,1 +1,1 @@
-See [https://github.com/servo/servo/blob/master/docs/glossary.md](the in-tree glossary) for up to date definitions.
+See [the in-tree glossary](https://github.com/servo/servo/blob/master/docs/glossary.md) for up to date definitions.
