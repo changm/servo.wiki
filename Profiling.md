@@ -3,10 +3,14 @@ First, ensure that you are building Servo in release (optimized) mode:
  ./mach build --release
 ```
 
-Then, run Servo on the desired site (URLs and local file paths are both supported) with profiling enabled:
+## Interval Profiling
+
+Using the -p option followed by a number (time period in seconds), you can spit out profiling information to the terminal periodically. To do so, run Servo on the desired site (URLs and local file paths are both supported) with profiling enabled:
 ```
  ./mach run --release -p 5 https://www.cnn.com/
 ```
+
+In the example above, while Servo is still running (AND is processing new passes), the profiling information is printed to the terminal every 5 seconds. 
 
 Once the page has loaded, hit ESC (or close the app) to exit. Profiling output will be provided, broken down by area of the browser and URL. For example, if you would like to profile loading Hacker News, you might get output of the form below:
 ```
@@ -28,6 +32,14 @@ Layout                                  yes          no      https://news.ycombi
 ```
 
 In this example, when loading the page we performed one full layout and three incremental layout passes, for a total of (29.8497 + 11.0412 * 3) = 62.9733ms.
+
+## CSV Profiling
+
+Using the -p option followed by a file name, you can spit out profiling information of Servo's execution to a CSV file. The information is written to the file only upon Servo's termination. This works well with the -x OR -o option so that performance information can be collected during automated runs. Example usage:
+```
+./mach run -r -o out.png -p out.csv https://www.google.com/
+```
+The formats of the profiling information in the Interval and CSV Profiling options are the essentially the same; the url names are not truncated in the CSV profiling option.
 
 ## Generating Timelines
 
