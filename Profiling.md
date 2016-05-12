@@ -3,7 +3,12 @@ First, ensure that you are building Servo in release (optimized) mode:
  ./mach build --release
 ```
 
-## Interval Profiling
+Three ways to get profiling information about Servo's runs:
+* [Interval Profiling](## Interval Profiling)
+* [CSV Profiling](## CSV Profiling)
+* [Generating Timelines](## Generating Timelines)
+
+##Interval Profiling
 
 Using the -p option followed by a number (time period in seconds), you can spit out profiling information to the terminal periodically. To do so, run Servo on the desired site (URLs and local file paths are both supported) with profiling enabled:
 ```
