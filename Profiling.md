@@ -4,9 +4,9 @@ First, ensure that you are building Servo in release (optimized) mode:
 ```
 
 Three ways to get profiling information about Servo's runs:
-* [Interval Profiling](## Interval Profiling)
-* [CSV Profiling](## CSV Profiling)
-* [Generating Timelines](## Generating Timelines)
+* [Interval Profiling](#interval-profiling)
+* [CSV Profiling](#csv-profiling)
+* [Generating Timelines](#generating-timelines)
 
 ##Interval Profiling
 
