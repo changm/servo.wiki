@@ -55,9 +55,10 @@ Install the Salt minion:
 ```
 Configure and start the Salt minion:
 ```console
-# printf 'master:\n  - servo-master1.servo.org' > /etc/salt/minion
-# printf 'id: servo-linux10\n' >> /etc/salt/minion # replace servo-linux10 with the builder name
-# service salt-minion start
+# sudo bash -c 'echo master: > /etc/salt/minion'
+# sudo bash -c 'echo " - servo-master1.servo.org" >> /etc/salt/minion'
+# sudo bash -c 'echo servo-linux10 > /etc/salt/minion_id' # replace servo-linux10 
+# sudo service salt-minion start
 ```
 
 ### OSX
