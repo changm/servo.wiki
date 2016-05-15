@@ -57,7 +57,7 @@ branch, optionally using `--fixup`:
 
 ## Git tips
 
-### Tidy-tidy commit hook
+### Test-tidy commit hook
 
 All commits to servo must pass a source code tidiness check (run with `./mach test-tidy`). This is automatically run by our CI infrastructure, but to save time you should run this check locally before submitting or updating a pull request.
 
