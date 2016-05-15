@@ -10,6 +10,8 @@ You will need to [fork](https://help.github.com/articles/fork-a-repo/) the `serv
 
  `$ git commit -a `
 
+  See [Git tips](https://github.com/servo/servo/wiki/Github-workflow#git-tips) below for helpful tips on using git.
+
 3. Push local branch to your cloned repository: 
 
  `$ git push --set-upstream <fork> <local_branch> `
@@ -52,3 +54,25 @@ branch, optionally using `--fixup`:
 10. Force push the squashed commits to github (see step 8).
 
 11. When the reviewer thinks the code is ready, they will leave a comment saying "r+", meaning "review granted."  Then our [[Homu]] bot will automatically test and merge your PR.  Congratulations!
+
+## Git tips
+
+### Tidy-tidy commit hook
+
+All commits to servo must pass a source code tidiness check (run with `./mach test-tidy`). This is automatically run by our CI infrastructure, but to save time you should run this check locally before submitting or updating a pull request.
+
+You can have Git can do the heavy lifting of remembering to do this by creating a pre-commit (recommended) or pre-push Git hook.
+A pre-commit hook will run test-tidy before each commit; a pre-push hook will do it before each push.
+
+Put the following in either `/path/to/your/servo/checkout/.git/hooks/pre-commit` or `/path/to/your/servo/checkout/.git/hooks/pre-push` and make it executable (via `chmod +x`):
+
+```
+#!/bin/sh
+./mach test-tidy --faster
+if [ $? != 0 ]; then
+    printf >&2 "\`./mach test-tidy\` failed: please fix the errors above\n"
+    exit 1
+fi
+```
+
+If you try this and it doesn't suit your workflow, simply remove the file to get rid of the hook.
