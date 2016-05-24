@@ -14,7 +14,7 @@ Recommended workflow for Servo code reviewers:
 
 1. Note any stylistic nits that should be addressed by leaving comments starting with `nit:`. Consider filing new issues for nits that could be reported via automated tools ([example](https://github.com/servo/servo/issues/11320)).
 
-1. Do the changes include updates to existing test expectations, indicating that the code in quested is already tested? Do they cover all of the code that is being changed? Leave comments describing the code that is not being tested and suggest how to do so.
+1. Do the changes include [updates to existing test expectations](https://github.com/servo/servo/blob/master/tests/wpt/README.md#updating-test-expectations), indicating that the code in quested is already tested? Do they cover all of the code that is being changed? Leave comments describing the code that is not being tested and suggest how to do so.
 
 1. If the previous step is not satisfied, do the changes include at least one new test? Would further tests increase the confidence that the changes are correct in all cases? Leave comments suggesting specific desired test cases.
 
