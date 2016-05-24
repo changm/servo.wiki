@@ -63,27 +63,38 @@ Configure and start the Salt minion:
 
 ### OSX
 
-```
-install latest Xcode and commandline tools from the Appstore
+Install latest Xcode and commandline tools from the Appstore, then verify the license:
+```console
 sudo xcodebuild -license
+```
 
-install brew: 
+Install brew and git and pip:
+```console
 ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 brew install git
 echo export PATH='/usr/local/bin:$PATH' >> ~/.bash_profile
 source ~/.bash_profile
-brew doctor (should say you are good to go)
 sudo easy_install -s /usr/bin pip
+```
+
+Download salt files:
+```console
 curl https://raw.githubusercontent.com/servo/saltfs/master/.travis/install_salt.sh | sh -s osx
 curl -O https://raw.githubusercontent.com/saltstack/salt/develop/pkg/darwin/com.saltstack.salt.minion.plist
-add     <key>EnvironmentVariables</key>
+```
+
+Add the following to the .plist file just after the Label section:
+```
+     <key>EnvironmentVariables</key>
     <dict>
         <key>PATH</key>
         <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
         <key>HOME</key>
         <string>/Users/administrator</string>
     </dict>
-right after the Label section
+```
+
+```console
 sudo cp com.saltstack.salt.minion.plist /Library/LaunchDaemons/
 sudo bash -c "echo '52.37.76.55 salt' >> /etc/hosts"
 sudo mkdir /etc/salt
@@ -91,10 +102,14 @@ sudo mkdir /var/log/salt
 sudo salt-run launchd.write_launchd_plist salt-minion
 printf 'id: servo-mac10' | sudo tee /etc/salt/minion # replace servo-linux10 with the builder name 
 sudo launchctl load -w /Library/LaunchDaemons/com.saltstack.salt.minion.plist
-set screen resolution to 1280x960 or else reftests will fail randomly
+```
+
+Set screen resolution to 1280x960 or else reftests will fail randomly
 Create a standard user named 'Tom Servo', account name servo, give him a password, and log in. 
 Set up to autologin on reboot. LEAVE LOGGED IN (else reftests will fail)
+
 Do the following to stop coreaudiod from using 100% of a cpu:
+```console
 sudo launchctl load -w /system/library/launchdaemons/com.apple.blued.plist
 ```
 
