@@ -50,7 +50,7 @@ The formats of the profiling information in the Interval and CSV Profiling optio
 
 Add the `--profiler-trace-path=/timeline/output/path.html` flag to output the profiling data as a self contained HTML timeline. Because it is a self contained file (all CSS and JS is inline), it is easy to share, upload, or link to from bug reports.
 
-    $ ./mach run --release -p 5 --profiler-trace-path=~/trace.html https://reddit.com/
+    $ ./mach run --release -p 5 --profiler-trace-path=trace.html https://reddit.com/
 
 ![Profiler trace output](https://camo.githubusercontent.com/44afcc7af5e12f5f14726d26b0ec975c19da6e47/687474703a2f2f692e696d6775722e636f6d2f4f6857736d386d2e706e67)
 
