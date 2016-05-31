@@ -68,7 +68,7 @@ Put the following in either `/path/to/your/servo/checkout/.git/hooks/pre-commit`
 
 ```
 #!/bin/sh
-./mach test-tidy --faster
+./mach test-tidy
 if [ $? != 0 ]; then
     printf >&2 "\`./mach test-tidy\` failed: please fix the errors above\n"
     exit 1
