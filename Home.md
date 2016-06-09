@@ -40,6 +40,7 @@
 Random notes
 
 * [[Governance]]
+* [[Expectations for reviewers|Reviewer]]
 * [[Github challenges]]
 
 Older information
