@@ -49,6 +49,7 @@ We currently have 110 tags, listed at https://github.com/servo/servo/labels
 | E-easy                   | Straightforward. Recommended for a new contributor.
 | E-hard                   | Very difficult. Do not attempt without significant relevant experience and motivation.
 | E-less easy              | Variable effort required; may require a mentor. Recommended solution is clearly described in the issue.
+| &nbsp;                                                                       |
 | *IMPACT TAGS*            | The effect of the issue remaining unresolved.     |
 | I-bustage                | Servo is unusable.
 | I-cleanup                | No impact; the issue is one of maintainability or tidiness.
