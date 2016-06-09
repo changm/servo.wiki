@@ -1,8 +1,8 @@
 Adopted from [the rust wiki](https://github.com/rust-lang/rust-wiki-backup/blob/master/Note-tag-label-names-and-definitions.md)
 
-TODO: most of this needs to be filled out
+TODO: many of the A- tags are still missing
 
-We currently have 103 tags, listed at https://github.com/servo/servo/labels
+We currently have 110 tags, listed at https://github.com/servo/servo/labels
 
 | *TAGS LABELS*            |               Meaning                             |
 |:-------------------------|:--------------------------------------------------|
