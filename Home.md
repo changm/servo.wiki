@@ -6,8 +6,8 @@
 * [[Roadmap]] - work in progress and milestones
 * [[Research]] - open questions
 * [[Remaining work]] - list of all major implementation projects remaining in Servo
-* [[Student projects]]
-* [NCSU Student Projects](https://github.com/servo/servo/wiki/NCSU-student-projects)
+* [[Student projects]] - projects open to anyone, but designed to be appropriate for academic credit
+* [NCSU Student Projects](https://github.com/servo/servo/wiki/NCSU-student-projects) - projects designed for students at North Carolina State University
 * [[Summer of Code projects]]
 
 ## Development topics
