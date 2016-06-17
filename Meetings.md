@@ -6,6 +6,8 @@ Contributors outside the core Servo team generally don't join the video call, bu
 
 ## Meetings
 
+* [[London-Oxidation]]
+* [[London-Security]]
 * [[Rust-SpiderMonkey-debugger-API]] (what repository should host it; API concerns; next steps)
 * [[Meeting-Devtools-Servo-2]] (Protocol; Valence; Devtools.html; Design; Futures) 
 * [[Meeting-2016-03-21]] (Dropping GLES 2.0; Webrender as default; automating failure/intermittent reporting)
