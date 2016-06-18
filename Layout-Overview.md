@@ -1,4 +1,4 @@
-This page is intended to, along with comments in the code, serve as a guide to the current incarnation of Servo's layout algorithm. In particular, the focus is on the sequence of steps to produce a display list from a DOM. This should be up to date as of Summer of 2016.
+This page is intended to serve as a high-level overview of the current incarnation of Servo's layout algorithm. In particular, the focus is on the sequence of steps to produce a display list from a DOM. This should be up to date as of Summer of 2016. 
 
 # Servo's style system
 
@@ -213,11 +213,4 @@ There are absolute descendants in the containing block so that they know about t
 # Anything special about input and textarea?
  
 It's now handled in flow construction. It sees them and styles them with CSS. This happens in construct.rs. It generates a box with a text fragment. textarea is similar.
- 
-# Flow construction 
-
-
-Where is the google doc?
-https://docs.google.com/document/d/1NFmPPdv4OSSNo6oPWlQdgySMPpsG2l2CRcKV_e2tVig/edit
-That doc will likely be heavily edited with these notes :-)
 
