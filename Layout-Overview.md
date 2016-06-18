@@ -1,6 +1,4 @@
-# An Overview of Servo's Layout Pipeline as of Summer 2016
-
-This page is intended to, along with comments in the code, serve as a guide to the current incarnation of Servo's layout algorithm. In particular, the focus is on the sequence of steps to produce a display list from a DOM.
+This page is intended to, along with comments in the code, serve as a guide to the current incarnation of Servo's layout algorithm. In particular, the focus is on the sequence of steps to produce a display list from a DOM. This should be up to date as of Summer of 2016.
 
 # Servo's style system
 
