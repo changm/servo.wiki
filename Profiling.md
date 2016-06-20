@@ -5,7 +5,7 @@ First, ensure that you are building Servo in release (optimized) mode:
 
 Three ways to get profiling information about Servo's runs:
 * [Interval Profiling](#interval-profiling)
-* [CSV Profiling](#csv-profiling)
+* [TSV Profiling](#tsv-profiling)
 * [Generating Timelines](#generating-timelines)
 
 ##Interval Profiling
@@ -38,11 +38,11 @@ Layout                                  yes          no      https://news.ycombi
 
 In this example, when loading the page we performed one full layout and three incremental layout passes, for a total of (29.8497 + 11.0412 * 3) = 62.9733ms.
 
-## CSV Profiling
+## TSV Profiling
 
-Using the -p option followed by a file name, you can spit out profiling information of Servo's execution to a CSV file. The information is written to the file only upon Servo's termination. This works well with the -x OR -o option so that performance information can be collected during automated runs. Example usage:
+Using the -p option followed by a file name, you can spit out profiling information of Servo's execution to a TSV (tab-separated) file. The information is written to the file only upon Servo's termination. This works well with the -x OR -o option so that performance information can be collected during automated runs. Example usage:
 ```
-./mach run -r -o out.png -p out.csv https://www.google.com/
+./mach run -r -o out.png -p out.tsv https://www.google.com/
 ```
 The formats of the profiling information in the Interval and CSV Profiling options are the essentially the same; the url names are not truncated in the CSV profiling option.
 
