@@ -40,11 +40,11 @@ In this example, when loading the page we performed one full layout and three in
 
 ## TSV Profiling
 
-Using the -p option followed by a file name, you can spit out profiling information of Servo's execution to a TSV (tab-separated) file. The information is written to the file only upon Servo's termination. This works well with the -x OR -o option so that performance information can be collected during automated runs. Example usage:
+Using the -p option followed by a file name, you can spit out profiling information of Servo's execution to a TSV (tab-separated because certain url contained commas) file. The information is written to the file only upon Servo's termination. This works well with the -x OR -o option so that performance information can be collected during automated runs. Example usage:
 ```
 ./mach run -r -o out.png -p out.tsv https://www.google.com/
 ```
-The formats of the profiling information in the Interval and CSV Profiling options are the essentially the same; the url names are not truncated in the CSV profiling option.
+The formats of the profiling information in the Interval and TSV Profiling options are the essentially the same; the url names are not truncated in the TSV profiling option.
 
 ## Generating Timelines
 
