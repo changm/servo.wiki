@@ -77,7 +77,6 @@ Here are some videos for help with Instruments (they will stream only on Safari)
 * [System Trace in Depth](https://developer.apple.com/videos/play/wwdc2016/411/)
   * Threads, virtual memory, and locking
 * [Core Data Performance Optimization and Debugging](https://developer.apple.com/videos/play/wwdc2013/211/)
-  * Concurrency, advanced fetch request options, text searching
 * [Learning Instruments](https://developer.apple.com/videos/play/wwdc2012/409/)
 
 ## Comparing Servo Layout to Gecko
