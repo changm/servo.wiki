@@ -7,6 +7,7 @@ Three ways to get profiling information about Servo's runs:
 * [Interval Profiling](#interval-profiling)
 * [TSV Profiling](#tsv-profiling)
 * [Generating Timelines](#generating-timelines)
+* [Using OSX Instruments](#using-osx-instruments)
 
 ##Interval Profiling
 
@@ -44,7 +45,7 @@ Using the -p option followed by a file name, you can spit out profiling informat
 ```
 ./mach run -r -o out.png -p out.tsv https://www.google.com/
 ```
-The formats of the profiling information in the Interval and TSV Profiling options are the essentially the same; the url names are not truncated in the TSV profiling option.
+The formats of the profiling information in the Interval and TSV Profiling options are the essentially the same; the url names are not truncated in the TSV Profiling option.
 
 ## Generating Timelines
 
@@ -65,6 +66,19 @@ Add the `--profiler-trace-path=/timeline/output/path.html` flag to output the pr
 ### Hacking
 
 Code is in the `components/profile/` directory.
+
+## Using OSX Instruments
+
+This option is using the Instruments app on Mac OSX. First, before compiling the release mode, turn on the debug symbols in the Cargo.toml file under the `components/servo/` directory by uncommenting the commented lines under `[profile.release]`.
+
+Here are some videos for help with Instruments (they will stream only on Safari):
+* [Using Time Profiler in Instruments](https://developer.apple.com/videos/play/wwdc2016/418/)
+* [Profiling in Depth](https://developer.apple.com/videos/play/wwdc2015/412/)
+* [System Trace in Depth](https://developer.apple.com/videos/play/wwdc2016/411/)
+  * Threads, virtual memory, and locking
+* [Core Data Performance Optimization and Debugging](https://developer.apple.com/videos/play/wwdc2013/211/)
+  * Concurrency, advanced fetch request options, text searching
+* [Learning Instruments](https://developer.apple.com/videos/play/wwdc2012/409/)
 
 ## Comparing Servo Layout to Gecko
 
