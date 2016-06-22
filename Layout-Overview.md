@@ -2,9 +2,7 @@ This page is intended to serve as a high-level overview of the current incarnati
 
 # Servo's style system
 
-It's in the components/style directory. Two other pieces are the cssparser and the syntax piece.
-It knows about @-rules and qualified rules. The definition of every property is not in the css parser or the syntax module.
-The definition of properties are in the servo style crates.
+It's in the components/style directory. Two other pieces are the cssparser selectors crates. cssparser implements what is specified in the CSS Syntax module, which covers stylesheets, @-rules, and qualified rules, but not the value syntax of individual properties. The definition and parsing code for properties are in the style crate.
 
 The part that's interesting to people is how to add a new property. For that, there's a property subdir in the style crate.
 There is a lot of generated code here because there is code that wants to do things for every property.
