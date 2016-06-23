@@ -78,6 +78,10 @@ This page lists technical papers and other documents that relate to past and cur
   * University of Texas, Austin
   * HPCA 2013
 
+* [A study of performance variations in the Mozilla Firefox web browser](http://delivery.acm.org/10.1145/2530000/2525402/p3-larres.pdf?ip=169.234.217.188&id=2525402&acc=PUBLIC&key=CA367851C7E3CE77%2EE385B6E260950907%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&CFID=804568850&CFTOKEN=79805568&__acm__=1466664534_ac8d7658ff673120270c10e7287b5e46)
+  * Victoria University of Wellington
+  * ACSC 2013
+
 * [Who killed my battery?: Analyzing Mobile Browser Energy Consumption](http://delivery.acm.org/10.1145/2190000/2187843/p41-thiagarajan.pdf?ip=169.234.217.188&id=2187843&acc=ACTIVE%20SERVICE&key=CA367851C7E3CE77%2EE385B6E260950907%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&CFID=804568850&CFTOKEN=79805568&__acm__=1466663938_bcc93e94b2d29a612f584191833f5d63)
   * Stanford University
   * WWW 2012
@@ -96,6 +100,10 @@ This page lists technical papers and other documents that relate to past and cur
   * Massachusetts Institute of Technology + Harvard University
   * NSDI 2016
 
+* [Energy-Aware Web Browsing on Smartphones](http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6776557)
+  * IEEE members
+  * IEEE Transactions on Parallel and Distributed Systems, March 2015
+
 * [Similarity-based web browser optimization](http://delivery.acm.org/10.1145/2570000/2567971/p575-wang.pdf?ip=169.234.217.188&id=2567971&acc=ACTIVE%20SERVICE&key=CA367851C7E3CE77%2EE385B6E260950907%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&CFID=804568850&CFTOKEN=79805568&__acm__=1466664056_0298e63e62dbf74a962413739f521a82)
   * Peking University
   * WWW 2014
@@ -103,6 +111,10 @@ This page lists technical papers and other documents that relate to past and cur
 * [Mobile Web Browser Optimizations in the Cloud Era: A Survey](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6525571&tag=1)
   * Peking University 
   * SOSE 2013
+
+* [GPU acceleration for the web browser based evolutionary computing system](http://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6689051)
+  * AGH University of Science and Technology + Jagiellonian University
+  * ICSTCC 2013
 
 * [Smart Caching for Web Browsers](http://delivery.acm.org/10.1145/1780000/1772741/p491-zhang.pdf?ip=169.234.16.99&id=1772741&acc=ACTIVE%20SERVICE&key=CA367851C7E3CE77%2EE385B6E260950907%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&CFID=773108184&CFTOKEN=96473062&__acm__=1461092571_faf3749e491f2a63796ae5bf811efc79)
   * University of Science and Technology Hefei, China + Microsoft Research Asia + Hong Kong University of Science and Technology
