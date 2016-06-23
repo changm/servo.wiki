@@ -96,6 +96,10 @@ This page lists technical papers and other documents that relate to past and cur
   * Massachusetts Institute of Technology + Harvard University
   * NSDI 2016
 
+* [Similarity-based web browser optimization](http://delivery.acm.org/10.1145/2570000/2567971/p575-wang.pdf?ip=169.234.217.188&id=2567971&acc=ACTIVE%20SERVICE&key=CA367851C7E3CE77%2EE385B6E260950907%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&CFID=804568850&CFTOKEN=79805568&__acm__=1466664056_0298e63e62dbf74a962413739f521a82)
+  * Peking University
+  * WWW 2014
+
 * [Mobile Web Browser Optimizations in the Cloud Era: A Survey](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6525571&tag=1)
   * Peking University 
   * SOSE 2013
