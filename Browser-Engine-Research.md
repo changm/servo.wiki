@@ -84,6 +84,10 @@ This page lists technical papers and other documents that relate to past and cur
 
 # Improving Browser Performance
 
+* [Polaris: Faster Page Loads Using Fine-grained Dependency Tracking](http://web.mit.edu/ravinet/www/polaris_nsdi16.pdf)
+  * MIT + Harvard University
+  * NSDI 2016
+
 * [Mobile Web Browser Optimizations in the Cloud Era: A Survey](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6525571&tag=1)
   * Peking University 
   * SOSE 2013
