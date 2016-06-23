@@ -23,7 +23,7 @@ This page lists technical papers and other documents that relate to past and cur
   * ACM SIGPLAN Notices 2013
 
 * [A Case for Parallelizing Web Pages](https://www.usenix.org/system/files/conference/hotpar12/hotpar12-final58.pdf)
-  * UIUC + Valkyrie Computer Systems + Qualcomm Research 
+  * University of Illinois, Urbana-Champaign + Valkyrie Computer Systems + Qualcomm Research 
   * HotPar 2012
 
 * [The Multi-Principal OS Construction of the Gazelle Web Browser](http://research.microsoft.com/pubs/79655/gazelle.pdf)
@@ -41,11 +41,11 @@ This page lists technical papers and other documents that relate to past and cur
   * ACM TACO 2013
 
 * [Fast and Parallel Webpage Layout](https://lmeyerov.github.io/projects/pbrowser/pubfiles/paper.pdf)
-  * UC Berkeley
+  * University of California, Berkeley
   * WWW 2010
 
 * [Towards Parallelizing the Layout Engine of Firefox](https://www.usenix.org/legacy/event/hotpar10/tech/full_papers/Badea.pdf)
-  * Intel + UC Irvine
+  * Intel + University of California, Irvine
   * HotPar 2010
 
 # Analyzing and Modeling Browser Tasks
@@ -63,15 +63,19 @@ This page lists technical papers and other documents that relate to past and cur
   * IEEE Pervasive Computing 2015 (Journal)
 
 * [Exploiting Webpage Characteristics for Energy-Efficient Mobile Web Browsing](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6327179)
-  * UT Austin
+  * University of Texas, Austin
   * IEEE Computer Architecture Letters 2014
 
 * [WebCore: Architectural Support for Mobile Web Browsing](http://www.yuhaozhu.com/pubs/isca14.pdf)
-  * UT Austin
+  * University of Texas, Austin
   * ISCA 2014
 
+* [Demystifying Page Load Performance with WProf](https://www3.cs.stonybrook.edu/~arunab/papers/wprof.pdf)
+  * University of Washington
+  * NSDI 2013
+
 * [High-Performance and Energy-Efficient Mobile Web Browsing on Big/Little Systems](http://3nity.io/~vj/downloads/publications/zhu10hpca.pdf)
-  * UT Austin
+  * University of Texas, Austin
   * HPCA 2013
 
 * [Why are Web Browers Slow on Smartphones?](http://dl.acm.org/citation.cfm?id=2184508)
@@ -85,7 +89,7 @@ This page lists technical papers and other documents that relate to past and cur
 # Improving Browser Performance
 
 * [Polaris: Faster Page Loads Using Fine-grained Dependency Tracking](http://web.mit.edu/ravinet/www/polaris_nsdi16.pdf)
-  * MIT + Harvard University
+  * Massachusetts Institute of Technology + Harvard University
   * NSDI 2016
 
 * [Mobile Web Browser Optimizations in the Cloud Era: A Survey](http://ieeexplore.ieee.org/xpls/abs_all.jsp?arnumber=6525571&tag=1)
@@ -100,33 +104,33 @@ This page lists technical papers and other documents that relate to past and cur
 
 * [Adrenaline Web Browser Demo](https://www.youtube.com/watch?v=TBcurpe89PI)
   * [Presentation with audio](https://www.usenix.org/conference/hotpar12/workshop-program/presentation/mai)
-  * UIUC + Valkyrie Computer Systems + Qualcomm Research
+  * University of Illinois, Urbana-Champagne + Valkyrie Computer Systems + Qualcomm Research
   * USENIX workshop in HotPar'12
 
 * [Towards parallelizing the layout engine of firefox](https://www.usenix.org/legacy/event/hotpar10/tech/slides/badea.pdf)
-  * UC Irvine + Intel
+  * University of California, Irvine + Intel
   * USENIX workshop in HotPar 2010
 
 * [Parallelizing the web browser](http://lmeyerov.github.io/projects/pbrowser/hotpar09/paper.pdf)
-  * ParLab, UC Berkeley
+  * ParLab, University of California, Berkeley
   * HotPar 2009
 
 * [Rethinking Browser Performance](http://lmeyerov.github.io/projects/pbrowser/pubfiles/login.pdf)
-  * Leo Meyerovich, UC Berkeley  
+  * Leo Meyerovich, University of California, Berkeley  
   * 2009
 
 * [Browsing web 3.0 in 3.0 watts](http://www.cs.berkeley.edu/~bodik/talks/multicore-workshop-April-2008.pdf)
-  * ParLab, UC Berkeley
+  * ParLab, University of California, Berkeley
   * A presentation on parallelizing lexing and parsing  (slide 44 onward)
 
 * [Parallel Webpage Layout](http://parlab.eecs.berkeley.edu/sites/all/parlab/files/playout.pdf)
-  * ParLab, UC Berkeley
+  * ParLab, University of California, Berkeley
   * Presentation on parallelizing overall layout (styling + layout)
 
 * [Measuring Browser Performance](http://download.microsoft.com/download/4/1/E/41E87D81-DA93-4FCF-A8C8-1C098F0B848C/Measuring%20Browser%20Performance.pdf)
   * Microsoft's white paper on benchmarking a browser's performance.
 
 * [Chapter 2 of the ParLab-book](http://www.msr-waypoint.net/en-us/um/redmond/about/collaboration/Par-lab-book/Chapter-2.pdf)
-  * Ras Bodik (ParLab)
+  * Ras Bodik (ParLab, University of California, Berkeley)
 
 * [Google's patent on MACHINE LEARNING METHOD TO IDENTIFY INDEPENDENT TASKS FOR PARALLEL LAYOUT IN WEB BROWSERS](https://docs.google.com/viewer?url=patentimages.storage.googleapis.com/pdfs/US8510237.pdf)
