@@ -122,6 +122,9 @@ This page lists technical papers and other documents that relate to past and cur
 
 # Other Documents
 
+* [UC Browser](http://www.ucweb.com/ucbrowser/patent/)
+  * UCWeb
+
 * [Adrenaline Web Browser Demo](https://www.youtube.com/watch?v=TBcurpe89PI)
   * [Presentation with audio](https://www.usenix.org/conference/hotpar12/workshop-program/presentation/mai)
   * University of Illinois, Urbana-Champagne + Valkyrie Computer Systems + Qualcomm Research
