@@ -6,7 +6,7 @@ This page lists technical papers and other documents that relate to past and cur
 * [Parallelizing Browser Tasks](#parallelizing-browser-tasks)
 * [Analyzing and Modeling Browser Tasks](#analyzing-and-modeling-browser-tasks)
 * [Improving Browser Performance](#improving-browser-performance)
-* [Other Documents](other-documents)
+* [Other Documents](#other-documents)
 
 # Concurrent/Parallel Browser Implementations
 
