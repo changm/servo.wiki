@@ -2,7 +2,7 @@ This page lists technical papers and other documents that relate to past and cur
 
 # Index
 
-* [Concurrent/Parallel Browser Implementations](#concurrent/parallel-browser-implementations)
+* [Concurrent/Parallel Browser Implementations](#concurrentparallel-browser-implementations)
 * [Parallelizing Browser Tasks](#parallelizing-browser-tasks)
 * [Analyzing and Modeling Browser Tasks](#analyzing-and-modeling-browser-tasks)
 * [Improving Browser Performance](#improving-browser-performance)
