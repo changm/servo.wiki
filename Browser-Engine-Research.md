@@ -78,6 +78,10 @@ This page lists technical papers and other documents that relate to past and cur
   * University of Texas, Austin
   * HPCA 2013
 
+* [Who killed my battery?: Analyzing Mobile Browser Energy Consumption](http://delivery.acm.org/10.1145/2190000/2187843/p41-thiagarajan.pdf?ip=169.234.217.188&id=2187843&acc=ACTIVE%20SERVICE&key=CA367851C7E3CE77%2EE385B6E260950907%2E4D4702B0C3E38B35%2E4D4702B0C3E38B35&CFID=804568850&CFTOKEN=79805568&__acm__=1466663938_bcc93e94b2d29a612f584191833f5d63)
+  * Stanford University
+  * WWW 2012
+
 * [Why are Web Browers Slow on Smartphones?](http://dl.acm.org/citation.cfm?id=2184508)
   * Rice University + Texas Instruments
   * HotMobile 2011
