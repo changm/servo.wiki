@@ -11,7 +11,7 @@
 ## Category 2: Cats
 ![frankencat](https://metajack.im/tmp/frankencat.png)
 
-![servo-blep](http://imgur.com/a/Z7cDf)
+![servo-blep](http://i.imgur.com/a/Z7cDf)
 
 ![worst cat](http://i.imgur.com/OnLX0YU.png)
 
