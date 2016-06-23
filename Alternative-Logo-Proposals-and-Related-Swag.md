@@ -5,7 +5,7 @@
 
 ![Tea-rex!](http://i.imgur.com/TdJWIny.png)
 
-![...I don't know what this is](http://i.imgur.com/8o7vXl1.png)
+![mooooo it is a calf](http://i.imgur.com/8o7vXl1.png)
 
 ## Category 1: Doge
 ![how YOU doin](http://i.imgur.com/NL32sca.png)
