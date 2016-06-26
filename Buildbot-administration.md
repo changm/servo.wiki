@@ -192,6 +192,11 @@ WITH EXTREME CAUTION, if the buildbot master appears to be in a very bad state, 
 # service buildbot-master restart
 ```
 
+Note that if buildbot has crashed for some reason, the PID file it leaves behind must be removed or else it will refuse to restart, thinking there is another buildbot-master process running. Run this before restarting:
+```console
+# rm /home/servo/buildbot/master/twistd.pid
+```
+
 # Handling low disk space
 
 There is a scheduled job to delete logs over 5 days old each night on each builder,
