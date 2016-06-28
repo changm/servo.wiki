@@ -1,115 +1,201 @@
-This page is intended to serve as a high-level overview of the current incarnation of Servo's layout algorithm. In particular, the focus is on the sequence of steps to produce a display list from a DOM. This should be up to date as of Summer of 2016. 
+This is a high-level overview of Servo’s style and layout algorithm.  This should be up to date as of Summer of 2016.  It is targeted at people who are interested in contributing to these parts of Servo, and are already somewhat familiar with the CSS specifications.  It includes some comparisons to other implementations, like Gecko, which may be useful if you have experience with those implementations.
 
-# Servo's style system
+**Styling** and **layout** are the steps that transform a **DOM tree** (the in-memory representation of a parsed HTML document) into a **display list** (a sequence of graphics commands that can be used to render the page to the screen or other output device), as specified in the various CSS standards.
 
-It's in the components/style directory. Two other pieces are the cssparser selectors crates. cssparser implements what is specified in the CSS Syntax module, which covers stylesheets, @-rules, and qualified rules, but not the value syntax of individual properties. The definition and parsing code for properties are in the style crate.
+## Tree Traversals
 
-The part that's interesting to people is how to add a new property. For that, there's a property subdir in the style crate.
-There is a lot of generated code here because there is code that wants to do things for every property.
-This code predates the compilers plugin system, and macros are not strong enough.
-So instead there is a python library that has a mako file that generates Rust code.
-In the process, it generate code from the properties.
+The styling and layout process starts with the DOM tree, and produces an intermediate representation called the *flow tree* (which we will be described later). Each step of the process walks through the DOM tree or the flow tree, processing each node as it goes.
 
-There are two directories; longhands and shorthands.
-Inside longhands, there is one file per style struct. Properties are divided per style struct, as in Gecko, to save memory.
-If you look at the background-color definition, you can see that there are blocks for each value.
-Each value expands to a rust module per property.
-There will be one Rust type per property (though they can be same for ones that are similar).
-There is one for the specified value, which is what is parsed from the spreadsheet.
-There is also one of the computed value.
-There is a submodule for the computed value, called `T`. There can be more things here sometimes,
-but that is what is used from layout.
-In the `ToCss` trait there is a definition of how to serialize the values.
-There is also an initial_value function that defines how to initialize things.
+Some steps operate **top-down** (or **pre-order**),
+starting at the root of the tree and processing each node before its children.
+The others operate **bottom-up** (or **post-order**),
+starting at the leaves of the tree and processing each node *after* all its children.
+One full traversal of the tree can perform a pre-order step (on its way “down” the tree)
+and then a post-order step (on its way back “up”).
 
-Most interesting is the function to `parse` the values.
-The idea of the CSS parser is that you get a struct of type `cssparser::Parser`.
-There is a `next` method that defines a `Result`. If you are at the end of the input you get Nothing.
-Otherwise, there is an enum with the `Token`.
-The cssparser crate takes care of escaping inside of CSS.
-The idea is that cssparsing is centered around the `Result` type. That has values `Ok` or an `Err`.
-Typically, you will have a bunch of functions that have a `Result` of something. We use functions that 
-return these so that we can use the `try` function.
-So, you call `input.try` to see if you get the expected value, and then fail otherwise.
+A tree traversal can be parallelized:
+To process a node, run the pre-order step on it,
+then spawn tasks to recursively process each of its children.
+Then run the post-order step on the node after all its child tasks have finished.
 
-If you are adding a new property, you will write a new block of code in this macro file and based on the specification you will parse things per the spec. e.g., `background-image` supports comma-separated `bg-image`. So you would go to the `parse` 
-method for the `background-image` property. You get input, which is a parser. So you will call `try`, giving it a closure and then
-call `expect_ident_matching` if needed. Otherwise, you can just call `next` and check the value, but the `expect_*` cases handle checking for common cases. In this case, we want the identifier `"none"`, and the `expect_ident_matching` thing works.
-If that fails, then the try method takes care of rewinding the parser to the position it was at in the start. So, you can check for a variant and try the other ones.
-If the parse failed, then we attempt to wrap up the input into an Image enum and then return it.
+Servo uses a [work-stealing queue][util::workqueue]
+to execute tasks in parallel.
+The code that uses this queue is in the [style::parallel] and [layout::parallel] modules.
+(There are also `sequential` alternatives to these `parallel` modules,
+which may be useful for testing and comparison,
+or for cases where the overhead of a parallel traversal is not justified.)
 
-`try` can handle restoration of position even if there were more than one item.
+[util::workqueue]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/util/workqueue.rs
+[style::parallel]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/parallel.rs
+[layout::parallel]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/layout/parallel.rs
 
-Q: does it emit tokens?
-A: Emits computed values.
+Servo’s styling and layout algorithm is divided into the following traversals,
+which will be described in more detail below:
 
-The tokens list also contains blocks, e.g., `ParenthesisBlock`. It is nullary (has no arguments). So, if you have one of those you call a special method, `parse_nested_block`. After you get one, you call that.
-So, if you get a paren block, you might be looking at `linear-gradient`, call `parse_nested_block`, and then you can parse the function inside it.
-If you have nested parenthesis or blocks, the cssparser will handle the matching of them.
-`parse_nested_block` will ensure that you have parsed it all.
-For example, you might have more stuff after the close parenthesis until the end of the block. It will ensure that you consume it all.
-This validation is also present for things that are not nested blocks, e.g., that normal properties declaration do not have extra gunk at the end.
-This is done by the function `parse_entirely`. It is only used in the code that parses blocks of property declarations.
+1. Top-down: Style calculation (selector matching and cascading)
+2. Bottom-up: Flow tree construction + Bubble inline size
+3. Top-down: Assign inline size
+4. Bottom-up: Assign block size
+5. Top-down: Display list construction
 
-There are many other convenience methods in the parser type, but those are the important ones.
+## Styling
 
-The other thing that we have to write for every property is how to convert a specified value to a computed value.
-Done in a trait. The common patterns have been implemented as a function. You can also fall back to python where needed to generate code.
-When the property value is only one of a few keywords, there is a `helper.single_keyword` python-level function that defines them all automatically.
-There is one that has `gecko`-only code.
-`product = "gecko"` in this file means that it is supported only for stylo.
-These are just python strings, so you can have python code to do conditional things.
+Style calculation takes a DOM tree and its associated CSS styles, and determines the [computed values] for each node in the tree.  CSS is (intentionally) specified such that this can be done in a single top-down traversal of the DOM tree.
 
-Q: python mako stuff forever
-We'd like to move it to something that more cleanly separates the definition of the property from the code generation.
-Possibly from the Rust compiler's libsyntax would be great.
-However, what we have for now works and is very flexible.
-Also, Rust's libsyntax is not stable (or on the stability path) and would require that the style system is on nightly Rust instead of stable.
+In contrast, computing the [used values] requires the full set of layout passes. This is a key difference between what we call “styling” and what we call “layout”: Computed values stay within the style system; used values need the layout system. (The poorly-named DOM `Window.getComputedStyle()` method sometimes returns used values and sometimes computed values, but that is unrelated to the terminology used here.)
 
-The helpers like `single_keyword` are defined in the properties directory in helpers.mako.rs.
-There are some python loops over the keywords in this code, but you should generally not need to look at it.
-In the cases where the specified value is the same as the computed value, there is a marker trait `ComputedValueAsSpecified` that lets you skip implementing `to_computed_value`.
+Servo’s style system is implemented by the [style crate] and its dependencies.
 
-In the CSS cascade spec, there are different stages of value. They are not all represented directly during value processing.
-The idea of computed values is that they are the value for one element. So length can have an `em` unit, which is based on the font size.
-The computed value CANNOT depend on layout. If you have `auto`, it will remain the computed value .
-Those are called used values. Those are not represented explicitly.
-In the case of `width`, on flows in the layout code in servo, we have a rectangle that corresponds to the size of the flow, and that is where the used value for the `width` is. So the used value is `max_width` and `width` is the computed value.
+[computed values]: https://www.w3.org/TR/CSS22/cascade.html#computed-value
+[used values]: https://www.w3.org/TR/CSS22/cascade.html#used-value
+[style crate]: https://github.com/servo/servo/tree/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style
 
-In some cases the used value will depend on layout. So the computed values can contain a percentage. But, in other cases, e.g., line-height, they can refer to the font size, in which case they can be expanded.
+### CSS Parsing
 
-The intended definition of computed values is to be computed without performing layout.
-Computed values stay within the CSS system. Used values need the layout system.
-There are some places where getComputedValue may return one or another from script, but that
-should not be read as related to computed vs. used values in styles.
+The [cssparser] crate parses CSS style sheets into rules, selectors, declarations, values, etc.
 
-How about display when it depends on {?}?
-In properties.mako.rs, we have the cascade, which is where we deal with that.
-In `cascade`, there is stuff for every declaration. We create a computed `Context`, which is what's given to the computed
-values method. In that context, we have things like the whether something `is_root_element`, the `viewport_size`,
-the `initial_style`, and the actual `style` that is currently being computed.
-The `early` properties are the ones you need first because the `other` ones depend on them. There are only two phases.
-`font-size` is one of the early ones.
-In gecko, there is a thing that resolves the dependencies at compile-time and generates code that handles these
-dependencies.
-Ours is closer to the WebKit design.
-There are not many dependencies other than `em`, but some of the `alignment` ones depend on properties on the parents.
-We have some limitations in the style crate where the initial values are represented in the computed values, since they are often
-used as inherited values. 
-In that case, using the computed value works well. In some cases, e.g., `border-*-width`, the initial value is `medium`, but the computed value step says that if the style is not `medium`, then the width should be 0. So we have an initial value, but we need to change it at the end of the function if it's still there.
-In that case, we have a fixup function.
+You should only need to edit this crate if you are adding support for a new piece of [CSS syntax] or if there is some CSS-specific interpetation of data to perform here. For example, this crate is where color values specified in hex are clamped to the correct value range. It has an extensive set of macros to handle parsing, fallback, etc.
 
-Ideally, the computed value type would have more information about whether they were initial or not. Possibly, we should do initial values as specified types...
-It's possibly better to stick with Auto, but then it might leak into other modules and possibly lead to dangerous wildcard patterns.
+[cssparser]: https://crates.io/crates/cssparser
+[CSS syntax]: https://drafts.csswg.org/css-syntax/
 
-Unfortunately, dependencies are all called out in prose in the spec, not in the actual blocks defining the properties.
-So, it's hard to build things that auto-check or mechanize things.
-That said, it should all be in the spec so that the PR author or reviewer can notice.
+### CSS Properties
 
-Q: do we traverse the tree twice for early vs other properties?
-No, for a given element, go over all properties that apply early. Then a second time for the other ones.
+The [style::properties] module contains types and functions for specific CSS properties.
+This is where to start if you want to add a new property.
 
-# Stylo
+There is a lot of generated code here,
+because we want to do things like loop over all properties at compile time.
+Rust macros aren’t powerful enough,
+and Rust compiler plugins weren’t available when this code was written.
+So instead there is a Python script that uses [Mako] templates to generate Rust code.
+
+These templates are used by both Servo and Gecko (via the [[Stylo]] project).
+The `product` variable is set at compile time to either `"servo"` or `"gecko"`,
+depending on the build target.
+You can check this variable if you need to generate different code for Gecko than Servo.
+
+[style::properties]: https://github.com/servo/servo/tree/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties
+
+#### Module and Type Definitions ###
+
+Properties are grouped into **style structs**,
+as in Gecko, to enable partial sharing of values between nodes.
+
+The `properties` module has two submodules: `longhands` and `shorthands`.
+(“Longhand” just means any property that is not a [shorthand] property.)
+Inside `longhands` there is one file per style struct,
+containing a block for each property in that struct.
+
+Each property’s block expands to one Rust module.
+This module exports a Rust type called `SpecifiedValue`
+and another called `computed_value::T`.
+(If multiple properties share the same set of values,
+they might just export aliases to some shared type.)
+
+These types implement the `ToCss` trait which defines how they are serialized,
+and the `ToComputedValue` trait
+that defines how to resolve specified values to computed values during the cascade.
+Each property module also has a `get_initial_value` function,
+which defines how to initialize the style struct.
+
+There are Mako helper functions to auto-generate the types and impls for simple cases.
+For example, for a property whose only values are single keywords,
+`helper.single_keyword` will generate the entire module using from just one line of code.
+These are defined in [helpers.mako.rs].
+
+[shorthand]: https://www.w3.org/TR/CSS22/about.html#shorthand
+[helpers.mako.rs]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties/helpers.mako.rs
+
+#### Parsing Property Values
+
+Most interesting is the `parse` function.
+This function gets passed a `cssparser::Parser`
+that represents the next input to be parsed.
+There is a `Parser::next` method that returns the next `Token`
+(or `Err` if it is at the end of the input).
+The cssparser crate takes care of things like escaping and nesting.
+
+cssparser is centered around Rust’s standard `Result<T, E>` type,
+which is either `Ok(T)` or `Err(E)`.
+Typically, you will write functions or closures that return `Result`,
+and pass them to the parser’s [try] method.
+If the function returns an `Err`, then `input.try(...)` will fail
+and reset the parser to its state before the call.
+`try` can restore the position even if many items were parsed before the failure.
+
+If you are adding a new property, you will write a new block of code in a Mako file.
+and write parsing code based on the corresponding spec.
+For example, the `background-image` property supports values of type [`<bg-image>`][bg-image]
+which is either `none` or an `<image>`.
+So [background_image::parse] calls `try`, giving it a closure that tries to parse `"none"`.
+If that fails, then the parser is reset and it can try to parse an Image instead.
+
+The `background-image` parse function uses `expect_ident_matching`.
+You can always just call `next` and check the value using a `match` expression,
+but the `expect_*` helper methods are useful for checking common cases.
+
+The [Token] enum includes blocks, e.g., `ParenthesisBlock`.
+These “Block” tokens are nullary (contain no fields).
+If you get one, you can then call a special method, `parse_nested_block`,
+to parse the body of the block.
+For example if [Image::parse] finds `linear-gradient` followed by a function body,
+it calls `parse_nested_block` with another function to parse the body.
+
+`parse_nested_block` will verify that you parse the entire block, and that it
+is closed and nested correctly, throwing an error otherwise.
+The cssparser crate does similar verification for things that are not nested
+blocks, e.g., that normal property declarations do not have extra gunk at the end.
+This is done by the function `parse_entirely`,
+which is called by the code that parses blocks of property declarations.
+
+
+[Mako]: http://www.makotemplates.org/
+[Parser]: http://servo.github.io/rust-cssparser/cssparser/struct.Parser.html
+[Token]: http://doc.servo.org/cssparser/enum.Token.html
+[Image::parse]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/values.rs#L1247-L1261
+[try]: http://servo.github.io/rust-cssparser/cssparser/struct.Parser.html#method.try
+[bg-image]: https://drafts.csswg.org/css-backgrounds-3/#bg-image
+[background_image::parse]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties/longhand/background.mako.rs#L53-L59
+
+### Selector Matching
+
+Selector matching is implemented in the [selectors] crate.  This crate uses the output of the CSS parser library (the component values and declarations) to perform matching.  It includes optimizations like a Bloom filter for descendant selectors (as seen in other engines like Gecko and WebKit).
+
+Servo’s style::matching module uses this library to take a DOM element and a list of parsed style sheets, and compute the element’s **applicable declarations** (a list of all the property declarations from all the CSS rules that match that element).
+
+[selectors]: https://crates.io/crates/selectors
+
+### Cascade
+
+After selector matching we call [cascade].
+This function takes the applicable declarations for the current node and the computed values for its parent, and generates the computed values for the current node.  It also has access to a `Context` that contains global information like the viewport size.
+
+If the computed value of property *A* depends on the computed value of property *B*,
+then we need to make sure that *A* is computed first.
+So we divide properties into two phases, “early” and “other.”
+The “early” properties are the ones you need first because the other ones depend on them.
+For example, `font-size` is early because it must be computed before `em` values are resolved.
+For each element, we first loop through all the early properties, then all the other properties.
+(In Gecko, there is a thing that resolves the dependencies at compile-time and generates code that handles these dependencies. Servo’s design is more similar to WebKit’s.)
+
+We have some limitations in the style crate where the initial values are represented in the computed values, since they are often used as inherited values. In that case, using the computed value works well.  For example, for the `border-width` properties, the initial value is `medium`, but the [spec][border-width] says that if the `border-style` is `none` or `hidden`, then the width should be 0. So we have an initial value, but we need to change it at the end of the function if it's still there. In that case, we do [fixup] afterward.
+
+[cascade]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties/properties.mako.rs#L1718-L1735
+[fixup]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties/properties.mako.rs#L1921-L1928
+[border-width]: https://www.w3.org/TR/css3-background/#the-border-width
+
+### Incremental Style Calculation
+
+The `IS_DIRTY` flag is set on any DOM node that needs its style to be (re-)calculated, and `HAS_DIRTY_DESCENDANTS` is set on all of its ancestors. Style recalc can check these flags, and skip any nodes that are not dirty, or whole subtrees with no dirty descendants.  These flags can be set explicitly by the script thread calling the `Node::dirty` method, or by the restyle hint system.
+
+**Restyle hints** are an optimization to avoid unnecessary style calculation.  When certain types of [element state] change, like the “mouse hover” flag, instead of dirtying the node immediately, the script thread takes “before” and “after” snapshots of the state and adds them to a list of “modified elements.”  (If the same element is modified again before layout runs, the new modification will be coalesced with the previous one.) When layout runs, it examines each modified element, and computes a "hint" based on what state changed and what selectors the node matches, then uses that hint to decide which nodes to dirty (if any).
+
+[element state]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/element_state.rs
+
+
+
+## Stylo
 
 For stylo, when you define a property using those blocks, one of the parameters is products. The default is both.
 But, you can define it as `product="servo"` or `product="gecko"`. 
@@ -125,7 +211,7 @@ For stylo, there is a different toplevel crate.
 In the servo repository, it is in ports/geckolib. It also has some mako templates for some FFI things in stylo.
 That loads in the default templates and adds on to them.
 
-# Flow tree
+## Flow tree
 
 Style calculation was the first pass over the DOM tree. The result of that is getting the compute values for each DOM node.
 The next pass is flow tree construction. It plays a similar role to the frame tree in gecko.
@@ -170,7 +256,7 @@ Also, style calculation and flow tree construction are performed in parallel. Ea
 
 As you go down the tree, while one is doing style recalc, the others can begin flow construction at the same time.
 
-# Three kinds of passes
+## Three kinds of passes
 
 The first pass is "grouped" with the flow construction. So the first "pass" (for intrinsic widths) somewhat happens during flow (aka frame) construction. WebKit computes intrinsic widths on-demand during reflow. This is different - we compute it up-front. That's because when we actually need it we may have some other flow that needs it. So we can't be racing on computing those sizes against parallelism. That does mean we may do more work computing those sizes, but due to parallelism and the short time for this pass is not an issue. If we needed a certain size early we could always have a goal and get it first.
 
@@ -190,7 +276,7 @@ Display list construction is one file, taking styles and turning them into items
 
 We handle stacking contexts by just putting everything into the display lists as we encounter them. We then fix up the display list per the CSS spec.
 
-# Incremental layout & optimizations
+## Incremental layout & optimizations
 
 We have dirty bits. Don't do work if they're set. For each CSS property, we have a map of what kinds of damage it requires us to create. You can see this in incremental.rs.  The flow constructor will short-circuit if it sees display:none. We have a `servo_under_display_none` property that causes us to short-circuit. There are a bunch color where all you have to do is re-run display list construction. It does not care about old vs. new value right now. Could be smarter. e.g., `border-width` does not matter unless you have a `border-style`. We do have a special case where we need to propagate the info on borders if display is inline.
 
@@ -199,7 +285,7 @@ Not yet. We don't build frames, but we could probably skip styling. We could pro
 
 We also have restyle hints, which tell us if an attribute's change will affect the style to avoid restyle.
 
-# position:fixed and position:absolute and the flow tree
+## position:fixed and position:absolute and the flow tree
 
 They have special flags for `is_absolute_position`. They have a reference to their containing block. Since it can mess up parallelism, there is a special wrapper type that limits the properties you can access. They sit in the tree at their static position. It becomes a real mess when you get to inline absolutely positioned things. Because, the hypothetical box is inline even though the display is absolute. In that case, we have a special inline hypothetical block type to gather the information during layout.
  
@@ -208,7 +294,7 @@ When blocks iterate over their children, they basically ignore them. There are l
 Q: If the containing block does not have a pointer to the absolute, how do you have an absolute thing with bottom:5px and its container is auto. How does it get to the bottom?
 There are absolute descendants in the containing block so that they know about them.
  
-# Anything special about input and textarea?
+## Anything special about input and textarea?
  
 It's now handled in flow construction. It sees them and styles them with CSS. This happens in construct.rs. It generates a box with a text fragment. textarea is similar.
 
