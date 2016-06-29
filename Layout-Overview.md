@@ -50,7 +50,7 @@ Servo’s style system is implemented by the [style crate] and its dependencies.
 [used values]: https://www.w3.org/TR/CSS22/cascade.html#used-value
 [style crate]: https://github.com/servo/servo/tree/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style
 
-### CSS Parsing
+### CSS Parser
 
 The [cssparser] crate parses CSS style sheets into rules, selectors, declarations, values, etc.
 
