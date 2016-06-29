@@ -222,7 +222,7 @@ This traversal happens on the way “back up” from the style calculation trave
 
 **Fragments** are the leaves of the flow tree. A fragment roughly corresponds to a CSS “box” or “fragment,” and has a single rectangular boundary.  A single DOM node may be split into multiple fragments, for example if a text node is broken across two or more lines. (Multiple nodes may also be merged into a one fragment; see Text Scanning, below.)
 
-A fragment knows how to draw (i.e., generate a display list for) its content. There are several fragment types, including text, image, canvas, and “generic” fragments (which correspond to elements like <div> that just draw backgrounds and borders).
+A fragment knows how to draw (i.e., generate a display list for) its content. There are several fragment types, including text, image, canvas, and “generic” fragments (which correspond to elements like `<div>` that just draw backgrounds and borders).
 
 ### Flows
 
