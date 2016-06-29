@@ -32,11 +32,11 @@ or for cases where the overhead of a parallel traversal is not justified.)
 Servo’s styling and layout algorithm is divided into the following traversals,
 which will be described in more detail below:
 
-1. Top-down: Style calculation (selector matching and cascading)
-2. Bottom-up: Flow tree construction + Bubble inline size
-3. Top-down: Assign inline size
-4. Bottom-up: Assign block size
-5. Top-down: Display list construction
+1. Top-down: **Style calculation**
+2. Bottom-up: **Flow tree construction** + **Bubble inline size**
+3. Top-down: **Assign inline size**
+4. Bottom-up: **Assign block size**
+5. Top-down: **Display list construction**
 
 ## Styling
 
@@ -297,7 +297,7 @@ We handle stacking contexts by just putting everything into the display lists as
 
 [display_list_builder]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/layout/display_list_builder.rs
 
-## Layou Optimizations
+## Layout Optimizations
 
 ### Incremental Layout
 
