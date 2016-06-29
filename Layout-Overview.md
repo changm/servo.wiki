@@ -25,7 +25,7 @@ The code that uses this queue is in the [style::parallel] and [layout::parallel]
 which may be useful for testing and comparison,
 or for cases where the overhead of a parallel traversal is not justified.)
 
-One neat property of Servo’s parallel queue is that while one thread is still working its way down some sub-tree, running the pre-order step, another thread may have reached the bottom of another sub-tree and started working its way back up, running the post-order step.  So, for example, flow construction of one part of the document may happen in parallel with style calculation on another part.
+One neat property of Servo’s work queue is that while one thread is still working its way down some sub-tree, running the pre-order step, another thread may have reached the bottom of another sub-tree and started working its way back up, running the post-order step.  So, for example, flow construction of one part of the document may happen in parallel with style calculation on another part.
 
 [util::workqueue]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/util/workqueue.rs
 [style::parallel]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/parallel.rs
