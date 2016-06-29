@@ -4,7 +4,7 @@ This is a high-level overview of Servo’s style and layout algorithm.  This sho
 
 ## Tree Traversals
 
-The styling and layout process starts with the DOM tree, and produces an intermediate representation called the *flow tree* (which we will be described later). Each step of the process walks through the DOM tree or the flow tree, processing each node as it goes.
+The styling and layout process starts with the DOM tree, and produces an intermediate representation called the *flow tree* (which we will describe later). Each step of the process walks through the DOM tree or the flow tree, processing each node as it goes.
 
 Some steps operate **top-down** (or **pre-order**),
 starting at the root of the tree and processing each node before its children.
