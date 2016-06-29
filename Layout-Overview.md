@@ -30,7 +30,7 @@ or for cases where the overhead of a parallel traversal is not justified.)
 [layout::parallel]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/layout/parallel.rs
 
 Servo’s styling and layout algorithm is divided into the following traversals,
-which will be described in more detail below:
+which will be described in detail below:
 
 1. Top-down: **Style calculation**
 2. Bottom-up: **Flow tree construction** + **Bubble inline size**
