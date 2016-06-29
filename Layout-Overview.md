@@ -181,7 +181,7 @@ Selector matching is implemented in the [selectors] crate.  This crate uses the 
 Servo’s [style::matching] module uses this library to take a DOM element and a list of parsed style sheets, and compute the element’s **applicable declarations** (a list of all the property declarations from all the CSS rules that match that element).
 
 [selectors]: https://crates.io/crates/selectors
-[style::parallel]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/matching.rs
+[style::matching]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/matching.rs
 
 ### Cascade
 
