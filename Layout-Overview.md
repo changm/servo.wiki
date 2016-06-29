@@ -211,9 +211,11 @@ The `IS_DIRTY` flag is set on any DOM node that needs its style to be (re-)calcu
 
 [element state]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/element_state.rs
 
-## Flow Tree Construction
+## Flow Construction
 
 The [layout::construct] module performs a bottom-up parallel traversal of the styled DOM tree, and produces a **flow tree**. The flow tree includes *flows* and *fragments*.
+
+(Servo’s flow tree plays a similar role to Gecko’s *frame tree* or WebKit’s *render tree*.)
 
 This traversal happens on the way “back up” from the style calculation traversal.
 
