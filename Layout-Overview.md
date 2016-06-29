@@ -196,11 +196,12 @@ For example, `font-size` is early because it must be computed before `em` values
 For each element, we first loop through all the early properties, then all the other properties.
 (In Gecko, there is a thing that resolves the dependencies at compile-time and generates code that handles these dependencies. Servo’s design is more similar to WebKit’s.)
 
-We have some limitations in the style crate where the initial values are represented in the computed values, since they are often used as inherited values. In that case, using the computed value works well.  For example, for the `border-width` properties, the initial value is `medium`, but the [spec][border-width] says that if the `border-style` is `none` or `hidden`, then the width should be 0. So we have an initial value, but we need to change it at the end of the function if it’s still there. In that case, we do [fixup] afterward.
+Each CSS property has two associated Rust types: one for the specified value (after parsing) and one for the computed value (after the cascade for a given element). Initial values (the "defaults") are represented with computed value types to make [inheritance] consistent. But in some cases the computed value calculation can affect initial values. For example, the initial value of [`border-left-width`][border-width] is `medium` (which computes to 3px) but its computed value is set to zero if `border-left-style` is `none` (the initial value) or `hidden`. To deal with cases like this, we have a [fixup] step at the end of the `cascade()` function.
 
 [cascade]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties/properties.mako.rs#L1718-L1735
+[inheritance]: https://drafts.csswg.org/css-cascade/#inheriting
 [fixup]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties/properties.mako.rs#L1921-L1928
-[border-width]: https://www.w3.org/TR/css3-background/#the-border-width
+[border-width]: https://drafts.csswg.org/css-backgrounds/#the-border-width
 
 ### Incremental Style Calculation
 
