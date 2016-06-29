@@ -195,7 +195,7 @@ For example, `font-size` is early because it must be computed before `em` values
 For each element, we first loop through all the early properties, then all the other properties.
 (In Gecko, there is a thing that resolves the dependencies at compile-time and generates code that handles these dependencies. Servo’s design is more similar to WebKit’s.)
 
-We have some limitations in the style crate where the initial values are represented in the computed values, since they are often used as inherited values. In that case, using the computed value works well.  For example, for the `border-width` properties, the initial value is `medium`, but the [spec][border-width] says that if the `border-style` is `none` or `hidden`, then the width should be 0. So we have an initial value, but we need to change it at the end of the function if it's still there. In that case, we do [fixup] afterward.
+We have some limitations in the style crate where the initial values are represented in the computed values, since they are often used as inherited values. In that case, using the computed value works well.  For example, for the `border-width` properties, the initial value is `medium`, but the [spec][border-width] says that if the `border-style` is `none` or `hidden`, then the width should be 0. So we have an initial value, but we need to change it at the end of the function if it’s still there. In that case, we do [fixup] afterward.
 
 [cascade]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties/properties.mako.rs#L1718-L1735
 [fixup]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties/properties.mako.rs#L1921-L1928
@@ -231,9 +231,17 @@ Elements with `display: block` generate **block-like flows**. Tables, table rows
 
 An **inline flow** does not contain any child flows. Instead it contains a flat list of fragments. The later layout traversals will arrange these fragments into lines, breaking and merging them as necessary. (This is different from Gecko, which keeps inline content in the frame tree and uses [continuations] to split frames across lines.) Each inline fragment has pointers to any inline DOM element(s) it is nested in, so that it can draw the borders and padding for each of those elements.
 
-(TODO: Discuss ConstructionResults, handling of ib-splits and absolutely positioned content?)
+(TODO: Discuss ConstructionResults, {ib}-splits?)
 
 [continuations]: https://wiki.mozilla.org/Gecko:Continuation_Model
+
+### Positioned blocks
+
+An element with `position: absolute` and `position: fixed` has the `is_absolute_position` flag set, and a pointer to its containing block. Since accessing the containing block during parallel layout could cause race conditions, there is a special wrapper type that limits the properties you can access. They sit in the tree at their static position.
+
+It becomes a real mess when you get to absolutely positioned inline flows. Because, the hypothetical box is inline even though the display is absolute. In that case, we have a special “inline hypothetical block” type to gather the information during layout.
+
+When blocks iterate over their children, they basically ignore absolute-/fixed-position children. There are likely still some bugs around InlineAbsoluteHypothethical.
 
 ### Text Scanning
 
@@ -247,45 +255,64 @@ TextRunScanner also does a bunch of other work, including: find and record line 
 
 [TextRunScanner]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/layout/text.rs#L54
 
-## Three kinds of passes
+## Layout Traversals
 
-The first pass is "grouped" with the flow construction. So the first "pass" (for intrinsic widths) somewhat happens during flow (aka frame) construction. WebKit computes intrinsic widths on-demand during reflow. This is different - we compute it up-front. That's because when we actually need it we may have some other flow that needs it. So we can't be racing on computing those sizes against parallelism. That does mean we may do more work computing those sizes, but due to parallelism and the short time for this pass is not an issue. If we needed a certain size early we could always have a goal and get it first.
+After flows and fragments are constructed, the layout crate performs the following traversals of the flow tree.
 
-This computes intrinsic widths - needed for floats, tables, etc. This is unspecified. There's a doc on dbaron.org that makes an attempt to do it. Our code basically follows his documents and posts to the mailing lists. There is a css-sizing module that is beginning to attempt to define this. However, the documents on dbaron.org are web compatible, where the spec is not yet.
+(Terminology note: The *inline direction* is the direction that words flow within a line of text, while the *block direction* is the direction in which paragraphs are laid out on the page.  For horizontal scripts like Latin, the inline direction is horizontal and the block direction is vertical.  For vertical scripts it is the opposite. See the [CSS Wrting Modes spec][text-flow] for details.)
 
-The next pass is assigning inline/block-size. Separate top-down size (aka. width). boxes widths depend on parent width, so top-down. It appears to be mostly correct except for some of the speculation code. It generally determines how much width you have available.
+[text-flow]: https://drafts.csswg.org/css-writing-modes/#text-flow
 
-Finally, block-size (height) is back up the tree. In CSS, usually flows heights depend on children's heights, so bottom-up. This is where line breaking occurs. It accounts for the majority of layout time, but style time still dominates this (and layout in general). We also do floats here. In general, we can't compute blocks sizes of paragraphs that come later. If you have paragraphs and their text wraps around floats, then paragraphs that come later cannot be laid out until earlier. You don't know whether a float will stick out into a subsequent paragraph, which would reduce the space for that paragraph. To handle that, we sequentialize parts of the tree. 
-During bubble-widths, we compute whether text in paragraphs might flow around floats (flag is `contents_might_wrap_around_floats` (both left and right) and whether the floats could hang out of it). For those floats, you can't do block-size for those in parallel. So we defer block size until you get to the parent node, which is responsible for laying out its children sequentially.
-The thing that saves us is that most floats are cleared, as we can reset the flag at that point and still get parallelism.
-Also, many pages that use floats put the complicated stuff inside of floats. That can be done in parallel. The limitation is only that stuff around floats cannot be laid out in parallel. We also have special things for when floats flow into a margin that enables parallelism.
-Most Servo bugs are in this area - interactions between block sizes, line breaking, floats, margin collapse, etc.
+### Bubble inline size (bottom-up) ###
 
-After layout is completed, we create the display list. We compute the final (page) position for everything and produce the display lists. This is a low-level list of the CSS items. It's constructs a tree of stacking contexts (sequentially because it's so fast). It's currently constructed for the whole page, but we're looking into reducing that to the display port.
-The display port is 16 times the size of the viewport and outside of that we do not construct items. Basically, it helps for pages like the HTML spec. It's constructed so that you don't have to go back to layout when you scroll.
-Display list construction is one file, taking styles and turning them into items. There are only about 6 display items.
+This computes the minimum and preferred intrinsic inline size (width, for horizonal scripts) of each element, as used in CSS 2.1 by floats, tables, and inline-block elements.  This is a parallel, bottom-up traversal, and we do some other things here as well such as set up flags for use when positioning floats in later traversals.
+
+WebKit computes intrinsic widths on-demand during reflow. This is different — we compute it up-front. That’s because when we actually need it we may have some other flow that needs it. So we can’t be racing on computing those sizes against parallelism. That does mean we may do more work computing those sizes, but due to parallelism and the short time for this pass is not an issue. If we needed a certain size early we could always have a goal and get it first.
+
+This traversal is combined with the flow construction traversal, to avoid traversing the DOM a second time.
+
+### Assign inline size (top-down) ###
+
+This parallel traversal is responsible for determining the [used inline size] (width) of every element in the flow tree. Since the inline size of a flow generally depends on its parent’s width, this operation is top-down.
+
+[used inline size]: https://www.w3.org/TR/CSS22/visudet.html#Computing_widths_and_margins
+
+### Assign block size (bottom-up) ###
+
+Finally, block-size (height) is back up the tree, since a flow’s height generally depends on its children’s heights.
+
+This is where line breaking occurs. It accounts for the majority of layout time (though style calculation still dominates layout in general).
+
+We also handle floats here. If you have paragraphs and their text wraps around floats, then paragraphs that come later cannot be laid out until all earlier paragraphs are finished. You don’t know whether a float will stick out into a subsequent paragraph, which would reduce the space for that paragraph. To handle that, we sequentialize parts of the tree. During `bubble_inline_sizes`, we mark flows whose text might wrap around floats. For those flows, you can’t do block-size for those in parallel.  So we defer block size until we get to the parent node, which then lays out these children sequentially.
+
+The thing that saves us is that most floats are cleared, as we can reset at that point and still get parallelism on any content after the clearing element. Also, many pages that use floats put the complicated stuff *inside* the floats. The content inside the float can still be done in parallel. The limitation is only that stuff *around* floats cannot be laid out in parallel. We also have special things for when floats flow into a margin that re-enables parallelism. Most Servo layout bugs are in this area: interactions between block sizes, line breaking, floats, and margin collapsing.
+
+### Construct display list (top-down) ###
+
+After layout is completed, we use a sequential top-down traversal to compute the final position (or “page position”) for everything, and produce the display lists. These are low-level lists of the CSS items. It constructs a tree of stacking contexts.  The traversal is sequential because it’s so fast there’s no reason to paralellize it.
+
+Servo currently builds a display list for the whole page, but we’re looking into reducing that to the “display port.” The display port is 16 times the size of the viewport and outside of that we wouldn’t construct items. Basically, it helps for pages like the HTML spec. It’s larger than the viewport so that you don’t have to go back to layout immediately when you scroll. Display list construction is [one file][display_list_builder], taking styles and turning them into items. There are only about 6 display items.
 
 We handle stacking contexts by just putting everything into the display lists as we encounter them. We then fix up the display list per the CSS spec.
 
-## Incremental layout & optimizations
+[display_list_builder]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/layout/display_list_builder.rs
 
-We have dirty bits. Don't do work if they're set. For each CSS property, we have a map of what kinds of damage it requires us to create. You can see this in incremental.rs.  The flow constructor will short-circuit if it sees display:none. We have a `servo_under_display_none` property that causes us to short-circuit. There are a bunch color where all you have to do is re-run display list construction. It does not care about old vs. new value right now. Could be smarter. e.g., `border-width` does not matter unless you have a `border-style`. We do have a special case where we need to propagate the info on borders if display is inline.
+## Layou Optimizations
 
-Q: do we short-circuit display:none in styles?
-Not yet. We don't build frames, but we could probably skip styling. We could probably do it at the traversal level, but then we'd still have to handle the case where script queries it.
+### Incremental Layout
 
-We also have restyle hints, which tell us if an attribute's change will affect the style to avoid restyle.
+Flows and fragments have “damage” flags.
+The layout passes skip nodes that don’t have the corresponding damage bit set.
+For each CSS property, we have a map of what kinds of damage it causes if its value changes.
+For example, if `color` changes, we only need to re-run display list construction.
+You can see this in [restyle_damage.rs].
 
-## position:fixed and position:absolute and the flow tree
+Right now Servo only looks at which properties changed, not at their values (or the values of other properties).  It could be easily be made smarter. (For example, changes to `border-width` don’t matter if `border-style` is `none`.)
 
-They have special flags for `is_absolute_position`. They have a reference to their containing block. Since it can mess up parallelism, there is a special wrapper type that limits the properties you can access. They sit in the tree at their static position. It becomes a real mess when you get to inline absolutely positioned things. Because, the hypothetical box is inline even though the display is absolute. In that case, we have a special inline hypothetical block type to gather the information during layout.
- 
-When blocks iterate over their children, they basically ignore them. There are likely still some bugs around InlineAbsoluteHypothethical.
- 
-Q: If the containing block does not have a pointer to the absolute, how do you have an absolute thing with bottom:5px and its container is auto. How does it get to the bottom?
-There are absolute descendants in the containing block so that they know about them.
- 
-## Anything special about input and textarea?
- 
-It's now handled in flow construction. It sees them and styles them with CSS. This happens in construct.rs. It generates a box with a text fragment. textarea is similar.
+[restyle_damage.rs]: https://github.com/servo/servo/blob/5c03dd8eb15290c7e47e8a15172051c751a1109c/components/script_layout_interface/restyle_damage.rs
 
+### display: none
+
+The flow constructor will skip all nodes under an ancestor with `display: none`. We have an internal CSS property `-servo-under-display-none` that is used to implement this.
+
+This could be changed to short-circuit even sooner, during style calculation. We could probably do it at the traversal level, but then we'd have to add lazy style calculation for the case where script queries the style.
