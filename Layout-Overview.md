@@ -69,6 +69,7 @@ because we want to do things like loop over all properties at compile time.
 Rust macros aren’t powerful enough,
 and Rust compiler plugins weren’t available when this code was written.
 So instead there is a Python script that uses [Mako] templates to generate Rust code.
+(Using code generation also works better with stable Rust, compared to compiler plugins.)
 
 [style::properties]: https://github.com/servo/servo/tree/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties
 [Mako]: http://www.makotemplates.org/
