@@ -121,7 +121,7 @@ If the function returns an `Err`, then `input.try(...)` will fail
 and reset the parser to its state before the call.
 `try` can restore the position even if many items were parsed before the failure.
 
-If you are adding a new property, you will write a new block of code in a Mako file.
+To add a new property, add a new block of code to the appropriate Mako file
 and write parsing code based on the corresponding spec.
 For example, the `background-image` property supports values of type [`<bg-image>`][bg-image]
 which is either `none` or an `<image>`.
