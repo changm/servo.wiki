@@ -230,7 +230,9 @@ A fragment knows how to draw (i.e., generate a display list for) its content. Th
 
 Elements with `display: block` generate **block-like flows**. Tables, table rows, table cells, flex-box, and inline-box elements also generate block-like flows. A block-like flow has a single fragment that draws its borders and background, and zero or more child flows.
 
-An **inline flow** does not contain any child flows. Instead it contains a flat list of fragments. The later layout traversals will arrange these fragments into lines, breaking and merging them as necessary. (This is different from Gecko, which keeps inline content in the frame tree and uses [continuations] to split frames across lines.) Each inline fragment has pointers to any inline DOM element(s) it is nested in, so that it can draw the borders and padding for each of those elements.
+An **inline flow** does not contain any child flows. Instead it contains a list of fragments. The later layout traversals will arrange these fragments into lines, breaking and merging them as necessary. (This is different from Gecko, which keeps inline content in the frame tree and uses [continuations] to split frames across lines.)
+
+Because the fragments are a flat list rather than a tree, we need an alternate way to handle layout of nested elements.  Each inline fragment has an array of pointers to any inline DOM element(s) it is nested in, so that it can draw the borders and padding for each of those elements. These pointers are stored in the `Fragment::inline_context` field.
 
 (TODO: Discuss ConstructionResults, {ib}-splits?)
 
