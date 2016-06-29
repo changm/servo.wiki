@@ -42,7 +42,7 @@ which will be described in more detail below:
 
 Style calculation takes a DOM tree and its associated CSS styles, and determines the [computed values] for each node in the tree.  CSS is (intentionally) specified such that this can be done in a single top-down traversal of the DOM tree.
 
-In contrast, computing the [used values] requires the full set of layout passes. This is a key difference between what we call “styling” and what we call “layout”: Computed values stay within the style system; used values need the layout system. (The poorly-named DOM `Window.getComputedStyle()` method sometimes returns used values and sometimes computed values, but that is unrelated to the terminology used here.)
+(In contrast, computing the [used values] requires the full set of layout passes. This is a key difference between what we call “styling” and what we call “layout”: Computed values stay within the style system; used values need the layout system. The poorly-named DOM `Window.getComputedStyle()` method sometimes returns used values and sometimes computed values, but that is unrelated to the terminology used here.)
 
 Servo’s style system is implemented by the [style crate] and its dependencies.
 
@@ -70,12 +70,8 @@ Rust macros aren’t powerful enough,
 and Rust compiler plugins weren’t available when this code was written.
 So instead there is a Python script that uses [Mako] templates to generate Rust code.
 
-These templates are used by both Servo and Gecko (via the [[Stylo]] project).
-The `product` variable is set at compile time to either `"servo"` or `"gecko"`,
-depending on the build target.
-You can check this variable if you need to generate different code for Gecko than Servo.
-
 [style::properties]: https://github.com/servo/servo/tree/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties
+[Mako]: http://www.makotemplates.org/
 
 #### Module and Type Definitions ###
 
@@ -129,7 +125,7 @@ and write parsing code based on the corresponding spec.
 For example, the `background-image` property supports values of type [`<bg-image>`][bg-image]
 which is either `none` or an `<image>`.
 So [background_image::parse] calls `try`, giving it a closure that tries to parse `"none"`.
-If that fails, then the parser is reset and it can try to parse an Image instead.
+If that fails, then the parser is reset and it tries to parse an `<image>` instead.
 
 The `background-image` parse function uses `expect_ident_matching`.
 You can always just call `next` and check the value using a `match` expression,
@@ -149,8 +145,6 @@ blocks, e.g., that normal property declarations do not have extra gunk at the en
 This is done by the function `parse_entirely`,
 which is called by the code that parses blocks of property declarations.
 
-
-[Mako]: http://www.makotemplates.org/
 [Parser]: http://servo.github.io/rust-cssparser/cssparser/struct.Parser.html
 [Token]: http://doc.servo.org/cssparser/enum.Token.html
 [Image::parse]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/values.rs#L1247-L1261
@@ -158,13 +152,35 @@ which is called by the code that parses blocks of property declarations.
 [bg-image]: https://drafts.csswg.org/css-backgrounds-3/#bg-image
 [background_image::parse]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/properties/longhand/background.mako.rs#L53-L59
 
+#### Stylo
+
+The same Mako templates are used by both Servo and Gecko (via the [[Stylo]] project).
+The global `product` variable is set at compile time to either `"servo"` or `"gecko"`,
+depending on the build target.
+
+By default, a property block is used for both Servo and Gecko builds.
+You can pass `products="servo"` or `products="gecko"` to the `helpers:longhand` tag to define a property for just one engine.
+
+There are properties that are used by both Servo and Gecko, but with different sets of values.
+That is where in the definition there is python code that does `if product == "gecko"`.
+
+There are also arguments like `gecko_ffi_name`, which are needed when the gecko style structs have a different field name than the Servo ones.
+
+The [geckolib] crate contains the code for the Stylo library.
+This crate has some Mako templates of its own.
+These import the Mako and Python modules from the `style` crate
+and generate additional Stylo-specific FFI code.
+
+[geckolib]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/ports/geckolib
+
 ### Selector Matching
 
 Selector matching is implemented in the [selectors] crate.  This crate uses the output of the CSS parser library (the component values and declarations) to perform matching.  It includes optimizations like a Bloom filter for descendant selectors (as seen in other engines like Gecko and WebKit).
 
-Servo’s style::matching module uses this library to take a DOM element and a list of parsed style sheets, and compute the element’s **applicable declarations** (a list of all the property declarations from all the CSS rules that match that element).
+Servo’s [style::matching] module uses this library to take a DOM element and a list of parsed style sheets, and compute the element’s **applicable declarations** (a list of all the property declarations from all the CSS rules that match that element).
 
 [selectors]: https://crates.io/crates/selectors
+[style::parallel]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/matching.rs
 
 ### Cascade
 
@@ -193,68 +209,43 @@ The `IS_DIRTY` flag is set on any DOM node that needs its style to be (re-)calcu
 
 [element state]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/style/element_state.rs
 
+## Flow Tree Construction
 
+The [layout::construct] module performs a bottom-up parallel traversal of the styled DOM tree, and produces a **flow tree**. The flow tree includes *flows* and *fragments*.
 
-## Stylo
+This traversal happens on the way “back up” from the style calculation traversal.
 
-For stylo, when you define a property using those blocks, one of the parameters is products. The default is both.
-But, you can define it as `product="servo"` or `product="gecko"`. 
-That's all that's needed to define properties for just one or the other engine.
-There are some cases where the property is in both with different sets of values.
-That is where in the definition there is python code that does `if product == "gecko"`.
-Finally, there is a `gecko_ffi_name`, which calls out where the gecko style structs have a different member name than the Servo ones.
-There's also some code that will capitalize things, add `m`s, and add underscores, and that typically works.
-But when the property is `float`, we would generate `mFloat` but it should be called `mFloats` in Gecko.
-In that case, name of the rust identifier in Servo is generated from the CSS name and does not match the Gecko internal name.
+[layout::construct]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/layout/construct.rs
 
-For stylo, there is a different toplevel crate.
-In the servo repository, it is in ports/geckolib. It also has some mako templates for some FFI things in stylo.
-That loads in the default templates and adds on to them.
+### Fragments
 
-## Flow tree
+**Fragments** are the leaves of the flow tree. A fragment roughly corresponds to a CSS “box” or “fragment,” and has a single rectangular boundary.  A single DOM node may be split into multiple fragments, for example if a text node is broken across two or more lines. (Multiple nodes may also be merged into a one fragment; see Text Scanning, below.)
 
-Style calculation was the first pass over the DOM tree. The result of that is getting the compute values for each DOM node.
-The next pass is flow tree construction. It plays a similar role to the frame tree in gecko.
-It's bottom-up. We do a top-down traversal to assign styles
-Then bottom-up to build the flow tree.
-Similar to the frame tree, but different. Two types of objects. Flows are the interior nodes, and fragments are the other.
-Fragments are a rectangular piece of content, roughly corresponding to what the CSS spec calls boxes or fragments.
-It does not necessarily match a DOM node or a DOM element. Those might be a sentence of text, but after line-breaking it becomes multiple fragments, one for each line.
-Fragments are what the display list builder will make at the end of layout.
-So we have text, image, canvas, and generic (Borders) fragments.
-Fragments live inside of flows. A flow, to a CSS person, corresponds to a formatting context (roughly). So we have block flows and inline flows. A block flow has one fragment that draws a single box with its own fragment that draws its borders and backgrounds and then child flows for content. e.g., a div.
-An inline flow has more options. It has no child flows - only fragments. Those are the inline content of the flow that is going to be laid out in the lines in the flow.
-Fragments are in a flat list, which is a big difference between Servo and GEcko.
-{{ ask mbrubeck for ascii image }}
-The Gecko frame tree from a a box with text is split into a bunch of frames. The frames for the splits are parented under the breaks for each line.
-In Servo, all of the text fragments for the leaves will be underneath the inline flow. There are no internal nodes.
-So, if you have a span with other spans, we don't generate fragments for those - just the leaves. The span might have styles applied to it that are important for the children, so instead each of the children will have a stack of style, called its `inline-context`.
-These are necessary for drawing the child. 
+A fragment knows how to draw (i.e., generate a display list for) its content. There are several fragment types, including text, image, canvas, and “generic” fragments (which correspond to elements like <div> that just draw backgrounds and borders).
 
-The downside is that you have to maintain inline contexts when splitting nodes. In theory, this could use more memory than the tree.
-In practice, it's faster to maintain than splitting the tree. The contexts are in a flat list, which really helps cache.
-So, if you have six nested spans, you have a stack six deep. But, they're shared with `Arc` pointed at the reference counted style objects. So there are not copies of the styles.
-In complicated cases with a span with a background image behind the three nested spans, we know at each context what the rectangle is, so if there are nested spans the background image will be drawn once, not thrice. This is also how border drawing works.
-Border drawing is not fully correct yet for inline fragments. It is more complicated, too, but in Gecko this is where continuation frames come up, which are also complicated.
+### Flows
 
-There's a lot of code in flow construction.
-During flow construction, starting at the bottom, you hit a text node that is an unscanned text fragment.
-As you get up through the group of text nodes and are about to insert them into an inline flow as you go up the tree, you do text scanning.
-It's based on gecko's text scanning code, so should be familiar.
-This text scanner takes a list of consecutive unscanned text fragments and considers them a contiguous sequence and breaks them into text runs.
-These runs are text you could render at once. It all has the same font, unicode script, etc. that text shaping depends on.
-Then, we replace the unscanned text fragments in the flow with scanned text fragments. Scanned text fragments, instead of a string, are a slice of a text run. Have a reference counted pointer to the text run. So if we split it, they just have byte ranges, start, and end positions. We use this for line-breakign and BIDI text layout. If we need to break it, we take one scanned text fragment and split it into two. If the width of the line changes, we merge them back into one and re-run the splitting algorithm.
-That is also where we do our checks for whitespace collapse, transformations to uppercase, etc.
+**Flows** come in two major-types: *block-like flows* and *inline flows*. A flow roughly corresponds to a CSS “formatting context.”
 
-Q: When do we get glyphs?
-Also happens during scanning. Text shaping happens at this time.
+Elements with `display: block` generate **block-like flows**. Tables, table rows, table cells, flex-box, and inline-box elements also generate block-like flows. A block-like flow has a single fragment that draws its borders and background, and zero or more child flows.
 
-Q: Caching upper casing?
-No. We do cache shaping. Caching upper casing would probably be a perf hit.
+An **inline flow** does not contain any child flows. Instead it contains a flat list of fragments. The later layout traversals will arrange these fragments into lines, breaking and merging them as necessary. (This is different from Gecko, which keeps inline content in the frame tree and uses [continuations] to split frames across lines.) Each inline fragment has pointers to any inline DOM element(s) it is nested in, so that it can draw the borders and padding for each of those elements.
 
-Also, style calculation and flow tree construction are performed in parallel. Each of those steps create a flow construction result. There is no nsCSSFrameConstructor. There is a uniform thing where for every DOM node you create a flow construction result (ib-splits are complicated). At the parent node, it joins all of its children. This is what enables parallelism since you can do children in parallel. This is something that stylo will not have b/c the flow construction builds servo construction objects.
+(TODO: Discuss ConstructionResults, handling of ib-splits and absolutely positioned content?)
 
-As you go down the tree, while one is doing style recalc, the others can begin flow construction at the same time.
+[continuations]: https://wiki.mozilla.org/Gecko:Continuation_Model
+
+### Text Scanning
+
+During flow construction, each text node initially generates an **unscanned text fragment**. This fragment just contains the raw text content of the node. When a sequence of unscanned text fragments are ready to be added to an inline flow, they are first converted into *scanned text fragments* by [TextRunScanner].
+
+The text scanner turns a sequence of unscanned text fragments and generates a sequence of text runs. A text run is a contiguous string of characters that will all be rendered with the same shaping options (font, script, direction, color...). Several fragments might be combined into one text run if their styles are the same, or a single fragment might be split into multiple text runs if it has substrings with different Unicode scripts or directions.
+
+Each text run then generates one or more scanned text fragments. The scanned fragments replace the unscanned fragments in the parent flow. Later, changes to line breaking or text selection might cause these scanned fragments to be split further, or merged with adjacent fragments. Each scanned text fragment has a reference-counted pointer to its text run, and a range of byte offsets within that text run.
+
+TextRunScanner also does a bunch of other work, including: find and record line breaking opportunities, collapse whitespace, and apply `text-transform` styles, and shape the text (use HarfBuzz to map characters to glyphs).
+
+[TextRunScanner]: https://github.com/servo/servo/blob/a3f43076b6b30491dcb4d9b8cc1ae32261a82f99/components/layout/text.rs#L54
 
 ## Three kinds of passes
 
