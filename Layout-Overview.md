@@ -188,7 +188,7 @@ Servo’s [style::matching] module uses this library to take a DOM element and a
 After selector matching we call [cascade].
 This function takes the applicable declarations for the current node and the computed values for its parent, and generates the computed values for the current node.  It also has access to a `Context` that contains global information like the viewport size.
 
-If the computed value of property *A* depends on the computed value of property *B*,
+If the computed value of property *B* depends on the computed value of property *A*,
 then we need to make sure that *A* is computed first.
 So we divide properties into two phases, “early” and “other.”
 The “early” properties are the ones you need first because the other ones depend on them.
