@@ -190,8 +190,8 @@ This function takes the applicable declarations for the current node and the com
 
 If the computed value of property *B* depends on the computed value of property *A*,
 then we need to make sure that *A* is computed first.
-So we divide properties into two phases, “early” and “other.”
-The “early” properties are the ones you need first because the other ones depend on them.
+So we divide properties into two phases, *early* and *other*.
+The “early” properties are the ones you need first because other ones may depend on them.
 For example, `font-size` is early because it must be computed before `em` values are resolved.
 For each element, we first loop through all the early properties, then all the other properties.
 (In Gecko, there is a thing that resolves the dependencies at compile-time and generates code that handles these dependencies. Servo’s design is more similar to WebKit’s.)
