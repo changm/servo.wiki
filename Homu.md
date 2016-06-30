@@ -1,5 +1,9 @@
 We use a bot powered by [Homu](http://homu.io/) to help automate testing and landing of [[pull requests|GitHub-workflow]] in our GitHub repositories.  The bot's username is @bors-servo.  (["bors"](http://graydon2.dreamwidth.org/1597.html) was the name the software that used to power this bot, before Homu.)
 
+## Logs
+
+Homu logs to ``/var/log/upstart/homu.log``
+
 ## Documentation
 
 [homu.io](http://homu.io/) has a description of how Homu works, and the basic commands.
