@@ -23,7 +23,7 @@
 
 6. Synchronize Homu. The new repo should appear at http://build.servo.org/homu/ now. Click it and then hit synchronize. It will trigger homu to grab data for existing PRs (otherwise it will only see new ones).
 
-7. Test by letting Homu integrate the PR for step 3. If it can successfully land the PR with the `.travis.yml` changes to enable Homu, you know it's all working.
+7. Test by letting Homu integrate the PR for step 3. If it can successfully land the PR with the `.travis.yml` changes to enable Homu, you know it's all working. If necessary, check Homu's logs at `/var/log/upstart/homu.log`
 
 ## Moving a repo from buildbot to travis
 
