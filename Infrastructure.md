@@ -10,7 +10,7 @@ Servo's DNS and SSL are managed through CloudFlare. Credentials for logging into
 
 We use S3 to host nightlies and the downloads page. The `servo-builds` bucket can be accessed directly at `http://servo-builds.s3-website-us-west-2.amazonaws.com/`. Due to [redirection silliness](https://docs.aws.amazon.com/AmazonS3/latest/dev/website-hosting-custom-domain-walkthrough.html), the buckets `download.servo.org` and `dl.servo.org` exist. Their sole purpose is to redirect traffic to the `servo-builds` bucket in the way that AWS demands; nobody can nor should upload any files to them ever. 
 
-The "Servo Developer Preview Downloads" page on S3 is raw HTML, CSS, and bootstrap yanked from the servo.org main page in June 2016. Edit it by downloading the HTML, making changes, and re-uploading to the `servo-builds` S3 bucket (sorry!)
+The "Servo Developer Preview Downloads" page on S3 is raw HTML, CSS, and bootstrap yanked from the servo.org main page in June 2016. Edit it by downloading the HTML, making changes, and re-uploading to the `servo-builds` S3 bucket (sorry!). The files are available in this repo: https://github.com/servo/download.servo.org.
 
 # Other Links
 
