@@ -48,7 +48,7 @@ export PATH="$PATH:/path/to/toolchain/bin"
 
 # Replace "--release" with "--dev" to create an unoptimized debug build.
 ./mach build --release --android
-./mach package --release
+./mach package --release --android
 ```
 
 ## Installing and running on-device
