@@ -12,6 +12,18 @@ We use S3 to host nightlies and the downloads page. The `servo-builds` bucket ca
 
 The "Servo Developer Preview Downloads" page on S3 is raw HTML, CSS, and bootstrap yanked from the servo.org main page in June 2016. Edit it by downloading the HTML, making changes, and re-uploading to the `servo-builds` S3 bucket (sorry!). The files are available in this repo: https://github.com/servo/download.servo.org.
 
+# CloudFront
+
+The best way to serve files hosted in S3 over HTTPS and from a custom domain is to use CloudFront, which is a content distribution network much like CloudFlare but specialized for and provided by AWS. 
+
+* DNS, managed through the CloudFlare UI, points `dl.servo.org` and `download.servo.org` at the CloudFront distribution's address (`d10nsvo3b5tzwm.cloudfront.net`)
+* CloudFront redirects all HTTP requests to HTTPS (configured [here](https://console.aws.amazon.com/cloudfront/home?region=us-west-2#distribution-settings:E146MJP5GJ9PPL), login obviously required) and tries to serve users a cached copy of the file they requested when possible
+  * Default TTL is currently set to 30 minutes, so it's not caching very hard -- this is configurable by editing each "behavior" under the "behaviors" tab in the cloudfront distribution's settings in the AWS console GUI
+  * The distribution is currently only set to use US and Europe edge locations, since they're a [bit cheaper](https://aws.amazon.com/cloudfront/pricing/)
+  * CloudFront uses the SSL cert that we give it (created with letsencrypt and using DNS to prove we control the domains) to encrypt traffic between users and CDN endpoints
+  * If users complain about slow downloads, we can enable more endpoints near them
+
+
 # Other Links
 
 General information about the project's infrastructure goes in this wiki and should be linked from this list:
