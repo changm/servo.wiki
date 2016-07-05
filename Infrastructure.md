@@ -12,6 +12,8 @@ We use S3 to host nightlies and the downloads page. The `servo-builds` bucket ca
 
 The "Servo Developer Preview Downloads" page on S3 is raw HTML, CSS, and bootstrap yanked from the servo.org main page in June 2016. Edit it by downloading the HTML, making changes, and re-uploading to the `servo-builds` S3 bucket (sorry!). The files are available in this repo: https://github.com/servo/download.servo.org.
 
+If it's super urgent or you're impatient, you can then create a CloudFront invalidation to remove cached copies of the old version of the page. Or you can just wait half an hour; see below.
+
 # CloudFront
 
 The best way to serve files hosted in S3 over HTTPS and from a custom domain is to use CloudFront, which is a content distribution network much like CloudFlare but specialized for and provided by AWS. 
