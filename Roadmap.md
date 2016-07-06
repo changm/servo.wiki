@@ -23,10 +23,8 @@ Our long-term plan is to:
  1. Incrementally replace components in Gecko with ones written in Rust and shared with Servo. 
  2. Determine product opportunities for a standalone Servo browser or embeddable library (e.g., for Android).
 
-## Q2 2016
+## Q3 2016
  - Planning in progress :-)
-
-See [the internal Q2 Google doc](https://docs.google.com/a/mozilla.com/document/d/1JMOtVkRtb-s7auoQdnX810HGglkMK054LTXOo0_rdrU/edit?usp=sharing) or [the readonly version](https://docs.google.com/a/mozilla.com/document/d/1JMOtVkRtb-s7auoQdnX810HGglkMK054LTXOo0_rdrU/pub) for more details.
 
 ## Internally committed 2016 goals
 
