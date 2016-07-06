@@ -77,6 +77,10 @@ Force-stop:
 ```
 adb shell am force-stop com.mozilla.servo/com.mozilla.servo.MainActivity
 ```
+If the above doesn't work, try this:
+```
+adb shell am force-stop com.mozilla.servo
+```
 
 Uninstall:
 ```
