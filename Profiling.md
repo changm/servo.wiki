@@ -65,7 +65,9 @@ Add the `--profiler-trace-path=/timeline/output/path.html` flag to output the pr
 
 ### Hacking
 
-Code is in the `components/profile/` directory.
+The JS, CSS, and HTML for the timeline comes from [fitzgen/servo-trace-dump](https://github.com/fitzgen/servo-trace-dump/) and there is a script in that repo for updating servo's copy.
+
+All other code is in the `components/profile/` directory.
 
 ## Using OSX Instruments
 
