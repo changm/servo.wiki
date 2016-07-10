@@ -81,7 +81,7 @@
 
 # sandboxing C code
 
-- ekr: Looking at using the nacl compiler & the x86 sandbox (not the process sandbox) w/ C bindings. Funding a group at UCSD doing work to build more than one component + how hard it is to rewrite the C interfaces. Targets are for Gecko and Servo code.
+- ekr: Thinking about using the nacl compiler & the x86 sandbox (not the process sandbox) w/ C bindings. 
 - ekr: Attractive for Gecko for the users; Servo b/c we already have bindings in place.
 - jack: Interesting for NSS?
 - ekr: All the SFI can help prevent violations to Firefox, and limit the issues to leaking info from the crypto module.
