@@ -24,7 +24,24 @@ Our long-term plan is to:
  2. Determine product opportunities for a standalone Servo browser or embeddable library (e.g., for Android).
 
 ## Q3 2016
- - Planning in progress :-)
+
+Top priorities for this quarter are:
+ * Stylo (style system in Gecko integration work)
+ * Finishing WebRender 2 plus experiments around WebRender
+ * Servo Nightly builds support
+
+High-level work plan for staff members:
+- simon & manish on stylo
+- glenn webrender2
+- diane working on devtools fetch for profiling, rust-nss with nss team, security stuff
+- patrick page load performance (for fresh page loads, target FF pre-caching) & layout bugs
+- alan on error reporting for constellation + script/layout concurrency
+- nox indexeddb, webfont loading
+- ms2ger spidermonkey upgrade, JS error reporting
+- jack windows installer, windows fonts (w/nox), intermittents
+- lars autoupdate, android, quantum/oxidation
+- shing testing into servo org, flexbox, stylo, QA rampup
+- emily TC migration testing, etc.
 
 ## Internally committed 2016 goals
 
