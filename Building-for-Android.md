@@ -140,7 +140,7 @@ cd target/arm-linux-androideabi/debug
     --verbose
 ```
 
-To get symbols resolved, you may need to provide additional library paths:  
+To get symbols resolved, you may need to provide additional library paths at the ndk-gdb prompt:  
 `set solib-search-path /Users/larsberg/servo/support/android/apk/obj/local/armeabi/:/Users/larsberg/servo/support/android/apk/libs/armeabi`
 
 ## PandaBoard
