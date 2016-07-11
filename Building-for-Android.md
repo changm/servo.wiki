@@ -136,11 +136,11 @@ First, you will need to enable debugging in the project files by adding `android
 cd target/arm-linux-androideabi/debug
 ~/android-ndk-r9c/ndk-gdb \
     --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb \
-    --launch=com.mozilla.servo \
+    --launch=com.mozilla.servo.MainActivity \
     --verbose
 ```
 
-To get symbols resolved, you may need to provide additional library paths at the ndk-gdb prompt:  
+To get symbols resolved, you may need to provide additional library paths (at the gdb prompt):  
 `set solib-search-path /Users/larsberg/servo/support/android/apk/obj/local/armeabi/:/Users/larsberg/servo/support/android/apk/libs/armeabi`
 
 ## PandaBoard
