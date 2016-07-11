@@ -25,6 +25,9 @@ The best way to serve files hosted in S3 over HTTPS and from a custom domain is 
   * CloudFront uses the SSL cert that we give it (created with letsencrypt and using DNS to prove we control the domains) to encrypt traffic between users and CDN endpoints
   * If users complain about slow downloads, we can enable more endpoints near them
 
+# Handing out permissions
+
+https://github.com/servo/servo/wiki/Governance has guidance on who should get which perms. 
 
 # Other Links
 
