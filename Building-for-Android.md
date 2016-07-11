@@ -130,7 +130,7 @@ adb logcat
 
 ## Debugging on-device
 
-First, you will need to enable debugging in the project files by adding `android:debuggable="true"` to the `application` tag in AndroidManifest.xml.
+First, you will need to enable debugging in the project files by adding `android:debuggable="true"` to the `application` tag in servo/support/android/apk/AndroidManifest.xml.
 
 ```
 cd target/arm-linux-androideabi/debug
