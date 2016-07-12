@@ -41,7 +41,7 @@ High-level work plan for staff members:
 - jack windows installer, windows fonts (w/nox), intermittents
 - lars autoupdate, android, quantum/oxidation
 - shing testing into servo org, flexbox, stylo, QA rampup
-- emily TC migration testing, etc.
+- emily Autolander migration, TaskCluster migration
 
 ## Internally committed 2016 goals
 
