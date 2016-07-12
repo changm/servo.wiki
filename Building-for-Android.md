@@ -144,6 +144,8 @@ cd target/arm-linux-androideabi/debug
 To get symbols resolved, you may need to provide additional library paths (at the gdb prompt):  
 `set solib-search-path /Users/larsberg/servo/support/android/apk/obj/local/armeabi/:/Users/larsberg/servo/support/android/apk/libs/armeabi`
 
+If you are not able to get past the "Application Servo (process com.mozilla.servo) is waiting for the debugger to attach." prompt after entering `continue` at `(gdb)` prompt, you might have to set Servo as the debug app (Use the "Select debug app" option under "Developer Options" in the Settings app). If this doesn't work, Stack Overflow will help you.
+
 ## PandaBoard
 
 If you are using a PandaBoard, Servo is known to run on Android with the instructions above using the following build of Android for PandaBoard:
