@@ -136,6 +136,7 @@ First, you will need to enable debugging in the project files by adding `android
 cd target/arm-linux-androideabi/debug
 ~/android-ndk-r9c/ndk-gdb \
     --adb=/Users/larsberg/android-sdk-macosx/platform-tools/adb \
+    --project=support/android/apk/
     --launch=com.mozilla.servo.MainActivity \
     --verbose
 ```
