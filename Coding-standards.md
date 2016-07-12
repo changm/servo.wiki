@@ -27,6 +27,9 @@ Non-standard method == TypeName::method_name
 
 dom/lowercasespecname.rs => implementation
 
+## Function/method argument naming
+Except for ones for static methods that are called from generated code (everything that takes a `GlobalRef` argument), the rest should following the Rust style guideline.
+
 ## See also
 
 * [[https://github.com/mozilla/servo/wiki/Using-DOM-types]]
