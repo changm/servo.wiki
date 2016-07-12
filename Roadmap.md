@@ -26,8 +26,8 @@ Our long-term plan is to:
 ## Q3 2016
 
 Top priorities for this quarter are:
- * Stylo (style system in Gecko integration work)
  * Finishing WebRender 2 plus experiments around WebRender
+ * Stylo (style system in Gecko integration work)
  * Servo Nightly builds support
 
 High-level work plan for staff members:
