@@ -51,8 +51,6 @@ Finally, add it as appropriate to the buildbot master.cfg file and then run `sal
 # Making changes
 ## Recommended: Test locally with Vagrant
 
-:exclamation: The Vagrantfile is currently broken, please see https://github.com/servo/saltfs/pull/394 for the fix until it gets reviewed and merged. :exclamation: 
-
 The best way to make changes is to try them out locally, shepherd them through the review and pull request process, then apply them in production.
 
 Clone the [servo/saltfs](https://github.com/servo/saltfs/) repo locally and create a new branch:
