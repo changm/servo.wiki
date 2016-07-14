@@ -67,6 +67,8 @@ Install latest Xcode and commandline tools from the Appstore, then verify the li
 ```console
 sudo xcodebuild -license
 ```
+If the app store version of xcode is incompatible with the OSX version, manually install it and run `xcodebuild --install` when connected via VNC viewer. The installation command creates pop-ups which must be clicked to successfully install xcode.
+
 
 Install brew and git and pip:
 ```console
@@ -112,6 +114,9 @@ Do the following to stop coreaudiod from using 100% of a cpu:
 ```console
 sudo launchctl load -w /system/library/launchdaemons/com.apple.blued.plist
 ```
+
+
+
 
 ### Enabling a minion for the first time
 
