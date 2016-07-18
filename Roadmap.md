@@ -2,18 +2,21 @@ Our 2016 goals for Servo are:
 
  * Explore new areas for performance improvements
     * e.g., GPU CSS, SIMD layout, DOM wrapper fusion
- * Create an initial end-to-end browser tech demo that we can start iterating
-    * browser.html frontend
  * Fill in remaining placeholder subsystem implementations
     * e.g., I/O, caching
- * Track performance systematically
-    * Allow comparisons with Gecko and Blink
-    * Support more standard benchmarks
  * Continue adding web platform features
     * e.g., media, text input/editing, missing layout & JS features
  * Bring Windows port to Tier 1
  * Webrender: Move from prototype to production
+
+Our completed goals for 2016 are:
+
+ * Create an initial end-to-end browser tech demo that we can start iterating
+    * browser.html frontend
  * Oxidation: Ship Rust/Servo components in Gecko
+ * Track performance systematically
+    * Allow comparisons with Gecko and Blink
+    * Support more standard benchmarks
 
 
 This roadmap outlines our 2016 planning, highlighting the goals for the upcoming quarter. It also states some of the biggest feature items we hope to deliver, together with our partners and the community.
