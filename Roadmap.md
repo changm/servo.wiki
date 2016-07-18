@@ -26,7 +26,7 @@ Our long-term plan is to:
 ## Q3 2016
 
 Top priorities for this quarter are:
- * Finishing WebRender 2 plus experiments around WebRender
+ * Finishing WebRender (on by default in master!) plus experiments around WebRender 2
  * Stylo (style system in Gecko integration work)
  * Servo Nightly builds support
 
