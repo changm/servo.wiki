@@ -1,3 +1,8 @@
+Our long-term plan is to:
+
+ 1. Incrementally replace components in Gecko with ones written in Rust and shared with Servo. 
+ 2. Determine product opportunities for a standalone Servo browser or embeddable library (e.g., for Android).
+
 Our 2016 goals for Servo are:
 
  * Explore new areas for performance improvements
@@ -17,11 +22,6 @@ Our completed goals for 2016 are:
  * Track performance systematically
     * Allow comparisons with Gecko and Blink
     * Support more standard benchmarks
-
-Our long-term plan is to:
-
- 1. Incrementally replace components in Gecko with ones written in Rust and shared with Servo. 
- 2. Determine product opportunities for a standalone Servo browser or embeddable library (e.g., for Android).
 
 ## Q3 2016
 
