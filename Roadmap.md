@@ -18,9 +18,6 @@ Our completed goals for 2016 are:
     * Allow comparisons with Gecko and Blink
     * Support more standard benchmarks
 
-
-This roadmap outlines our 2016 planning, highlighting the goals for the upcoming quarter. It also states some of the biggest feature items we hope to deliver, together with our partners and the community.
-
 Our long-term plan is to:
 
  1. Incrementally replace components in Gecko with ones written in Rust and shared with Servo. 
