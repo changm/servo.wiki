@@ -42,6 +42,7 @@ High-level work plan for staff members:
 - lars autoupdate, android, quantum/oxidation
 - shing testing into servo org, flexbox, stylo, QA rampup
 - emily Autolander migration, TaskCluster migration
+- jdm Promise API implementation
 
 ## Internally committed 2016 goals
 
