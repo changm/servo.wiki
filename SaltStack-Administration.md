@@ -115,7 +115,10 @@ Do the following to stop coreaudiod from using 100% of a cpu:
 sudo launchctl load -w /system/library/launchdaemons/com.apple.blued.plist
 ```
 
-
+And do this to stop mds/mdworker from using another 100% of a cpu:
+```console
+sudo launchctl unload -w /system/library/launchdaemons/com.apple.metadata.mds.plist 
+```
 
 
 ### Enabling a minion for the first time
