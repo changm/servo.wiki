@@ -20,6 +20,12 @@ ANDROID_TOOLCHAIN="/path/to/toolchain"
 PATH="$PATH:$ANDROID_TOOLCHAIN/bin" # add the toolchain to your $PATH
 ```
 
+If the source of error that caused #11920 still exists, then you will need to set these additional variables:
+```sh
+ANDROID_NATIVE_API_LEVEL=android-18
+ANDROID_PLATFORM=android-18
+```
+
 If you're on Debian (not Ubuntu), you may need to install the packages below.
 ```sh
 sudo apt-get install curl ia32-libs ant
@@ -143,6 +149,7 @@ cd target/arm-linux-androideabi/debug
 
 To get symbols resolved, you may need to provide additional library paths (at the gdb prompt):  
 `set solib-search-path /Users/larsberg/servo/support/android/apk/obj/local/armeabi/:/Users/larsberg/servo/support/android/apk/libs/armeabi`
+
 OR you may need to enter the same path names as above in the support/android/apk/libs/armeabi/gdb.setup file.
 
 If you are not able to get past the "Application Servo (process com.mozilla.servo) is waiting for the debugger to attach." prompt after entering `continue` at `(gdb)` prompt, you might have to set Servo as the debug app (Use the "Select debug app" option under "Developer Options" in the Settings app). If this doesn't work, Stack Overflow will help you.
