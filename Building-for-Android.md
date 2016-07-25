@@ -20,7 +20,7 @@ ANDROID_TOOLCHAIN="/path/to/toolchain"
 PATH="$PATH:$ANDROID_TOOLCHAIN/bin" # add the toolchain to your $PATH
 ```
 
-If the source of error that caused #11920 still exists, then you will need to set these additional variables:
+If the source of error that caused issue [#11920](https://github.com/servo/servo/issues/11920) still exists, then you will need to set these additional variables:
 ```sh
 ANDROID_NATIVE_API_LEVEL=android-18
 ANDROID_PLATFORM=android-18
