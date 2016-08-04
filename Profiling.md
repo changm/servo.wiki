@@ -90,3 +90,13 @@ There are no direct performance counters for the layout code in Gecko. Instead, 
 There are no direct performance counters for the layout code in Chrome. Instead, use a sampling profiler (e.g., Instruments.app on OSX or perf on Linux) and sum the time spent in the `layout*` methods.
 
 
+## Profiling Webrender
+Use the following command to get some profile data from WebRender:
+
+    $ ./mach run -w -Z wr-stats --release http://www.nytimes.com
+
+When you run Servo with this command, you'll be looking at three things:
+
+CPU (backend):    The amount of time WebRender is packing and batching data.
+CPU (Compositor): Amount of time WebRender is issuing GL calls and interacting with the driver.
+GPU: Amount of time the GPU is taking to execute the shaders.
